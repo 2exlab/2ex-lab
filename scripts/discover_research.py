@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 import urllib.error
 import urllib.parse
@@ -85,9 +84,9 @@ def main() -> None:
 
     by_key = {}
     for record in existing:
-        key = record.get("doi") or record.get("openalex_id")
-        if key:
-            by_key[key] = record
+        for key in (record.get("doi"), record.get("openalex_id")):
+            if key:
+                by_key[key] = record
 
     added = 0
     for topic in config["topics"]:
@@ -105,13 +104,24 @@ def main() -> None:
             key = record.get("doi") or record.get("openalex_id")
             if not key or not record["title"]:
                 continue
-            if key in by_key:
-                # Preserve editorial decisions and first-discovery provenance.
-                old = by_key[key]
-                old["topic_ids"] = sorted(set(old.get("topic_ids", [old.get("topic_id")]) + [topic["id"]]))
+            existing_record = by_key.get(record.get("doi")) or by_key.get(record.get("openalex_id"))
+            if existing_record:
+                # Index both identifiers and preserve editorial decisions/provenance.
+                topic_ids = set(existing_record.get("topic_ids") or [])
+                if existing_record.get("topic_id"):
+                    topic_ids.add(existing_record["topic_id"])
+                topic_ids.add(topic["id"])
+                existing_record["topic_ids"] = sorted(topic_ids)
+                if record.get("doi"):
+                    by_key[record["doi"]] = existing_record
+                if record.get("openalex_id"):
+                    by_key[record["openalex_id"]] = existing_record
                 continue
             record["topic_ids"] = [topic["id"]]
-            by_key[key] = record
+            if record.get("doi"):
+                by_key[record["doi"]] = record
+            if record.get("openalex_id"):
+                by_key[record["openalex_id"]] = record
             added += 1
         time.sleep(0.15)
 
