@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
 const areas = [
   { n: '01', title: 'Ciências da vida', desc: 'Biologia, saúde, ecologia e sistemas vivos.', tags: 'BIOLOGIA · MEDICINA · AMBIENTE' },
   { n: '02', title: 'Ciências exatas', desc: 'Matemática, física, química e materiais.', tags: 'FÍSICA · QUÍMICA · MATEMÁTICA' },
@@ -10,14 +11,14 @@ const areas = [
 <BaseLayout>
   <div class="topline"></div>
   <header class="shell header">
-    <a class="brand" href="/" aria-label="2ex-lab início">
+    <a class="brand" href={base} aria-label="2ex-lab início">
       <span class="brand-mark">2<span>e</span>x</span>
       <span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span>
     </a>
     <nav aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#areas">Áreas</a>
-      <a href="#metodo">Método</a>
+      <a href={`${base}#sobre`}>Sobre</a>
+      <a href={`${base}#areas`}>Áreas</a>
+      <a href={`${base}#metodo`}>Método</a>
       <a class="nav-cta" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
   </header>
@@ -29,8 +30,8 @@ const areas = [
         <h1>Conhecimento<br />com <em>evidência.</em></h1>
         <p class="intro">Descobrir pesquisas. Conectar ideias. Tornar a ciência mais acessível — sem abrir mão do rigor.</p>
         <div class="actions">
-          <a class="button" href="#areas">Explorar áreas <span>↗</span></a>
-          <a class="button secondary" href="#sobre">Conheça o laboratório</a>
+          <a class="button" href={`${base}#areas`}>Explorar áreas <span>↗</span></a>
+          <a class="button secondary" href={`${base}#sobre`}>Conheça o laboratório</a>
         </div>
         <div class="hero-note"><span class="note-line"></span> EVIDÊNCIA PRIMEIRO. SEMPRE.</div>
       </div>
@@ -104,7 +105,7 @@ const areas = [
   </main>
 
   <footer class="shell footer">
-    <a class="brand" href="/"><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
+    <a class="brand" href={base}><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
     <span>© 2026 2ex-lab · Ciência com transparência.</span>
     <a href="https://github.com/2exlab/2ex-lab">OPEN SOURCE REPOSITORY ↗</a>
   </footer>
