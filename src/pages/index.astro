@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const areas = [
+  { n: '01', title: 'Ciências da vida', desc: 'Biologia, saúde, ecologia e sistemas vivos.', tags: 'BIOLOGIA · MEDICINA · AMBIENTE' },
+  { n: '02', title: 'Ciências exatas', desc: 'Matemática, física, química e materiais.', tags: 'FÍSICA · QUÍMICA · MATEMÁTICA' },
+  { n: '03', title: 'Tecnologia', desc: 'Computação, inteligência artificial e engenharia.', tags: 'IA · COMPUTAÇÃO · ENGENHARIA' },
+  { n: '04', title: 'Sociedade e conhecimento', desc: 'Ciências sociais, humanidades e filosofia da ciência.', tags: 'SOCIEDADE · MÉTODOS · EPISTEMOLOGIA' }
+];
+---
+<BaseLayout>
+  <div class="topline"></div>
+  <header class="shell header">
+    <a class="brand" href="/" aria-label="2ex-lab início">
+      <span class="brand-mark">2<span>e</span>x</span>
+      <span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#areas">Áreas</a>
+      <a href="#metodo">Método</a>
+      <a class="nav-cta" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LABORATÓRIO INDEPENDENTE · EST. 2026</div>
+        <h1>Conhecimento<br />com <em>evidência.</em></h1>
+        <p class="intro">Descobrir pesquisas. Conectar ideias. Tornar a ciência mais acessível — sem abrir mão do rigor.</p>
+        <div class="actions">
+          <a class="button" href="#areas">Explorar áreas <span>↗</span></a>
+          <a class="button secondary" href="#sobre">Conheça o laboratório</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> EVIDÊNCIA PRIMEIRO. SEMPRE.</div>
+      </div>
+      <div class="hero-art" aria-label="Composição gráfica abstrata representando conexões científicas">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="core"><span>2ex</span><small>RESEARCH<br />NETWORK</small></div>
+        <span class="node node-a">DATA</span><span class="node node-b">IDEAS</span>
+        <span class="node node-c">EVIDENCE</span><span class="node node-d">SCIENCE</span>
+        <span class="cross cross-a">+</span><span class="cross cross-b">+</span>
+        <div class="art-caption">FIG. 001 — KNOWLEDGE SYSTEM</div>
+      </div>
+      <div class="hero-index"><span>01 / 04</span><span>DISCOVERY · SYNTHESIS · KNOWLEDGE</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Princípios do laboratório">
+      <div class="shell ticker-inner">
+        <span>RIGOR CIENTÍFICO</span><b>✳</b><span>TRANSPARÊNCIA</span><b>✳</b><span>ACESSO AO CONHECIMENTO</span><b>✳</b><span>REPRODUTIBILIDADE</span>
+      </div>
+    </section>
+
+    <section id="sobre" class="shell about section">
+      <div class="section-label"><span class="eyebrow">01 — SOBRE O 2EX-LAB</span><span class="rule"></span></div>
+      <div class="about-grid">
+        <h2>Ciência não precisa ser <em>inacessível.</em></h2>
+        <div class="about-text">
+          <p>O 2ex-lab é um laboratório independente dedicado à descoberta científica, à síntese de pesquisas e à organização do conhecimento.</p>
+          <p>Nosso objetivo é aproximar evidências, métodos e ideias, criando caminhos claros entre a literatura científica e quem deseja compreendê-la.</p>
+          <a class="text-link" href="https://github.com/2exlab/2ex-lab/tree/main/docs">Conheça nossos princípios editoriais ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas" class="areas-section">
+      <div class="shell section">
+        <div class="section-label"><span class="eyebrow">02 — CAMPOS DE INVESTIGAÇÃO</span><span class="rule"></span></div>
+        <div class="areas-heading"><h2>Um universo de<br /><em>perguntas.</em></h2><p class="muted">Conhecimento interdisciplinar, organizado para ser descoberto.</p></div>
+        <div class="area-grid">
+          {areas.map((area) => (
+            <article class="area-card">
+              <div class="area-top"><span>{area.n}</span><span>↗</span></div>
+              <h3>{area.title}</h3>
+              <p>{area.desc}</p>
+              <div class="area-tags">{area.tags}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="metodo" class="shell section method">
+      <div class="section-label"><span class="eyebrow">03 — COMO TRABALHAMOS</span><span class="rule"></span></div>
+      <div class="method-grid">
+        <h2>Da descoberta<br />à <em>compreensão.</em></h2>
+        <div class="steps">
+          <div class="step"><span>01</span><div><h3>Descobrir</h3><p>Identificar literatura relevante e fontes confiáveis.</p></div></div>
+          <div class="step"><span>02</span><div><h3>Verificar</h3><p>Conferir referências, métodos, contexto e limitações.</p></div></div>
+          <div class="step"><span>03</span><div><h3>Sintetizar</h3><p>Organizar achados com atribuição clara das evidências.</p></div></div>
+          <div class="step"><span>04</span><div><h3>Revisar e compartilhar</h3><p>Submeter cada publicação à revisão editorial humana.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell closing-inner">
+        <div class="eyebrow">A CIÊNCIA É UM PROCESSO COLETIVO</div>
+        <h2>Mais clareza.<br /><em>Melhores perguntas.</em></h2>
+        <a class="button" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">Acompanhe o projeto ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="brand" href="/"><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
+    <span>© 2026 2ex-lab · Ciência com transparência.</span>
+    <a href="https://github.com/2exlab/2ex-lab">OPEN SOURCE REPOSITORY ↗</a>
+  </footer>
+</BaseLayout>
+
+<style>
+  .topline { height: 3px; background: var(--accent); }
+  .header { height: 88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-mark { font:800 29px 'Manrope',sans-serif; letter-spacing:-.12em; color:var(--accent); }
+  .brand-mark span { color:var(--text); }
+  .brand-name { font:800 14px 'Manrope',sans-serif; letter-spacing:.02em; }
+  .brand-name small { display:block; margin-top:3px; color:var(--muted); font:9px 'DM Mono',monospace; letter-spacing:.13em; }
+  nav { display:flex; align-items:center; gap:32px; color:var(--muted); font-size:12px; }
+  nav a:hover { color:var(--accent); }
+  nav .nav-cta { border:1px solid var(--line); padding:10px 14px; color:var(--text); }
+  .hero { min-height:590px; position:relative; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; padding-top:55px; padding-bottom:90px; }
+  .hero-copy { position:relative; z-index:2; }
+  .pulse { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:9px; box-shadow:0 0 12px var(--accent); }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { font:800 clamp(56px,7vw,88px)/.99 'Manrope',sans-serif; letter-spacing:-.075em; margin:27px 0 24px; }
+  h1 em,h2 em { color:var(--accent); font-style:normal; }
+  .intro { max-width:440px; color:var(--muted); font-size:16px; line-height:1.8; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .hero-note { margin-top:54px; display:flex; align-items:center; gap:12px; font:10px 'DM Mono',monospace; color:var(--muted); letter-spacing:.12em; }
+  .note-line { width:30px; height:1px; background:var(--accent); }
+  .hero-art { height:420px; position:relative; display:grid; place-items:center; overflow:hidden; }
+  .orbit { position:absolute; width:340px; height:340px; border:1px solid rgba(185,239,115,.23); border-radius:50%; transform:rotate(-28deg) scaleY(.48); }
+  .orbit-two { width:290px; height:290px; transform:rotate(52deg) scaleY(.7); border-color:rgba(185,239,115,.35); }
+  .orbit-three { width:240px; height:240px; transform:rotate(0) scaleY(.9); border-color:rgba(185,239,115,.13); }
+  .core { width:138px; height:138px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#344c35,#17251e 72%); border:1px solid rgba(185,239,115,.6); box-shadow:0 0 70px rgba(185,239,115,.1); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1; }
+  .core span { font:800 38px 'Manrope'; color:var(--accent); letter-spacing:-.1em; }
+  .core small { font:8px 'DM Mono'; text-align:center; letter-spacing:.13em; line-height:1.5; color:var(--muted); margin-top:5px; }
+  .node { position:absolute; z-index:2; padding:8px 10px; border:1px solid var(--line); background:var(--bg); color:var(--muted); font:9px 'DM Mono'; letter-spacing:.12em; }
+  .node-a { top:49px; left:46%; }.node-b { right:0; top:47%; }.node-c { bottom:54px; left:14%; }.node-d { top:42%; left:0; }
+  .cross { position:absolute; color:var(--accent); font:20px 'DM Mono'; }.cross-a { top:20%; right:19%; }.cross-b { bottom:19%; right:28%; }
+  .art-caption { position:absolute; bottom:2px; right:0; color:#71877b; font:9px 'DM Mono'; letter-spacing:.13em; }
+  .hero-index { position:absolute; bottom:24px; left:0; right:0; display:flex; justify-content:space-between; color:#71877b; font:9px 'DM Mono'; letter-spacing:.12em; }
+  .ticker { border-block:1px solid var(--line); background:#14211f; }
+  .ticker-inner { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--muted); font:10px 'DM Mono'; letter-spacing:.13em; }
+  .ticker b { color:var(--accent); font-size:15px; font-weight:400; }
+  .section { padding-top:110px; padding-bottom:110px; }
+  .section-label { display:flex; align-items:center; gap:22px; }
+  .rule { height:1px; background:var(--line); flex:1; }
+  .about-grid { display:grid; grid-template-columns:1fr .8fr; gap:90px; margin-top:55px; }
+  h2 { font:800 clamp(37px,5vw,58px)/1.1 'Manrope'; letter-spacing:-.065em; margin-bottom:0; }
+  .about-text { padding-top:8px; color:var(--muted); font-size:15px; line-height:1.9; }
+  .text-link { display:inline-block; color:var(--accent); font-size:12px; margin-top:17px; border-bottom:1px solid rgba(185,239,115,.35); padding-bottom:6px; }
+  .areas-section { background:#14211f; border-block:1px solid var(--line); }
+  .areas-heading { display:flex; align-items:end; justify-content:space-between; margin:48px 0 38px; }
+  .areas-heading p { max-width:260px; font-size:13px; line-height:1.7; margin-bottom:5px; }
+  .area-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+  .area-card { min-height:230px; padding:23px 20px; border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  .area-card:last-child { border:0; }
+  .area-top { display:flex; justify-content:space-between; color:var(--accent); font:11px 'DM Mono'; }
+  .area-top span:last-child { color:var(--muted); }
+  .area-card h3 { font:700 18px 'Manrope'; letter-spacing:-.04em; margin:36px 0 10px; }
+  .area-card p { color:var(--muted); font-size:12px; line-height:1.7; }
+  .area-tags { margin-top:auto; padding-top:18px; color:#82978a; font:8px 'DM Mono'; letter-spacing:.08em; line-height:1.8; }
+  .method-grid { display:grid; grid-template-columns:1fr 1fr; gap:100px; margin-top:55px; }
+  .steps { border-top:1px solid var(--line); }
+  .step { display:grid; grid-template-columns:42px 1fr; gap:15px; padding:22px 0; border-bottom:1px solid var(--line); }
+  .step>span { color:var(--accent); font:11px 'DM Mono'; padding-top:4px; }
+  .step h3 { font:700 16px 'Manrope'; margin:0 0 6px; }
+  .step p { color:var(--muted); font-size:12px; line-height:1.7; margin:0; }
+  .closing { background:var(--accent); color:#172116; padding:75px 0 80px; }
+  .closing .eyebrow { color:#435b32; }
+  .closing h2 { font-size:clamp(43px,6vw,70px); margin:22px 0 28px; }
+  .closing h2 em { color:#536e3d; }
+  .closing .button { background:#17251b; border-color:#17251b; color:var(--accent); }
+  .footer { min-height:100px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font:9px 'DM Mono'; letter-spacing:.06em; }
+  .footer .brand-name { color:var(--text); font:800 13px 'Manrope'; letter-spacing:0; }
+  .footer .brand-name small { font:8px 'DM Mono'; color:var(--muted); letter-spacing:.1em; }
+  .footer>a:last-child { color:var(--accent); }
+  @media(max-width:850px) {
+    .hero { grid-template-columns:1fr  .8fr; }.hero-art { transform:scale(.85); }
+    .about-grid,.method-grid { gap:45px; }.area-grid { grid-template-columns:repeat(2,1fr); }
+    .area-card:nth-child(2) { border-right:0; }.area-card:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    .ticker-inner { flex-wrap:wrap; justify-content:center; padding-block:18px; }
+  }
+  @media(max-width:640px) {
+    .header { height:72px; } nav { gap:14px; font-size:11px; } nav a:nth-child(1),nav a:nth-child(3) { display:none; }
+    .hero { display:block; padding-top:72px; padding-bottom:90px; min-height:0; }
+    h1 { font-size:62px; }.hero-art { height:300px; margin:18px -15px 0; transform:scale(.82); }
+    .hero-index { bottom:22px; font-size:8px; }.hero-index span:last-child { max-width:55%; text-align:right; }
+    .ticker-inner { font-size:8px; gap:10px; }.ticker-inner b { font-size:11px; }
+    .section { padding-top:76px; padding-bottom:76px; }.about-grid,.method-grid { grid-template-columns:1fr; gap:28px; margin-top:35px; }
+    .areas-heading { display:block; margin:35px 0 25px; }.areas-heading p { margin-top:18px; }
+    .area-card { min-height:215px; padding:17px 14px; }.area-card h3 { font-size:16px; margin-top:27px; }
+    .closing { padding:65px 0; }.footer { padding-block:25px; flex-wrap:wrap; }.footer>span { order:3; width:100%; }
+  }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+</style>
