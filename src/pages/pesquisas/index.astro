@@ -18,7 +18,7 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
     {articles.length > 0 ? (
       <div class="articles" id="article-list">
         {articles.map((article) => (
-          <article class="article" data-search={[…article.data.title, article.data.description, ...article.data.tags, article.data.category].join(' ').toLowerCase()}>
+          <article class="article" data-search={[article.data.title, article.data.description, ...article.data.tags, article.data.category].join(' ').toLowerCase()}>
             <div class="meta">{article.data.category} · {article.data.pubDate.toLocaleDateString('pt-BR')}</div>
             <h2><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a></h2>
             <p>{article.data.description}</p>
