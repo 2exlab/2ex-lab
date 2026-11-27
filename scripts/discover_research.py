@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Collect recent scholarly records from OpenAlex into a review-only inbox."""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, timedelta, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = ROOT / "config" / "research-topics.json"
+INBOX_PATH = ROOT / "data" / "discovery" / "inbox.json"
+API = "https://api.openalex.org/works"
+
+def get_json(url: str) -> dict:
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2ex-lab)"}
+    )
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=35) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+    raise RuntimeError("OpenAlex request failed")
+
+def clean_doi(value: str | None) -> str | None:
+    if not value:
+        return None
+    value = value.strip()
+    for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
+        if value.lower().startswith(prefix):
+            value = value[len(prefix):]
+            break
+    return value.lower() or None
+
+def normalize(work: dict, topic: dict) -> dict:
+    authors = []
+    for authorship in work.get("authorships") or []:
+        author = (authorship.get("author") or {}).get("display_name")
+        if author and author not in authors:
+            authors.append(author)
+    location = work.get("best_oa_location") or work.get("primary_location") or {}
+    source = location.get("source") or {}
+    doi = clean_doi(work.get("doi"))
+    return {
+        "openalex_id": work.get("id"),
+        "doi": doi,
+        "title": (work.get("title") or "").strip(),
+        "publication_date": work.get("publication_date"),
+        "type": work.get("type"),
+        "authors": authors,
+        "venue": source.get("display_name"),
+        "landing_page_url": location.get("landing_page_url"),
+        "doi_url": ("https://doi.org/" + doi) if doi else None,
+        "is_open_access": (work.get("open_access") or {}).get("is_oa"),
+        "cited_by_count": work.get("cited_by_count", 0),
+        "is_retracted": work.get("is_retracted", False),
+        "topic_id": topic["id"],
+        "topic_label": topic["label"],
+        "discovered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "editorial_status": "discovered",
+        "source_database": "OpenAlex"
+    }
+
+def main() -> None:
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    lookback = int(config.get("lookback_days", 30))
+    since = (date.today() - timedelta(days=lookback)).isoformat()
+    limit = int(config.get("max_results_per_topic", 12))
+    INBOX_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    if INBOX_PATH.exists():
+        existing_data = json.loads(INBOX_PATH.read_text(encoding="utf-8"))
+        existing = existing_data.get("records", [])
+    else:
+        existing = []
+
+    by_key = {}
+    for record in existing:
+        key = record.get("doi") or record.get("openalex_id")
+        if key:
+            by_key[key] = record
+
+    added = 0
+    for topic in config["topics"]:
+        params = {
+            "search": topic["query"],
+            "filter": f"from_publication_date:{since},is_retracted:false",
+            "sort": "publication_date:desc",
+            "per-page": str(limit),
+            "select": "id,doi,title,publication_date,type,authorships,primary_location,best_oa_location,open_access,cited_by_count,is_retracted"
+        }
+        url = API + "?" + urllib.parse.urlencode(params)
+        payload = get_json(url)
+        for work in payload.get("results", []):
+            record = normalize(work, topic)
+            key = record.get("doi") or record.get("openalex_id")
+            if not key or not record["title"]:
+                continue
+            if key in by_key:
+                # Preserve editorial decisions and first-discovery provenance.
+                old = by_key[key]
+                old["topic_ids"] = sorted(set(old.get("topic_ids", [old.get("topic_id")]) + [topic["id"]]))
+                continue
+            record["topic_ids"] = [topic["id"]]
+            by_key[key] = record
+            added += 1
+        time.sleep(0.15)
+
+    records = sorted(
+        by_key.values(),
+        key=lambda item: (item.get("publication_date") or "", item.get("title") or ""),
+        reverse=True
+    )
+    output = {
+        "schema_version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": "OpenAlex API",
+        "lookback_days": lookback,
+        "records_total": len(records),
+        "records_added_this_run": added,
+        "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
+        "records": records
+    }
+    INBOX_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Discovery complete: {added} new records; {len(records)} total in inbox.")
+
+if __name__ == "__main__":
+    main()
