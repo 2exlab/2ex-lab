@@ -1,0 +1,43 @@
+name: Discover scientific literature
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: research-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run OpenAlex discovery
+        run: python scripts/discover_research.py
+      - name: Open review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/literature-discovery
+          delete-branch: true
+          commit-message: "data: refresh scientific literature discovery inbox"
+          title: "Literature discovery: new records for editorial review"
+          body: |
+            ## Automated discovery report
+
+            This pull request updates the review-only discovery inbox using OpenAlex metadata.
+
+            - Review titles, authors, publication dates, DOI and source links.
+            - Check retraction status and publication type before synthesis.
+            - Confirm relevance and evidence quality independently.
+            - Do not publish records directly from this inbox.
+
+            **No article is published by this workflow.** Merge only after editorial review.
+          add-paths: |
+            data/discovery/inbox.json
