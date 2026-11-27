@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "description": "Initial broad discovery profile for 2ex-lab. Queries are discovery signals, not claims of editorial priority.",
+  "lookback_days": 30,
+  "max_results_per_topic": 12,
+  "topics": [
+    {
+      "id": "biologia-e-ciencias-da-vida",
+      "label": "Biologia e ciências da vida",
+      "query": "biology life sciences molecular biology ecology evolution"
+    },
+    {
+      "id": "medicina-e-saude",
+      "label": "Medicina e saúde",
+      "query": "medicine public health clinical research epidemiology"
+    },
+    {
+      "id": "quimica-e-materiais",
+      "label": "Química e materiais",
+      "query": "chemistry materials science polymers catalysis"
+    },
+    {
+      "id": "fisica-e-astronomia",
+      "label": "Física e astronomia",
+      "query": "physics astronomy astrophysics quantum"
+    },
+    {
+      "id": "terra-e-meio-ambiente",
+      "label": "Terra e meio ambiente",
+      "query": "earth science climate environmental science biodiversity"
+    },
+    {
+      "id": "matematica-e-estatistica",
+      "label": "Matemática e estatística",
+      "query": "mathematics statistics probability applied mathematics"
+    },
+    {
+      "id": "computacao-e-inteligencia-artificial",
+      "label": "Computação e inteligência artificial",
+      "query": "computer science artificial intelligence machine learning"
+    },
+    {
+      "id": "engenharia-e-tecnologia",
+      "label": "Engenharia e tecnologia",
+      "query": "engineering technology robotics energy systems"
+    },
+    {
+      "id": "ciencias-sociais",
+      "label": "Ciências sociais",
+      "query": "social sciences economics sociology political science"
+    },
+    {
+      "id": "humanidades-e-filosofia-da-ciencia",
+      "label": "Humanidades e filosofia da ciência",
+      "query": "humanities philosophy of science history of science"
+    },
+    {
+      "id": "pesquisa-interdisciplinar",
+      "label": "Pesquisa interdisciplinar",
+      "query": "interdisciplinary research complex systems science"
+    }
+  ]
+}
