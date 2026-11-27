@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(`${base}pesquisas/${article.id}/`, 'https://2exlab.github.io');
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.pubDate.toISOString(),
+  dateModified: (article.data.updatedDate ?? article.data.pubDate).toISOString(),
+  author: article.data.authors.map((name) => ({ '@type': 'Person', name })),
+  url: canonical.toString(),
+  isBasedOn: article.data.citations.map((source) => source.url),
+  identifier: article.data.doi ? `https://doi.org/${article.data.doi}` : undefined
+};
+---
+<BaseLayout title={`${article.data.title} | 2ex-lab`} description={article.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <main class="shell article-page">
+    <a class="back" href={`${base}pesquisas/`}>← Biblioteca científica</a>
+    <p class="eyebrow">{article.data.category} · {article.data.evidenceStatus}</p>
+    <h1>{article.data.title}</h1>
+    <p class="dek">{article.data.description}</p>
+    <div class="metadata">
+      <span>PUBLICADO EM {article.data.pubDate.toLocaleDateString('pt-BR')}</span>
+      {article.data.authors.length > 0 && <span>· {article.data.authors.join(', ')}</span>}
+    </div>
+    <div class="notice">SÍNTESE EDITORIAL · REVISADO POR {article.data.reviewedBy} EM {article.data.reviewedAt?.toLocaleDateString('pt-BR')}</div>
+    <article class="prose"><Content /></article>
+    <section class="sources">
+      <h2>Fontes e referências</h2>
+      <p>As referências abaixo são as fontes declaradas para esta síntese. Consulte os trabalhos originais para detalhes completos.</p>
+      <ol>{article.data.citations.map((source) => <li><a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>{source.doi && <small> DOI: {source.doi}</small>}</li>)}</ol>
+      <p class="source-record">Fonte principal: <a href={article.data.sourceUrl} target="_blank" rel="noreferrer">{article.data.sourceUrl}</a></p>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  .article-page { max-width:900px; padding-top:65px; padding-bottom:110px; }
+  .back { color:var(--muted); font-size:12px; }.eyebrow { margin-top:65px; }
+  h1 { font:800 clamp(38px,6vw,64px)/1.08 'Manrope'; letter-spacing:-.065em; margin:20px 0; }
+  .dek { color:var(--muted); font-size:17px; line-height:1.8; max-width:760px; }
+  .metadata { color:#91a398; font:10px 'DM Mono'; margin:28px 0; letter-spacing:.06em; }
+  .notice { padding:14px; border:1px solid rgba(185,239,115,.3); color:var(--accent); font:10px 'DM Mono'; letter-spacing:.08em; }
+  .prose { max-width:740px; margin:50px auto; color:#d7e0d9; font-size:16px; line-height:1.9; }
+  .prose :global(h2) { font-size:27px; margin:42px 0 15px; }.prose :global(h3) { font:700 19px 'Manrope'; margin-top:30px; }
+  .prose :global(a) { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .sources { border-top:1px solid var(--line); padding-top:28px; }.sources h2 { font:700 22px 'Manrope'; }
+  .sources p,.sources li { color:var(--muted); font-size:12px; line-height:1.8; }.sources li { margin:12px 0; }.sources a { color:var(--accent); }
+  .sources small { display:block; }.source-record { overflow-wrap:anywhere; }
+</style>
