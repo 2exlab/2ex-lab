@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL;
+const categories = [
+  ['biologia-e-ciencias-da-vida','Biologia e ciências da vida'],
+  ['medicina-e-saude','Medicina e saúde'],
+  ['quimica-e-materiais','Química e materiais'],
+  ['fisica-e-astronomia','Física e astronomia'],
+  ['terra-e-meio-ambiente','Terra e meio ambiente'],
+  ['matematica-e-estatistica','Matemática e estatística'],
+  ['computacao-e-inteligencia-artificial','Computação e inteligência artificial'],
+  ['engenharia-e-tecnologia','Engenharia e tecnologia'],
+  ['ciencias-sociais','Ciências sociais'],
+  ['humanidades-e-filosofia-da-ciencia','Humanidades e filosofia da ciência'],
+  ['pesquisa-interdisciplinar','Pesquisa interdisciplinar']
+];
+export function getStaticPaths() { return categories.map(([slug,title]) => ({params:{slug},props:{title}})); }
+const { slug } = Astro.params;
+const { title } = Astro.props;
+const articles = await getCollection('articles', ({data}) => data.editorialStatus === 'published' && data.category === slug);
+---
+<BaseLayout title={`${title} | 2ex-lab`} description={`Pesquisas e sínteses científicas em ${title}.`}>
+  <main class="shell page"><a class="back" href={`${base}categorias/`}>← Todas as categorias</a><p class="eyebrow">ÁREA CIENTÍFICA</p><h1>{title}</h1>
+    {articles.length ? <ul>{articles.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <div class="empty"><h2>Curadoria em desenvolvimento.</h2><p>As pesquisas desta área serão adicionadas após seleção das fontes e revisão editorial.</p><a href={`${base}pesquisas/`}>Ver biblioteca científica ↗</a></div>}
+  </main>
+</BaseLayout>
+<style>
+.page{padding-top:65px;padding-bottom:110px;min-height:75vh}.back{color:var(--muted);font-size:12px}.eyebrow{margin-top:65px}h1{font:800 clamp(40px,6vw,68px)/1.08 'Manrope';letter-spacing:-.07em;margin:20px 0}.empty{margin-top:35px;padding:28px;border:1px solid var(--line);background:var(--panel);max-width:650px}.empty h2{font:700 22px 'Manrope'}.empty p,li p{color:var(--muted);font-size:13px;line-height:1.8}.empty a,li a{color:var(--accent)}li{padding:20px 0;border-bottom:1px solid var(--line)}
+</style>
