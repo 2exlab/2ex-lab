@@ -2,20 +2,22 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
-const categories = [
-  ['biologia-e-ciencias-da-vida','Biologia e ciências da vida'],
-  ['medicina-e-saude','Medicina e saúde'],
-  ['quimica-e-materiais','Química e materiais'],
-  ['fisica-e-astronomia','Física e astronomia'],
-  ['terra-e-meio-ambiente','Terra e meio ambiente'],
-  ['matematica-e-estatistica','Matemática e estatística'],
-  ['computacao-e-inteligencia-artificial','Computação e inteligência artificial'],
-  ['engenharia-e-tecnologia','Engenharia e tecnologia'],
-  ['ciencias-sociais','Ciências sociais'],
-  ['humanidades-e-filosofia-da-ciencia','Humanidades e filosofia da ciência'],
-  ['pesquisa-interdisciplinar','Pesquisa interdisciplinar']
-];
-export function getStaticPaths() { return categories.map(([slug,title]) => ({params:{slug},props:{title}})); }
+export function getStaticPaths() {
+  const categories = [
+    ['biologia-e-ciencias-da-vida','Biologia e ciências da vida'],
+    ['medicina-e-saude','Medicina e saúde'],
+    ['quimica-e-materiais','Química e materiais'],
+    ['fisica-e-astronomia','Física e astronomia'],
+    ['terra-e-meio-ambiente','Terra e meio ambiente'],
+    ['matematica-e-estatistica','Matemática e estatística'],
+    ['computacao-e-inteligencia-artificial','Computação e inteligência artificial'],
+    ['engenharia-e-tecnologia','Engenharia e tecnologia'],
+    ['ciencias-sociais','Ciências sociais'],
+    ['humanidades-e-filosofia-da-ciencia','Humanidades e filosofia da ciência'],
+    ['pesquisa-interdisciplinar','Pesquisa interdisciplinar']
+  ];
+  return categories.map(([slug, title]) => ({ params: { slug }, props: { title } }));
+}
 const { slug } = Astro.params;
 const { title } = Astro.props;
 const articles = await getCollection('articles', ({data}) => data.editorialStatus === 'published' && data.category === slug);
