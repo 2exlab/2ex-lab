@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL;
+const articles = await getCollection('articles', ({data}) => data.editorialStatus === 'published');
+const tags = [...new Set(articles.flatMap((article) => article.data.tags))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+---
+<BaseLayout title="Tags científicas | 2ex-lab" description="Navegue por conceitos, métodos e palavras-chave das pesquisas do 2ex-lab.">
+  <main class="shell page"><a class="back" href={base}>← Início</a><p class="eyebrow">VOCABULÁRIO CONTROLADO</p><h1>Explorar por <em>tags.</em></h1>
+    {tags.length ? <div class="tags">{tags.map((tag)=><a href={`${base}tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div> : <div class="empty"><h2>As tags aparecerão com as primeiras publicações.</h2><p>Usaremos termos consistentes e específicos, evitando palavras-chave artificiais ou duplicadas.</p></div>}
+  </main>
+</BaseLayout>
+<style>
+.page{padding-top:65px;padding-bottom:110px;min-height:75vh}.back{color:var(--muted);font-size:12px}.eyebrow{margin-top:65px}h1{font:800 clamp(40px,6vw,68px)/1.08 'Manrope';letter-spacing:-.07em;margin:20px 0}h1 em{color:var(--accent);font-style:normal}.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}.tags a{border:1px solid var(--line);padding:12px 15px;color:var(--accent);font:11px 'DM Mono'}.tags a:hover{background:var(--panel)}.empty{margin-top:35px;padding:28px;border:1px solid var(--line);background:var(--panel);max-width:650px}.empty h2{font:700 22px 'Manrope'}.empty p{color:var(--muted);font-size:13px;line-height:1.8}
+</style>
