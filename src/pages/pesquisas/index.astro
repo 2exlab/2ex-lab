@@ -39,7 +39,8 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
 <script>
   const search = document.querySelector<HTMLInputElement>('#research-search');
   const cards = [...document.querySelectorAll<HTMLElement>('.article')];
-  const count = document.querySelector<HTMLElement>('#result-count');\n  const noResults = document.querySelector<HTMLElement>('#no-results');
+  const count = document.querySelector<HTMLElement>('#result-count');
+  const noResults = document.querySelector<HTMLElement>('#no-results');
   search?.addEventListener('input', () => {
     const query = search.value.trim().toLocaleLowerCase('pt-BR');
     let visible = 0;
@@ -48,7 +49,8 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
       card.hidden = !match;
       if (match) visible++;
     });
-    if (count) count.textContent = query ? `${visible} de ${cards.length} publicações` : `${cards.length} publicações`;\n    if (noResults) noResults.hidden = visible !== 0;
+    if (count) count.textContent = query ? `${visible} de ${cards.length} publicações` : `${cards.length} publicações`;
+    if (noResults) noResults.hidden = visible !== 0;
   });
 </script>
 <style>
@@ -65,6 +67,8 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
   .meta,.tags { color:var(--accent); font:10px ui-monospace; text-transform:uppercase; letter-spacing:.08em; }
   .article h2 { font:700 22px 'Inter'; letter-spacing:-.04em; margin:12px 0; }.article h2 a:hover { color:var(--accent); }
   .article p,.empty p { color:var(--muted); line-height:1.8; font-size:13px; }.tags { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; color:var(--accent); }
-  .no-results { padding:20px 0; color:var(--muted); font-size:13px; line-height:1.7; }\n  .no-results[hidden] { display:none; }\n  .empty { max-width:680px; margin-top:35px; padding:35px; background:var(--panel); border:1px solid var(--line); }
+  .no-results { padding:20px 0; color:var(--muted); font-size:13px; line-height:1.7; }
+  .no-results[hidden] { display:none; }
+  .empty { max-width:680px; margin-top:35px; padding:35px; background:var(--panel); border:1px solid var(--line); }
   .empty-mark { color:var(--accent); font-size:28px; }.empty h2 { font:700 22px 'Inter'; margin:18px 0 10px; }.empty a { color:var(--accent); font-size:12px; }
 </style>
