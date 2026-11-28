@@ -22,6 +22,15 @@ const articles = defineCollection({
       title: z.string(),
       url: z.string().url(),
       doi: z.string().optional()
+    })).default([]),
+    recommendations: z.array(z.object({
+      name: z.string().min(2),
+      purpose: z.string().min(10),
+      url: z.string().url(),
+      relationship: z.enum(['affiliate', 'editorial']),
+      rationale: z.string().min(20),
+      alternatives: z.array(z.string()).default([]),
+      lastChecked: z.coerce.date().optional()
     })).default([])
   }).superRefine((article, context) => {
     if (article.editorialStatus === 'published' && (!article.reviewedBy || !article.reviewedAt)) {
@@ -30,6 +39,15 @@ const articles = defineCollection({
         message: 'Published articles must identify a human reviewer and review date.',
         path: ['reviewedBy']
       });
+    }
+    for (const recommendation of article.recommendations) {
+      if (recommendation.relationship === 'affiliate' && !recommendation.lastChecked) {
+        context.addIssue({
+          code: 'custom',
+          message: 'Affiliate recommendations must include a lastChecked date.',
+          path: ['recommendations']
+        });
+      }
     }
   })
 });
