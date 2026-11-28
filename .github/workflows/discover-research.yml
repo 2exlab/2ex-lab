@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Run OpenAlex discovery
+      - name: Run OpenAlex and Crossref discovery
         run: python scripts/discover_research.py
       - name: Open review pull request
         uses: peter-evans/create-pull-request@v7
