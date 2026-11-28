@@ -51,6 +51,12 @@ const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
   html { scroll-behavior: smooth; }
   body { margin: 0; min-width: 320px; }
   .shell { width: min(820px, calc(100% - 40px)); margin-inline: auto; }
+  /* Ritmo vertical consistente em todas as páginas internas. */
+  .page, .article-page {
+    padding-top: clamp(32px, 5vw, 56px);
+    padding-bottom: clamp(72px, 9vw, 104px);
+  }
+  .page > .eyebrow, .article-page > .eyebrow { margin-top: 44px; }
   @media (max-width: 560px) { .shell { width: min(100% - 32px, 820px); } }
   a { color: inherit; text-decoration: none; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
