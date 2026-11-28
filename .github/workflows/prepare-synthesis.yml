@@ -1,0 +1,39 @@
+name: Prepare evidence dossiers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: evidence-dossier-preparation
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build review dossiers
+        run: python scripts/prepare_synthesis.py
+      - name: Open editorial review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/evidence-dossiers
+          delete-branch: true
+          commit-message: "research: prepare evidence review dossiers"
+          title: "Evidence dossiers ready for scientific review"
+          body: |
+            ## Editorial review required
+
+            This PR contains structured evidence-review dossiers for records explicitly
+            selected by an editor in the discovery inbox.
+
+            The generator does not create findings or conclusions. Review the primary
+            sources, complete the critical appraisal, and verify all bibliographic data.
+            Do not merge or publish a research article solely because a dossier exists.
+          add-paths: |
+            data/synthesis/
