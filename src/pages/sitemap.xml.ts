@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const categorySlugs = [...new Set(articles.map(({ data }) => data.category))];
   const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
   const paths = [
-    '', 'pesquisas/', 'categorias/', 'tags/', 'arquivo/', 'sobre/', 'rss.xml',
+    '', 'pesquisas/', 'categorias/', 'tags/', 'arquivo/', 'sobre/',
     ...categorySlugs.map((slug) => `categorias/${slug}/`),
     ...articles.map((article) => `pesquisas/${article.id}/`),
     ...tags.map((tag) => `tags/${encodeURIComponent(tag)}/`)
