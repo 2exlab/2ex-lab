@@ -1,17 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { researchCategories } from '../../data/categories';
+import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
-const categories = researchCategories;
+const published = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
+const counts = new Map<string, number>();
+for (const article of published) counts.set(article.data.category, (counts.get(article.data.category) ?? 0) + 1);
+const categories = researchCategories.map((category) => ({ ...category, count: counts.get(category.slug) ?? 0 }));
+const activeCategories = categories.filter((category) => category.count > 0);
+const futureCategories = categories.filter((category) => category.count === 0);
 ---
 <BaseLayout title="Temas de pesquisa | 2ex-lab" description="Explore pesquisas sobre dupla excepcionalidade, altas habilidades e neurodivergências.">
   <main id="main-content" class="shell page">
     <a class="back" href={base}>← Início</a>
     <p class="eyebrow">MAPA DO CONHECIMENTO</p><h1>Temas de <em>investigação.</em></h1>
     <p class="intro">Uma taxonomia especializada em dupla excepcionalidade, altas habilidades e neurodivergências. Tecnologias e IA aparecem como recursos de suporte, acessibilidade e autonomia.</p>
-    <div class="grid">{categories.map(({slug,title,description},i) => <a class="card" href={`${base}categorias/${slug}/`}><span>{String(i+1).padStart(2,'0')} ↗</span><h2>{title}</h2><p>{description}</p></a>)}</div>
+    <h2 class="group-title">Temas com publicações</h2><div class="grid">{activeCategories.map(({slug,title,description,count},i) => <a class="card" href={`${base}categorias/${slug}/`}><span>{String(i+1).padStart(2,'0')} ↗ · {count} {count === 1 ? 'publicação' : 'publicações'}</span><h2>{title}</h2><p>{description}</p></a>)}</div><section class="future"><h2>Temas em expansão editorial</h2><p>Estas áreas fazem parte do escopo do laboratório e receberão publicações à medida que houver fontes e sínteses adequadas.</p><ul>{futureCategories.map(({title,description})=><li><strong>{title}</strong><span>{description}</span></li>)}</ul></section>
   </main>
 </BaseLayout>
 <style>
-.page{min-height:75vh}.back{color:var(--muted);font-size:12px}h1{font:800 clamp(40px,6vw,68px)/1.08 'Inter';letter-spacing:-.07em;margin:20px 0}h1 em{color:var(--accent);font-style:normal}.intro{color:var(--muted);line-height:1.8}.grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:45px;border:1px solid var(--line)}.card{padding:25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:190px}.card:hover{background:var(--panel)}.card span{font:10px ui-monospace;color:var(--accent)}.card h2{font:700 18px 'Inter';margin:28px 0 10px}.card p{font-size:12px;line-height:1.7;color:var(--muted)}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.card{padding:17px;min-height:185px}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.page{min-height:75vh}.back{color:var(--muted);font-size:12px}h1{font:800 clamp(40px,6vw,68px)/1.08 'Inter';letter-spacing:-.07em;margin:20px 0}h1 em{color:var(--accent);font-style:normal}.intro{color:var(--muted);line-height:1.8}.group-title{margin:36px 0 0;font:700 19px Inter}.grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border:1px solid var(--line)}.card{padding:25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:190px}.card:hover{background:var(--panel)}.card span{font:10px ui-monospace;color:var(--accent)}.card h2{font:700 18px 'Inter';margin:28px 0 10px}.card p{font-size:12px;line-height:1.7;color:var(--muted)}.future{margin-top:48px;padding-top:25px;border-top:1px solid var(--line)}.future h2{font:700 19px Inter}.future>p{color:var(--muted);font-size:13px;line-height:1.8}.future ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.future li{padding:13px;border:1px solid var(--line);display:grid;gap:5px}.future li strong{font-size:13px}.future li span{color:var(--muted);font-size:11px;line-height:1.6}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.card{padding:17px;min-height:185px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.future ul{grid-template-columns:1fr}}
 </style>
