@@ -2,22 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 const areas = [
-  { n: '01', title: 'Ciências da vida', desc: 'Biologia, saúde, ecologia e sistemas vivos.', tags: 'BIOLOGIA · MEDICINA · AMBIENTE' },
-  { n: '02', title: 'Ciências exatas', desc: 'Matemática, física, química e materiais.', tags: 'FÍSICA · QUÍMICA · MATEMÁTICA' },
-  { n: '03', title: 'Tecnologia', desc: 'Computação, inteligência artificial e engenharia.', tags: 'IA · COMPUTAÇÃO · ENGENHARIA' },
-  { n: '04', title: 'Sociedade e conhecimento', desc: 'Ciências sociais, humanidades e filosofia da ciência.', tags: 'SOCIEDADE · MÉTODOS · EPISTEMOLOGIA' }
+  { n: '01', title: 'Dupla excepcionalidade', desc: 'A interseção entre altas habilidades e condições que afetam aprendizagem e desenvolvimento.', tags: '2E · IDENTIFICAÇÃO · PERFIS' },
+  { n: '02', title: 'Altas habilidades', desc: 'Superdotação, talentos, desenvolvimento e enriquecimento.', tags: 'GIFTEDNESS · TALENTOS · EDUCAÇÃO' },
+  { n: '03', title: 'Neurodivergências', desc: 'Autismo, TDAH, dislexia e outras condições do neurodesenvolvimento.', tags: 'AUTISMO · TDAH · DISLEXIA' },
+  { n: '04', title: 'Desenvolvimento e inclusão', desc: 'Cognição, saúde, educação, acessibilidade e vida adulta.', tags: 'COGNIÇÃO · SAÚDE · INCLUSÃO' }
 ];
 ---
-<BaseLayout>
+<BaseLayout title="2ex-lab — Dupla excepcionalidade e neurodivergências" description="Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH, dislexia e outras neurodivergências. Descoberta, síntese crítica e conhecimento baseado em evidências.">
   <div class="topline"></div>
   <header class="shell header">
     <a class="brand" href={base} aria-label="2ex-lab início">
       <span class="brand-mark">2<span>e</span>x</span>
-      <span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span>
+      <span class="brand-name">2ex-lab<small>2E · NEURODIVERSIDADE · CIÊNCIA</small></span>
     </a>
     <nav aria-label="Navegação principal">
       <a href={`${base}pesquisas/`}>Pesquisas</a>
-      <a href={`${base}categorias/`}>Áreas</a>
+      <a href={`${base}categorias/`}>Temas</a>
       <a href={`${base}#sobre`}>Sobre</a>
       <a class="nav-cta" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
@@ -28,7 +28,7 @@ const areas = [
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> LABORATÓRIO INDEPENDENTE · EST. 2026</div>
         <h1>Conhecimento<br />com <em>evidência.</em></h1>
-        <p class="intro">Descobrir pesquisas. Conectar ideias. Tornar a ciência mais acessível — sem abrir mão do rigor.</p>
+        <p class="intro">Pesquisa científica sobre dupla excepcionalidade, altas habilidades e neurodivergências. Evidências recentes, sínteses críticas e conhecimento acessível — sem abrir mão do rigor.</p>
         <div class="actions">
           <a class="button" href={`${base}#areas`}>Explorar áreas <span>↗</span></a>
           <a class="button secondary" href={`${base}#sobre`}>Conheça o laboratório</a>
@@ -58,8 +58,8 @@ const areas = [
       <div class="about-grid">
         <h2>Ciência não precisa ser <em>inacessível.</em></h2>
         <div class="about-text">
-          <p>O 2ex-lab é um laboratório independente dedicado à descoberta científica, à síntese de pesquisas e à organização do conhecimento.</p>
-          <p>Nosso objetivo é aproximar evidências, métodos e ideias, criando caminhos claros entre a literatura científica e quem deseja compreendê-la.</p>
+          <p>O 2ex-lab é um laboratório independente dedicado à pesquisa e à divulgação científica sobre dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências.</p>
+          <p>Nosso objetivo é aproximar estudos confiáveis de pessoas, famílias, educadores e profissionais, organizando evidências sobre desenvolvimento, cognição, educação, saúde e inclusão.</p>
           <a class="text-link" href="https://github.com/2exlab/2ex-lab/tree/main/docs">Conheça nossos princípios editoriais ↗</a>
         </div>
       </div>
@@ -68,7 +68,7 @@ const areas = [
     <section id="areas" class="areas-section">
       <div class="shell section">
         <div class="section-label"><span class="eyebrow">02 — CAMPOS DE INVESTIGAÇÃO</span><span class="rule"></span></div>
-        <div class="areas-heading"><h2>Um universo de<br /><em>perguntas.</em></h2><p class="muted">Conhecimento interdisciplinar, organizado para ser descoberto.</p></div>
+        <div class="areas-heading"><h2>Um campo de<br /><em>descobertas.</em></h2><p class="muted">Temas interconectados para compreender a dupla excepcionalidade e a diversidade neurológica.</p></div>
         <div class="area-grid">
           {areas.map((area) => (
             <article class="area-card">
@@ -97,8 +97,8 @@ const areas = [
 
     <section class="closing">
       <div class="shell closing-inner">
-        <div class="eyebrow">A CIÊNCIA É UM PROCESSO COLETIVO</div>
-        <h2>Mais clareza.<br /><em>Melhores perguntas.</em></h2>
+        <div class="eyebrow">EVIDÊNCIA, DIVERSIDADE E INCLUSÃO</div>
+        <h2>Compreender a diferença.<br /><em>Ampliar possibilidades.</em></h2>
         <a class="button" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">Acompanhe o projeto ↗</a>
       </div>
     </section>
@@ -106,7 +106,7 @@ const areas = [
 
   <footer class="shell footer">
     <a class="brand" href={base}><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
-    <span>© 2026 2ex-lab · Ciência com transparência.</span>
+    <span>© 2026 2ex-lab · Ciência sobre 2e e neurodivergências.</span>
     <a href="https://github.com/2exlab/2ex-lab">OPEN SOURCE REPOSITORY ↗</a>
   </footer>
 </BaseLayout>
