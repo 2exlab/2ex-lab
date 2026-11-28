@@ -257,7 +257,10 @@ def main() -> None:
         "source": "OpenAlex API + Crossref REST API",
         "lookback_days": lookback,
         "records_total": len(records),
-        "records_added_this_run": added + crossref_added,\n        "records_added_openalex": added,\n        "records_added_crossref": crossref_added,\n        "source_warnings": crossref_errors,
+        "records_added_this_run": added + crossref_added,
+        "records_added_openalex": added,
+        "records_added_crossref": crossref_added,
+        "source_warnings": crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }
