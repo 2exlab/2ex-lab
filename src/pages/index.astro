@@ -1,201 +1,162 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
 const base = import.meta.env.BASE_URL;
-const areas = [
-  { n: '01', title: 'Dupla excepcionalidade', desc: 'A interseção entre altas habilidades e condições que afetam aprendizagem e desenvolvimento.', tags: '2E · IDENTIFICAÇÃO · PERFIS' },
-  { n: '02', title: 'Altas habilidades', desc: 'Superdotação, talentos, desenvolvimento e enriquecimento.', tags: 'GIFTEDNESS · TALENTOS · EDUCAÇÃO' },
-  { n: '03', title: 'Neurodivergências', desc: 'Autismo, TDAH, dislexia e outras condições do neurodesenvolvimento.', tags: 'AUTISMO · TDAH · DISLEXIA' },
-  { n: '04', title: 'Desenvolvimento e inclusão', desc: 'Cognição, saúde, educação, acessibilidade e vida adulta.', tags: 'COGNIÇÃO · SAÚDE · INCLUSÃO' }
+const published = (await getCollection('articles', ({ data }) => data.editorialStatus === 'published'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 8);
+
+const topics = [
+  ['Dupla excepcionalidade', '2e, identificação, avaliação e desenvolvimento'],
+  ['Altas habilidades', 'Superdotação, talentos e enriquecimento'],
+  ['Autismo', 'Autismo ao longo da vida e diferentes perfis'],
+  ['TDAH', 'Atenção, funções executivas e autorregulação'],
+  ['Outras neurodivergências', 'Dislexia, dispraxia e condições associadas'],
+  ['Educação e inclusão', 'Aprendizagem, acessibilidade e participação']
 ];
+
+const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<BaseLayout title="2ex-lab — Dupla excepcionalidade e neurodivergências" description="Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH, dislexia e outras neurodivergências. Descoberta, síntese crítica e conhecimento baseado em evidências.">
-  <div class="topline"></div>
-  <header class="shell header">
-    <a class="brand" href={base} aria-label="2ex-lab início">
-      <span class="brand-mark">2<span>e</span>x</span>
-      <span class="brand-name">2ex-lab<small>2E · NEURODIVERSIDADE · CIÊNCIA</small></span>
-    </a>
-    <nav aria-label="Navegação principal">
-      <a href={`${base}pesquisas/`}>Pesquisas</a>
-      <a href={`${base}categorias/`}>Temas</a>
-      <a href={`${base}#sobre`}>Sobre</a>
-      <a class="nav-cta" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">GitHub ↗</a>
-    </nav>
-  </header>
+<BaseLayout
+  title="2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências"
+  description="Pesquisa científica, sínteses críticas e conhecimento acessível sobre dupla excepcionalidade, altas habilidades e neurodivergências."
+>
+  <div class="site">
+    <header class="header">
+      <a class="wordmark" href={base} aria-label="2ex-lab, página inicial">2ex-lab<span>.</span></a>
+      <nav aria-label="Navegação principal">
+        <a href={`${base}pesquisas/`}>Pesquisas</a>
+        <a href={`${base}categorias/`}>Temas</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </header>
 
-  <main>
-    <section class="hero shell">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> LABORATÓRIO INDEPENDENTE · EST. 2026</div>
-        <h1>Conhecimento<br />com <em>evidência.</em></h1>
-        <p class="intro">Pesquisa científica sobre dupla excepcionalidade, altas habilidades e neurodivergências. Evidências recentes, sínteses críticas e conhecimento acessível — sem abrir mão do rigor.</p>
-        <div class="actions">
-          <a class="button" href={`${base}#areas`}>Explorar áreas <span>↗</span></a>
-          <a class="button secondary" href={`${base}#sobre`}>Conheça o laboratório</a>
+    <main>
+      <section class="intro">
+        <p class="kicker">LABORATÓRIO INDEPENDENTE DE PESQUISA</p>
+        <h1>Ciência sobre <em>dupla excepcionalidade</em> e neurodivergências.</h1>
+        <p class="lead">Um espaço independente para descobrir, analisar e compartilhar evidências sobre altas habilidades, superdotação e neurodiversidade.</p>
+        <p class="intro-links"><a href={`${base}pesquisas/`}>Explorar pesquisas <span aria-hidden="true">→</span></a><a href={`${base}categorias/`}>Ver temas <span aria-hidden="true">→</span></a></p>
+      </section>
+
+      <section class="content-section" aria-labelledby="latest-heading">
+        <div class="section-heading">
+          <p class="kicker">01 / PUBLICAÇÕES</p>
+          <h2 id="latest-heading">Pesquisas recentes</h2>
+          <a href={`${base}pesquisas/`}>Todas as pesquisas →</a>
         </div>
-        <div class="hero-note"><span class="note-line"></span> EVIDÊNCIA PRIMEIRO. SEMPRE.</div>
-      </div>
-      <div class="hero-art" aria-label="Composição gráfica abstrata representando conexões científicas">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="orbit orbit-three"></div>
-        <div class="core"><span>2ex</span><small>RESEARCH<br />NETWORK</small></div>
-        <span class="node node-a">DATA</span><span class="node node-b">IDEAS</span>
-        <span class="node node-c">EVIDENCE</span><span class="node node-d">SCIENCE</span>
-        <span class="cross cross-a">+</span><span class="cross cross-b">+</span>
-        <div class="art-caption">FIG. 001 — KNOWLEDGE SYSTEM</div>
-      </div>
-      <div class="hero-index"><span>01 / 04</span><span>DISCOVERY · SYNTHESIS · KNOWLEDGE</span></div>
-    </section>
+        {published.length > 0 ? (
+          <ol class="article-list">
+            {published.map((article) => (
+              <li>
+                <a class="article-link" href={`${base}pesquisas/${article.id}/`}>
+                  <span class="article-meta">{dateFormat.format(article.data.pubDate)} · {article.data.category}</span>
+                  <span class="article-title">{article.data.title}</span>
+                  <span class="article-description">{article.data.description}</span>
+                  <span class="read-more">Ler pesquisa →</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="empty-state">As pesquisas estão em preparação editorial. Em breve, esta seção reunirá estudos verificados e sínteses revisadas.</p>
+        )}
+      </section>
 
-    <section class="ticker" aria-label="Princípios do laboratório">
-      <div class="shell ticker-inner">
-        <span>RIGOR CIENTÍFICO</span><b>✳</b><span>TRANSPARÊNCIA</span><b>✳</b><span>ACESSO AO CONHECIMENTO</span><b>✳</b><span>REPRODUTIBILIDADE</span>
-      </div>
-    </section>
-
-    <section id="sobre" class="shell about section">
-      <div class="section-label"><span class="eyebrow">01 — SOBRE O 2EX-LAB</span><span class="rule"></span></div>
-      <div class="about-grid">
-        <h2>Ciência não precisa ser <em>inacessível.</em></h2>
-        <div class="about-text">
-          <p>O 2ex-lab é um laboratório independente dedicado à pesquisa e à divulgação científica sobre dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências.</p>
-          <p>Nosso objetivo é aproximar estudos confiáveis de pessoas, famílias, educadores e profissionais, organizando evidências sobre desenvolvimento, cognição, educação, saúde e inclusão.</p>
-          <a class="text-link" href="https://github.com/2exlab/2ex-lab/tree/main/docs">Conheça nossos princípios editoriais ↗</a>
+      <section class="content-section topics-section" aria-labelledby="topics-heading">
+        <div class="section-heading">
+          <p class="kicker">02 / ÁREAS DE INTERESSE</p>
+          <h2 id="topics-heading">Explore por tema</h2>
         </div>
-      </div>
-    </section>
-
-    <section id="areas" class="areas-section">
-      <div class="shell section">
-        <div class="section-label"><span class="eyebrow">02 — CAMPOS DE INVESTIGAÇÃO</span><span class="rule"></span></div>
-        <div class="areas-heading"><h2>Um campo de<br /><em>descobertas.</em></h2><p class="muted">Temas interconectados para compreender a dupla excepcionalidade e a diversidade neurológica.</p></div>
-        <div class="area-grid">
-          {areas.map((area) => (
-            <article class="area-card">
-              <div class="area-top"><span>{area.n}</span><span>↗</span></div>
-              <h3>{area.title}</h3>
-              <p>{area.desc}</p>
-              <div class="area-tags">{area.tags}</div>
-            </article>
+        <ul class="topic-list">
+          {topics.map(([name, description]) => (
+            <li><a href={`${base}categorias/`}><span class="topic-name">{name}</span><span class="topic-description">{description}</span><span aria-hidden="true">→</span></a></li>
           ))}
+        </ul>
+      </section>
+
+      <section id="sobre" class="content-section about-section">
+        <p class="kicker">03 / SOBRE O LABORATÓRIO</p>
+        <h2>Conhecimento acessível. <em>Rigor científico.</em></h2>
+        <div class="about-copy">
+          <p>O 2ex-lab é um laboratório independente dedicado à pesquisa e à divulgação científica sobre dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências.</p>
+          <p>Organizamos descobertas científicas e sínteses críticas para aproximar evidências de pessoas, famílias, educadores e profissionais. Diferenciamos estudos revisados por pares, preprints e outras fontes, explicitando métodos e limitações.</p>
+          <p>A automação auxilia a descoberta e a organização da literatura. A revisão humana e a aprovação editorial continuam obrigatórias antes de qualquer publicação.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="metodo" class="shell section method">
-      <div class="section-label"><span class="eyebrow">03 — COMO TRABALHAMOS</span><span class="rule"></span></div>
-      <div class="method-grid">
-        <h2>Da descoberta<br />à <em>compreensão.</em></h2>
-        <div class="steps">
-          <div class="step"><span>01</span><div><h3>Descobrir</h3><p>Identificar literatura relevante e fontes confiáveis.</p></div></div>
-          <div class="step"><span>02</span><div><h3>Verificar</h3><p>Conferir referências, métodos, contexto e limitações.</p></div></div>
-          <div class="step"><span>03</span><div><h3>Sintetizar</h3><p>Organizar achados com atribuição clara das evidências.</p></div></div>
-          <div class="step"><span>04</span><div><h3>Revisar e compartilhar</h3><p>Submeter cada publicação à revisão editorial humana.</p></div></div>
-        </div>
-      </div>
-    </section>
+      <section class="content-section principles">
+        <p class="kicker">NOSSO COMPROMISSO</p>
+        <p>Independência editorial · Transparência · Evidências verificáveis · Acesso aberto</p>
+      </section>
+    </main>
 
-    <section class="closing">
-      <div class="shell closing-inner">
-        <div class="eyebrow">EVIDÊNCIA, DIVERSIDADE E INCLUSÃO</div>
-        <h2>Compreender a diferença.<br /><em>Ampliar possibilidades.</em></h2>
-        <a class="button" href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noreferrer">Acompanhe o projeto ↗</a>
+    <footer class="footer">
+      <a class="wordmark" href={base}>2ex-lab<span>.</span></a>
+      <p>Pesquisa e divulgação científica sobre 2e e neurodivergências.</p>
+      <div class="footer-links">
+        <a href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://buymeacoffee.com/2exlab" target="_blank" rel="noopener noreferrer">Apoie o projeto</a>
       </div>
-    </section>
-  </main>
-
-  <footer class="shell footer">
-    <a class="brand" href={base}><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
-    <span>© 2026 2ex-lab · Ciência sobre 2e e neurodivergências.</span>
-    <div class="footer-links"><a href="https://buymeacoffee.com/2exlab" target="_blank" rel="noopener noreferrer">APOIE O 2EX-LAB ↗</a><a href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noopener noreferrer">OPEN SOURCE REPOSITORY ↗</a></div>
-  </footer>
+      <small>© 2026 2ex-lab</small>
+    </footer>
+  </div>
 </BaseLayout>
 
 <style>
-  .topline { height: 3px; background: var(--accent); }
-  .header { height: 88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
-  .brand { display:flex; align-items:center; gap:12px; }
-  .brand-mark { font:800 29px 'Manrope',sans-serif; letter-spacing:-.12em; color:var(--accent); }
-  .brand-mark span { color:var(--text); }
-  .brand-name { font:800 14px 'Manrope',sans-serif; letter-spacing:.02em; }
-  .brand-name small { display:block; margin-top:3px; color:var(--muted); font:9px 'DM Mono',monospace; letter-spacing:.13em; }
-  nav { display:flex; align-items:center; gap:32px; color:var(--muted); font-size:12px; }
-  nav a:hover { color:var(--accent); }
-  nav .nav-cta { border:1px solid var(--line); padding:10px 14px; color:var(--text); }
-  .hero { min-height:590px; position:relative; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; padding-top:55px; padding-bottom:90px; }
-  .hero-copy { position:relative; z-index:2; }
-  .pulse { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:9px; box-shadow:0 0 12px var(--accent); }
-  h1,h2,h3,p { margin-top:0; }
-  h1 { font:800 clamp(56px,7vw,88px)/.99 'Manrope',sans-serif; letter-spacing:-.075em; margin:27px 0 24px; }
-  h1 em,h2 em { color:var(--accent); font-style:normal; }
-  .intro { max-width:440px; color:var(--muted); font-size:16px; line-height:1.8; }
-  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
-  .hero-note { margin-top:54px; display:flex; align-items:center; gap:12px; font:10px 'DM Mono',monospace; color:var(--muted); letter-spacing:.12em; }
-  .note-line { width:30px; height:1px; background:var(--accent); }
-  .hero-art { height:420px; position:relative; display:grid; place-items:center; overflow:hidden; }
-  .orbit { position:absolute; width:340px; height:340px; border:1px solid rgba(185,239,115,.23); border-radius:50%; transform:rotate(-28deg) scaleY(.48); }
-  .orbit-two { width:290px; height:290px; transform:rotate(52deg) scaleY(.7); border-color:rgba(185,239,115,.35); }
-  .orbit-three { width:240px; height:240px; transform:rotate(0) scaleY(.9); border-color:rgba(185,239,115,.13); }
-  .core { width:138px; height:138px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#344c35,#17251e 72%); border:1px solid rgba(185,239,115,.6); box-shadow:0 0 70px rgba(185,239,115,.1); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1; }
-  .core span { font:800 38px 'Manrope'; color:var(--accent); letter-spacing:-.1em; }
-  .core small { font:8px 'DM Mono'; text-align:center; letter-spacing:.13em; line-height:1.5; color:var(--muted); margin-top:5px; }
-  .node { position:absolute; z-index:2; padding:8px 10px; border:1px solid var(--line); background:var(--bg); color:var(--muted); font:9px 'DM Mono'; letter-spacing:.12em; }
-  .node-a { top:49px; left:46%; }.node-b { right:0; top:47%; }.node-c { bottom:54px; left:14%; }.node-d { top:42%; left:0; }
-  .cross { position:absolute; color:var(--accent); font:20px 'DM Mono'; }.cross-a { top:20%; right:19%; }.cross-b { bottom:19%; right:28%; }
-  .art-caption { position:absolute; bottom:2px; right:0; color:#71877b; font:9px 'DM Mono'; letter-spacing:.13em; }
-  .hero-index { position:absolute; bottom:24px; left:0; right:0; display:flex; justify-content:space-between; color:#71877b; font:9px 'DM Mono'; letter-spacing:.12em; }
-  .ticker { border-block:1px solid var(--line); background:#14211f; }
-  .ticker-inner { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--muted); font:10px 'DM Mono'; letter-spacing:.13em; }
-  .ticker b { color:var(--accent); font-size:15px; font-weight:400; }
-  .section { padding-top:110px; padding-bottom:110px; }
-  .section-label { display:flex; align-items:center; gap:22px; }
-  .rule { height:1px; background:var(--line); flex:1; }
-  .about-grid { display:grid; grid-template-columns:1fr .8fr; gap:90px; margin-top:55px; }
-  h2 { font:800 clamp(37px,5vw,58px)/1.1 'Manrope'; letter-spacing:-.065em; margin-bottom:0; }
-  .about-text { padding-top:8px; color:var(--muted); font-size:15px; line-height:1.9; }
-  .text-link { display:inline-block; color:var(--accent); font-size:12px; margin-top:17px; border-bottom:1px solid rgba(185,239,115,.35); padding-bottom:6px; }
-  .areas-section { background:#14211f; border-block:1px solid var(--line); }
-  .areas-heading { display:flex; align-items:end; justify-content:space-between; margin:48px 0 38px; }
-  .areas-heading p { max-width:260px; font-size:13px; line-height:1.7; margin-bottom:5px; }
-  .area-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
-  .area-card { min-height:230px; padding:23px 20px; border-right:1px solid var(--line); display:flex; flex-direction:column; }
-  .area-card:last-child { border:0; }
-  .area-top { display:flex; justify-content:space-between; color:var(--accent); font:11px 'DM Mono'; }
-  .area-top span:last-child { color:var(--muted); }
-  .area-card h3 { font:700 18px 'Manrope'; letter-spacing:-.04em; margin:36px 0 10px; }
-  .area-card p { color:var(--muted); font-size:12px; line-height:1.7; }
-  .area-tags { margin-top:auto; padding-top:18px; color:#82978a; font:8px 'DM Mono'; letter-spacing:.08em; line-height:1.8; }
-  .method-grid { display:grid; grid-template-columns:1fr 1fr; gap:100px; margin-top:55px; }
-  .steps { border-top:1px solid var(--line); }
-  .step { display:grid; grid-template-columns:42px 1fr; gap:15px; padding:22px 0; border-bottom:1px solid var(--line); }
-  .step>span { color:var(--accent); font:11px 'DM Mono'; padding-top:4px; }
-  .step h3 { font:700 16px 'Manrope'; margin:0 0 6px; }
-  .step p { color:var(--muted); font-size:12px; line-height:1.7; margin:0; }
-  .closing { background:var(--accent); color:#172116; padding:75px 0 80px; }
-  .closing .eyebrow { color:#435b32; }
-  .closing h2 { font-size:clamp(43px,6vw,70px); margin:22px 0 28px; }
-  .closing h2 em { color:#536e3d; }
-  .closing .button { background:#17251b; border-color:#17251b; color:var(--accent); }
-  .footer { min-height:100px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font:9px 'DM Mono'; letter-spacing:.06em; }
-  .footer .brand-name { color:var(--text); font:800 13px 'Manrope'; letter-spacing:0; }
-  .footer .brand-name small { font:8px 'DM Mono'; color:var(--muted); letter-spacing:.1em; }
-  .footer-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }\n  .footer-links a { color:var(--accent); }
-  @media(max-width:850px) {
-    .hero { grid-template-columns:1fr  .8fr; }.hero-art { transform:scale(.85); }
-    .about-grid,.method-grid { gap:45px; }.area-grid { grid-template-columns:repeat(2,1fr); }
-    .area-card:nth-child(2) { border-right:0; }.area-card:nth-child(-n+2) { border-bottom:1px solid var(--line); }
-    .ticker-inner { flex-wrap:wrap; justify-content:center; padding-block:18px; }
+  .site { width: min(820px, calc(100% - 40px)); margin: 0 auto; }
+  .header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .wordmark { font-size: 22px; font-weight: 750; letter-spacing: -.07em; }
+  .wordmark span { color: var(--accent); }
+  nav { display: flex; gap: 25px; color: var(--muted); font-size: 13px; }
+  nav a:hover, .footer a:hover, .section-heading > a:hover { color: var(--accent); }
+  .intro { padding: 100px 0 88px; }
+  .kicker { margin: 0 0 19px; color: var(--accent); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { max-width: 760px; margin: 0; font-size: clamp(40px, 7vw, 66px); line-height: 1.08; letter-spacing: -.055em; font-weight: 700; }
+  h1 em, h2 em { color: var(--accent); font-style: normal; }
+  .lead { max-width: 610px; margin: 25px 0 0; color: var(--muted); font-size: 18px; line-height: 1.75; }
+  .intro-links { display: flex; gap: 25px; flex-wrap: wrap; margin: 29px 0 0; font-size: 14px; }
+  .intro-links a { color: var(--accent); }
+  .content-section { padding: 57px 0 62px; border-top: 1px solid var(--line); }
+  .section-heading { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 20px; margin-bottom: 25px; }
+  .section-heading .kicker { grid-column: 1 / -1; margin-bottom: 0; }
+  h2 { margin: 0; font-size: clamp(27px, 4vw, 36px); line-height: 1.2; letter-spacing: -.04em; }
+  .section-heading > a { color: var(--muted); font-size: 12px; }
+  .article-list, .topic-list { list-style: none; padding: 0; margin: 0; }
+  .article-list li { border-top: 1px solid var(--line); }
+  .article-link { display: grid; gap: 8px; padding: 22px 0; }
+  .article-meta { color: var(--accent); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .article-title { font-size: 19px; font-weight: 650; line-height: 1.4; }
+  .article-description { max-width: 680px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .read-more { color: var(--accent); font-size: 12px; }
+  .empty-state { max-width: 620px; padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.8; }
+  .topics-section { padding-bottom: 65px; }
+  .topic-list { border-top: 1px solid var(--line); margin-top: 25px; }
+  .topic-list li { border-bottom: 1px solid var(--line); }
+  .topic-list a { display: grid; grid-template-columns: minmax(170px, .8fr) 1.5fr 20px; align-items: baseline; gap: 15px; padding: 16px 0; }
+  .topic-name { font-size: 15px; font-weight: 600; }
+  .topic-description { color: var(--muted); font-size: 13px; }
+  .topic-list a > span:last-child { color: var(--accent); text-align: right; }
+  .about-section h2 { max-width: 600px; margin-bottom: 24px; }
+  .about-copy { max-width: 690px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+  .about-copy p { margin: 0 0 15px; }
+  .principles p:last-child { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+  .footer { padding: 28px 0 35px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 13px 25px; }
+  .footer p { flex: 1; min-width: 220px; margin: 0; color: var(--muted); font-size: 12px; }
+  .footer-links { display: flex; gap: 18px; font-size: 12px; }
+  .footer small { width: 100%; color: var(--muted); font-size: 10px; }
+  @media (max-width: 560px) {
+    .site { width: min(100% - 32px, 820px); }
+    .header { min-height: 66px; }
+    nav { gap: 15px; font-size: 12px; }
+    .intro { padding: 75px 0 66px; }
+    .lead { font-size: 16px; }
+    .section-heading { grid-template-columns: 1fr; }
+    .section-heading > a { margin-top: 3px; }
+    .topic-list a { grid-template-columns: 1fr 20px; gap: 4px 10px; }
+    .topic-description { grid-column: 1; grid-row: 2; }
+    .topic-list a > span:last-child { grid-column: 2; grid-row: 1 / 3; }
+    .content-section { padding: 44px 0 48px; }
   }
-  @media(max-width:640px) {
-    .header { height:72px; } nav { gap:14px; font-size:11px; } nav a:nth-child(1),nav a:nth-child(3) { display:none; }
-    .hero { display:block; padding-top:72px; padding-bottom:90px; min-height:0; }
-    h1 { font-size:62px; }.hero-art { height:300px; margin:18px -15px 0; transform:scale(.82); }
-    .hero-index { bottom:22px; font-size:8px; }.hero-index span:last-child { max-width:55%; text-align:right; }
-    .ticker-inner { font-size:8px; gap:10px; }.ticker-inner b { font-size:11px; }
-    .section { padding-top:76px; padding-bottom:76px; }.about-grid,.method-grid { grid-template-columns:1fr; gap:28px; margin-top:35px; }
-    .areas-heading { display:block; margin:35px 0 25px; }.areas-heading p { margin-top:18px; }
-    .area-card { min-height:215px; padding:17px 14px; }.area-card h3 { font-size:16px; margin-top:27px; }
-    .closing { padding:65px 0; }.footer { padding-block:25px; flex-wrap:wrap; }.footer>span { order:3; width:100%; }
-  }
-  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
 </style>
