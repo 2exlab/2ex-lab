@@ -1,6 +1,6 @@
 ---
-interface Props { title?: string; description?: string; }
-const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.' } = Astro.props;
+interface Props { title?: string; description?: string; ogType?: 'website' | 'article'; }
+const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.', ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
@@ -14,7 +14,7 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="2ex-lab — Pesquisas" href={`${base}rss.xml`} />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="2ex-lab" />
+    <meta property="og:type" content={ogType} /><meta property="og:site_name" content="2ex-lab" />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#FFFFFF" /><link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
