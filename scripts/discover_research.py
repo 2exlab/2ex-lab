@@ -92,6 +92,8 @@ def main() -> None:
     limit = int(config.get("max_results_per_topic", 12))
     INBOX_PATH.parent.mkdir(parents=True, exist_ok=True)
 
+    allowed_topic_ids = {topic["id"] for topic in config["topics"]}
+
     if INBOX_PATH.exists():
         existing_data = json.loads(INBOX_PATH.read_text(encoding="utf-8"))
         existing = existing_data.get("records", [])
@@ -101,6 +103,12 @@ def main() -> None:
     by_key = {}
     today = date.today().isoformat()
     for record in existing:
+        # Keep only records associated with the current editorial scope.
+        record_topics = set(record.get("topic_ids") or [])
+        if record.get("topic_id"):
+            record_topics.add(record["topic_id"])
+        if not record_topics.intersection(allowed_topic_ids):
+            continue
         # Exclude records with future publication dates; index metadata can be corrected later.
         if record.get("publication_date") and record["publication_date"] > today:
             continue
