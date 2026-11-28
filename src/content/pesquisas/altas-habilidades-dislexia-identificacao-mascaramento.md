@@ -15,7 +15,9 @@ tags:
   - "avaliacao"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1002/dys.1763"
 citations:
   - title: "Twice-exceptionality unmasked: A systematic narrative review of the literature on identifying dyslexia in the gifted child"
