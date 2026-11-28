@@ -125,8 +125,10 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
+    # DOI and OpenAlex ID are aliases for the same work; emit each object once.
+    unique_records = {id(record): record for record in by_key.values()}
     records = sorted(
-        by_key.values(),
+        unique_records.values(),
         key=lambda item: (item.get("publication_date") or "", item.get("title") or ""),
         reverse=True
     )
