@@ -20,7 +20,8 @@ export function getStaticPaths() {
   ['vida-adulta-e-envelhecimento','Vida adulta e envelhecimento'],
   ['inclusao-acessibilidade-e-direitos','Inclusão, acessibilidade e direitos'],
   ['genetica-e-fatores-biologicos','Genética e fatores biológicos'],
-  ['interseccionalidade-e-diversidade','Interseccionalidade e diversidade']
+  ['interseccionalidade-e-diversidade','Interseccionalidade e diversidade'],
+  ['tecnologia-assistiva-e-ia-de-suporte','Tecnologias assistivas e IA de suporte']
 ];
   return categories.map(([slug, title]) => ({ params: { slug }, props: { title } }));
 }
