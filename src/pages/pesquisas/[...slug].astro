@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleAudioPlayer from '../../components/ArticleAudioPlayer.astro';
 import { getCollection, render } from 'astro:content';
 import { researchCategories } from '../../data/categories';
 export async function getStaticPaths() {
@@ -40,7 +39,6 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
 <h1>{article.data.title}</h1><p class="dek">{article.data.description}</p>
 <div class="metadata"><span>PUBLICADO EM {article.data.pubDate.toLocaleDateString('pt-BR', dateOptions)}</span>{article.data.updatedDate && article.data.updatedDate.valueOf() > article.data.pubDate.valueOf() && <span> · ATUALIZADO EM {article.data.updatedDate.toLocaleDateString('pt-BR', dateOptions)}</span>}{article.data.authors.length>0&&<span> · {article.data.authors.join(', ')}</span>}</div>
 <div class="notice">SÍNTESE EDITORIAL · REVISADO POR {article.data.reviewedBy} EM {article.data.reviewedAt?.toLocaleDateString('pt-BR', dateOptions)}</div>
-<ArticleAudioPlayer text={article.body} />
 <article class="prose"><Content /></article>
 <section class="related" aria-labelledby="related-heading"><h2 id="related-heading">Continue explorando</h2><div class="related-list">{relatedArticles.map((related)=><a href={`${base}pesquisas/${related.id}/`}><strong>{related.data.title}</strong><span>{related.data.description}</span><small>Ler pesquisa →</small></a>)}</div></section>
 <section class="article-tags" aria-label="Tags do artigo"><h2>Explore este conteúdo</h2><div class="tag-list">{article.data.tags.map((tag)=><a href={`${base}tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div></section>
