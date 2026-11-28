@@ -1,7 +1,8 @@
 ---
 title: "Dupla excepcionalidade: identificação, mascaramento e avaliação"
-description: "O que revisões e meta-análises recentes mostram sobre a identificação de estudantes 2e, o mascaramento de habilidades e limites de avaliações isoladas."
+description: "Síntese de quatro revisões e meta-análises sobre dupla excepcionalidade, mascaramento cognitivo e limites dos métodos de identificação."
 pubDate: 2026-11-28
+updatedDate: 2026-11-28
 authors:
   - "Equipe editorial 2ex-lab"
 category: "dupla-excepcionalidade-2e"
@@ -15,7 +16,10 @@ tags:
   - "neurodivergencia"
 sourceType: "review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "synthesis-draft"
+editorialStatus: "published"
+doi: "10.1177/1932202X251387416"
+reviewedBy: "Revisão editorial assistida por IA; publicação autorizada pelo responsável editorial"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1177/1932202X251387416"
 citations:
   - title: "Identifying Twice-Exceptional Students: A Systematic Research Review"
@@ -32,7 +36,7 @@ citations:
     doi: "10.1002/dys.1763"
 ---
 
-A dupla excepcionalidade (2e) descreve situações em que altas habilidades ou potencial elevado coexistem com uma deficiência, condição do neurodesenvolvimento ou diferença de aprendizagem. O ponto central não é somar dois rótulos: é compreender como forças e dificuldades podem interagir e influenciar o desempenho, a participação e a identificação.
+A dupla excepcionalidade (2e), também chamada *twice-exceptionality*, é empregada na literatura educacional para descrever a coexistência de altas habilidades ou superdotação com uma deficiência ou condição que afeta a aprendizagem e o desenvolvimento. As definições operacionais variam entre estudos e contextos. O ponto central não é somar dois rótulos: é compreender como forças e dificuldades podem interagir e influenciar o desempenho, a participação e os processos de identificação.
 
 Revisões e meta-análises recentes indicam um problema recorrente: procedimentos baseados em um único indicador podem deixar parte desse perfil invisível. A literatura também mostra que ainda há uma distância entre descrever características 2e e testar intervenções educacionais.
 
@@ -56,13 +60,13 @@ O mascaramento, nesse contexto, descreve uma interação possível entre pontos 
 
 Esse fenômeno não deve ser presumido em toda pessoa 2e. É uma hipótese interpretativa que precisa ser examinada à luz de dados individuais.
 
-Uma meta-análise bayesiana de três níveis comparou resultados em escalas Wechsler de pessoas 2e e de pessoas identificadas como dotadas. O trabalho reuniu 95 tamanhos de efeito de 15 estudos, com 2.106 participantes. Nos grupos 2e com dificuldades de aprendizagem, os resultados médios foram inferiores aos do grupo de comparação com altas habilidades em QI total, memória de trabalho e velocidade de processamento. No grupo 2e com TDAH, a diferença relatada em relação ao grupo com altas habilidades apareceu na velocidade de processamento.
+Uma meta-análise bayesiana de três níveis comparou resultados em escalas Wechsler de pessoas 2e e de pessoas identificadas como dotadas. O trabalho reuniu 95 tamanhos de efeito de 15 estudos, com 2.106 participantes. Nos grupos 2e com dificuldades de aprendizagem, os resultados médios foram inferiores aos do grupo de comparação com altas habilidades em QI total (g = −0,62), memória de trabalho (g = −0,79) e velocidade de processamento (g = −0,75). No grupo 2e com TDAH, a diferença relatada em relação ao grupo com altas habilidades apareceu apenas na velocidade de processamento (g = −0,55). Os tamanhos de efeito descrevem diferenças médias entre os grupos analisados, não previsões sobre indivíduos.
 
 Esses resultados não são um perfil universal nem servem para inferir diagnóstico individual. Eles mostram por que uma pontuação única de QI pode ser insuficiente para compreender perfis heterogêneos.
 
 ## O que as revisões recentes encontraram sobre identificação?
 
-Uma revisão sistemática de Ozturk e Tan, publicada primeiro online em 2025 e incluída em edição de 2026 do *Journal of Advanced Academics*, reuniu 22 estudos empíricos revisados por pares, publicados em inglês ou turco, sobre identificação de estudantes 2e. Treze estudos utilizaram apenas métodos formais; nove combinaram métodos formais e informais. Os autores observaram que os estudos empregavam múltiplos critérios e que nenhum critério isolado deveria ser considerado suficiente para identificar estudantes 2e.
+Uma revisão sistemática de Ozturk e Tan, publicada online em outubro de 2025 e incluída no volume 37, número 2, de maio de 2026 do *Journal of Advanced Academics*, reuniu 22 estudos empíricos revisados por pares, publicados em inglês ou turco, sobre identificação de estudantes 2e. Treze estudos utilizaram apenas métodos formais; nove combinaram métodos formais e informais. Os autores observaram que os estudos empregavam múltiplos critérios e que nenhum critério isolado deveria ser considerado suficiente para identificar estudantes 2e.
 
 Uma segunda revisão sistemática, de Maki e colaboradores, publicada online em junho de 2026 e incluída no volume de setembro de 2026 do *Journal for the Education of the Gifted*, examinou características dos participantes, práticas de identificação e avaliação, mascaramento e objetivos dos estudos. Os autores relatam que a maioria dos participantes havia sido identificada como 2e pela própria escola, e não por serviços médicos ou psicológicos; testes de inteligência eram o principal método usado para identificar altas habilidades. No resumo publicado, 60% dos estudos discutiam o mascaramento, mas apenas 7% descreviam como os procedimentos de identificação consideravam esse efeito. Cerca de 80% dos estudos descreviam características e opções de avaliação; 15% exploravam intervenções.
 
@@ -78,7 +82,7 @@ Na prática, a interpretação deve considerar o conjunto de resultados, a hist�
 
 ## Um exemplo específico: altas habilidades e dislexia
 
-Uma revisão narrativa sistemática publicada em 2024 examinou a literatura sobre crianças com altas habilidades e dislexia. Os autores descrevem uma base de pesquisa ainda pequena. Os resultados sugerem que pontos fortes, especialmente em linguagem oral, podem compensar parcialmente dificuldades de leitura e ortografia, a ponto de elas não atingirem alguns critérios diagnósticos padronizados.
+Uma revisão narrativa sistemática publicada em 2024 examinou a literatura sobre crianças com altas habilidades e dislexia. A busca inicial encontrou cinco estudos empíricos específicos sobre esse grupo; buscas ampliadas localizaram mais três estudos sobre altas habilidades e dificuldades de leitura, dos quais dois foram excluídos por problemas nos critérios de identificação. Os autores, portanto, descrevem uma base de pesquisa ainda pequena. A revisão considerou artigos em inglês publicados entre 2002 e 2022 e participantes de 5 a 18 anos. Os resultados sugerem que pontos fortes, especialmente em linguagem oral, podem compensar parcialmente dificuldades de leitura e ortografia, a ponto de elas não atingirem alguns critérios diagnósticos padronizados.
 
 Ao mesmo tempo, os estudos revisados apontaram desempenho inferior em leitura de palavras, fluência de leitura e ortografia quando comparado a grupos de controle e a pares com altas habilidades sem dislexia.
 
@@ -107,7 +111,7 @@ Pesquisas futuras precisam avaliar não apenas como reconhecer perfis 2e, mas qu
 
 ## Conclusão
 
-A principal mensagem das pesquisas examinadas é metodológica: dupla excepcionalidade não deve ser avaliada por um indicador isolado. Habilidades elevadas e dificuldades podem coexistir, influenciar o desempenho observado e exigir uma leitura integrada do perfil.
+A principal mensagem das pesquisas examinadas é metodológica: dupla excepcionalidade não deve ser avaliada por um indicador isolado. As quatro fontes aqui sintetizadas são revisões e uma meta-análise publicadas em periódicos revisados por pares; esta página é uma síntese editorial do 2ex-lab, não um artigo original nem uma revisão sistemática independente. Habilidades elevadas e dificuldades podem coexistir, influenciar o desempenho observado e exigir uma leitura integrada do perfil.
 
 As revisões recentes também apontam uma lacuna entre identificar estudantes 2e e testar intervenções que respondam às suas necessidades. Uma prática responsável deve reconhecer potencial, investigar barreiras, explicitar incertezas e evitar transformar resultados de pesquisa em diagnósticos individuais.
 
@@ -120,4 +124,4 @@ As revisões recentes também apontam uma lacuna entre identificar estudantes 2e
 
 ---
 
-**Nota editorial:** este é um primeiro rascunho de síntese baseado nos metadados e resumos públicos das referências listadas. Antes de publicação, é necessário conferir o texto integral e os métodos dos estudos, verificar os detalhes bibliográficos, revisar cada afirmação e registrar a aprovação humana.
+**Nota editorial:** a síntese foi elaborada a partir dos resumos públicos das revisões de Ozturk e Tan, Maki et al. e Atmaca e Baloğlu, e da leitura do texto integral disponível da revisão de Kranz, Serry e Snow. Como os textos integrais de três fontes não estavam publicamente acessíveis nesta revisão, não atribuímos a elas detalhes metodológicos além dos apresentados nos resumos. Esta limitação deve ser considerada na interpretação.
