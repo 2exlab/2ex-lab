@@ -10,8 +10,9 @@ export async function getStaticPaths() {
 const { tag } = Astro.props;
 const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
 const matches = articles.filter((article) => article.data.tags.includes(tag));
+const robots = matches.length >= 2 ? 'index,follow,max-image-preview:large' : 'noindex,follow';
 ---
-<BaseLayout title={`#${tag} | 2ex-lab`} description={`Pesquisas científicas relacionadas a ${tag}.`}>
+<BaseLayout title={`#${tag} | 2ex-lab`} description={`Pesquisas científicas relacionadas a ${tag}.`} robots={robots}>
   <main id="main-content" class="shell page"><a class="back" href={`${base}tags/`}>← Todas as tags</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>#{tag}</h1>
     {matches.length ? <ul>{matches.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <p class="muted">Nenhuma publicação associada a esta tag.</p>}
   </main>
