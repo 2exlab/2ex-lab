@@ -2,12 +2,13 @@
 
 **Ciência, pesquisa e conhecimento sobre dupla excepcionalidade e neurodivergências.**
 
-2ex-lab é um projeto independente de curadoria e divulgação científica dedicado à dupla excepcionalidade (2e), às altas habilidades/superdotação e às neurodivergências. O projeto acompanha pesquisas recentes e organiza evidências sobre desenvolvimento, cognição, educação, identificação, saúde, inclusão e vida adulta.
+2ex-lab é um projeto independente de curadoria e divulgação científica dedicado à dupla excepcionalidade (2e), às altas habilidades/superdotação e às neurodivergências. Acompanha pesquisas recentes e organiza evidências sobre cognição, desenvolvimento, educação, identificação, saúde, inclusão e vida adulta. Tecnologias assistivas e inteligência artificial são abordadas como recursos de suporte às pessoas — não como temas centrais desvinculados desse propósito.
 
 ## Princípios editoriais
 
 - **Evidência antes de opinião:** afirmações devem ser rastreáveis a fontes científicas confiáveis.
-- **Escopo especializado:** foco em 2e, altas habilidades/superdotação e neurodivergências relacionadas.
+- **Escopo especializado:** foco em 2e, altas habilidades/superdotação e neurodivergências.
+- **Tecnologia centrada nas pessoas:** IA e ferramentas digitais só entram quando apoiam acessibilidade, aprendizagem, comunicação, autonomia, participação ou bem-estar.
 - **Precisão conceitual:** neurodivergência não é diagnóstico único; não generalizar experiências individuais.
 - **Proveniência clara:** distinguir resultados dos estudos, interpretação e comentário editorial.
 - **Revisão humana:** rascunhos automatizados não são publicados como ciência revisada.
@@ -19,10 +20,11 @@
 2. Altas habilidades e superdotação.
 3. Autismo, TDAH, dislexia e outras neurodivergências.
 4. Cognição, funções executivas, processamento sensorial e neurociência.
-5. Identificação, avaliação, diagnóstico diferencial e subidentificação.
+5. Identificação, avaliação, diagnóstico diferencial, mascaramento e subidentificação.
 6. Educação, práticas pedagógicas e adaptações.
 7. Saúde mental, bem-estar, vida adulta e envelhecimento.
 8. Inclusão, acessibilidade, direitos e interseccionalidade.
+9. Tecnologias assistivas e IA como suporte, avaliadas por evidências, acessibilidade, privacidade, riscos e impacto na autonomia.
 
 ## Roteiro
 
