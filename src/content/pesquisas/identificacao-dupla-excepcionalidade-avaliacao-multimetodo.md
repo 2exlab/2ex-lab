@@ -15,7 +15,9 @@ tags:
   - "educacao-inclusiva"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1177/01623532261459140"
 citations:
   - title: "Seeing Both Sides: A Systematic Review of Identification Methods for Twice-Exceptional Learners"
