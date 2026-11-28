@@ -40,7 +40,7 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'lo
             {published.map((article) => (
               <li>
                 <a class="article-link" href={`${base}pesquisas/${article.id}/`}>
-                  <span class="article-meta">{dateFormat.format(article.data.pubDate)} · {article.data.category}</span>
+                  <span class="article-meta">{dateFormat.format(article.data.pubDate)} · {researchCategories.find((item) => item.slug === article.data.category)?.title ?? article.data.category}</span>
                   <span class="article-title">{article.data.title}</span>
                   <span class="article-description">{article.data.description}</span>
                   <span class="read-more">Ler pesquisa →</span>
