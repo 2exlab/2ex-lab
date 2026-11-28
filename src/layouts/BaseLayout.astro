@@ -1,6 +1,6 @@
 ---
-interface Props { title?: string; description?: string; ogType?: 'website' | 'article'; }
-const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.', ogType = 'website' } = Astro.props;
+interface Props { title?: string; description?: string; ogType?: 'website' | 'article'; publishedAt?: string; modifiedAt?: string; }
+const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.', ogType = 'website', publishedAt, modifiedAt } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
@@ -14,7 +14,10 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="2ex-lab — Pesquisas" href={`${base}rss.xml`} />
-    <meta property="og:type" content={ogType} /><meta property="og:site_name" content="2ex-lab" />
+    <meta property="og:type" content={ogType} /><meta property="og:site_name" content="2ex-lab" /><meta property="og:locale" content="pt_BR" />
+    {publishedAt && <meta property="article:published_time" content={publishedAt} />}
+    {modifiedAt && <meta property="article:modified_time" content={modifiedAt} />}
+    {modifiedAt && <meta property="og:updated_time" content={modifiedAt} />}
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -57,7 +60,7 @@ const path = Astro.url.pathname;
 .site-header nav,.site-footer nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;color:var(--muted);font-size:13px}.site-header nav a,.site-footer nav a{transition:color .18s ease}.site-header nav a:hover,.site-footer nav a:hover,.site-header nav a[aria-current="page"]{color:var(--accent)}
 .shell{width:min(var(--content-width),calc(100% - 2 * var(--page-gutter)));margin-inline:auto}.page,.article-page{padding-top:clamp(28px,4vw,40px);padding-bottom:clamp(64px,9vw,96px)}
 .site-footer{border-top:1px solid var(--line);background:var(--bg)}.footer-inner{width:min(var(--content-width),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding:28px 0 32px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 28px}.footer-brand .brand-name{font-size:19px}.footer-inner>p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.footer-inner nav{grid-column:1/-1;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:12px 22px}.footer-inner small{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.6}
-@media(max-width:560px){:root{--page-gutter:16px}.header-inner{min-height:66px;gap:12px;align-items:center}.brand-name{font-size:20px}.site-header nav{gap:10px 12px;font-size:11px;justify-content:flex-end}.footer-inner{grid-template-columns:1fr;gap:12px}.footer-inner nav,.footer-inner small{grid-column:1}}
+@media(max-width:560px){:root{--page-gutter:16px}.header-inner{min-height:66px;gap:12px;align-items:center}.brand-name{font-size:20px}.site-header nav{gap:10px 12px;font-size:11px;justify-content:flex-end}.site-header nav a{min-height:36px;display:inline-flex;align-items:center}.footer-inner{grid-template-columns:1fr;gap:12px}.footer-inner nav,.footer-inner small{grid-column:1}}
 @media(max-width:380px){.header-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:12px}.site-header nav{width:100%;justify-content:space-between;gap:8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
