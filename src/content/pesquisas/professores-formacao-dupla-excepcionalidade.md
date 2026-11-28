@@ -15,7 +15,9 @@ tags:
   - "praticas-pedagogicas"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1080/13598139.2026.2670272"
 citations:
   - title: "Twice exceptional students and their teachers: A systematic review"
