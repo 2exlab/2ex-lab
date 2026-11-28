@@ -13,7 +13,7 @@ const canonical = new URL(`${base}pesquisas/${article.id}/`, 'https://2exlab.git
 const category = researchCategories.find((item) => item.slug === article.data.category);
 const shareTitle = encodeURIComponent(article.data.title);
 const shareUrl = encodeURIComponent(canonical.toString());
-const structuredData = {'@context':'https://schema.org','@type':'ScholarlyArticle',headline:article.data.title,description:article.data.description,datePublished:article.data.pubDate.toISOString(),dateModified:(article.data.updatedDate??article.data.pubDate).toISOString(),author:article.data.authors.map((name)=>({'@type':'Organization',name})),url:canonical.toString(),isBasedOn:article.data.citations.map((source)=>source.url),identifier:article.data.doi?`https://doi.org/${article.data.doi}`:undefined};
+const structuredData = {'@context':'https://schema.org','@type':'Article',headline:article.data.title,description:article.data.description,datePublished:article.data.pubDate.toISOString(),dateModified:(article.data.updatedDate??article.data.pubDate).toISOString(),inLanguage:'pt-BR',isAccessibleForFree:true,articleSection:category?.title??article.data.category,keywords:article.data.tags,author:article.data.authors.map((name)=>({'@type':'Organization',name})),publisher:{'@type':'Organization',name:'2ex-lab',url:'https://2exlab.github.io/'},mainEntityOfPage:canonical.toString(),url:canonical.toString(),isBasedOn:article.data.citations.map((source)=>source.url),identifier:article.data.doi?`https://doi.org/${article.data.doi}`:undefined};
 const affiliateRecommendations = article.data.recommendations.filter((item) => item.relationship === 'affiliate');
 ---
 <BaseLayout title={`${article.data.title} | 2ex-lab`} description={article.data.description}>
