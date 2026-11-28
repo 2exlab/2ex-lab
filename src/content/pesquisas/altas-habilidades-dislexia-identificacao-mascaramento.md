@@ -4,7 +4,7 @@ description: "Uma revisão da literatura sobre perfis discrepantes, leitura, esc
 pubDate: 2026-11-28
 authors:
   - "Equipe editorial 2ex-lab"
-category: "dupla-excepcionalidade-2e"
+category: "dislexia-e-aprendizagem"
 tags:
   - "dupla-excepcionalidade"
   - "altas-habilidades"
