@@ -2,29 +2,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
+const categories = [
+  ['dupla-excepcionalidade-2e','Dupla excepcionalidade (2e)'],
+  ['altas-habilidades-superdotacao','Altas habilidades e superdotação'],
+  ['autismo','Autismo'],
+  ['tdah','TDAH'],
+  ['dislexia-e-aprendizagem','Dislexia e aprendizagem'],
+  ['coordenacao-e-desenvolvimento-motor','Coordenação e desenvolvimento motor'],
+  ['linguagem-e-comunicacao','Linguagem e comunicação'],
+  ['tourette-e-tiques','Tourette e tiques'],
+  ['neurociencia-e-cognicao','Neurociência e cognição'],
+  ['identificacao-avaliacao-e-diagnostico','Identificação e avaliação'],
+  ['educacao-e-praticas-pedagogicas','Educação e práticas pedagógicas'],
+  ['saude-mental-e-bem-estar','Saúde mental e bem-estar'],
+  ['vida-adulta-e-envelhecimento','Vida adulta e envelhecimento'],
+  ['inclusao-acessibilidade-e-direitos','Inclusão, acessibilidade e direitos'],
+  ['genetica-e-fatores-biologicos','Genética e fatores biológicos'],
+  ['interseccionalidade-e-diversidade','Interseccionalidade e diversidade']
+];
 export function getStaticPaths() {
-  const categories = [
-    ['biologia-e-ciencias-da-vida','Biologia e ciências da vida'],
-    ['medicina-e-saude','Medicina e saúde'],
-    ['quimica-e-materiais','Química e materiais'],
-    ['fisica-e-astronomia','Física e astronomia'],
-    ['terra-e-meio-ambiente','Terra e meio ambiente'],
-    ['matematica-e-estatistica','Matemática e estatística'],
-    ['computacao-e-inteligencia-artificial','Computação e inteligência artificial'],
-    ['engenharia-e-tecnologia','Engenharia e tecnologia'],
-    ['ciencias-sociais','Ciências sociais'],
-    ['humanidades-e-filosofia-da-ciencia','Humanidades e filosofia da ciência'],
-    ['pesquisa-interdisciplinar','Pesquisa interdisciplinar']
-  ];
   return categories.map(([slug, title]) => ({ params: { slug }, props: { title } }));
 }
 const { slug } = Astro.params;
 const { title } = Astro.props;
 const articles = await getCollection('articles', ({data}) => data.editorialStatus === 'published' && data.category === slug);
 ---
-<BaseLayout title={`${title} | 2ex-lab`} description={`Pesquisas e sínteses científicas em ${title}.`}>
-  <main class="shell page"><a class="back" href={`${base}categorias/`}>← Todas as categorias</a><p class="eyebrow">ÁREA CIENTÍFICA</p><h1>{title}</h1>
-    {articles.length ? <ul>{articles.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <div class="empty"><h2>Curadoria em desenvolvimento.</h2><p>As pesquisas desta área serão adicionadas após seleção das fontes e revisão editorial.</p><a href={`${base}pesquisas/`}>Ver biblioteca científica ↗</a></div>}
+<BaseLayout title={`${title} | 2ex-lab`} description={`Pesquisas e sínteses científicas sobre ${title}, dupla excepcionalidade e neurodivergências.`}>
+  <main class="shell page"><a class="back" href={`${base}categorias/`}>← Todos os temas</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>{title}</h1>
+    {articles.length ? <ul>{articles.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <div class="empty"><h2>Curadoria em desenvolvimento.</h2><p>As pesquisas deste tema serão adicionadas após seleção das fontes e revisão editorial.</p><a href={`${base}pesquisas/`}>Ver biblioteca científica ↗</a></div>}
   </main>
 </BaseLayout>
 <style>
