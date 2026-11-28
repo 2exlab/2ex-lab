@@ -15,7 +15,9 @@ tags:
   - "desenvolvimento-de-talentos"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1177/0016986215600795"
 citations:
   - title: "Gifted Adults: A Systematic Review and Analysis of the Literature"
