@@ -1,20 +1,22 @@
 # Descoberta automatizada de literatura
 
-O coletor semanal consulta a API OpenAlex usando o perfil editorial em `config/research-topics.json`. O escopo é deliberadamente especializado: dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências, incluindo dimensões clínicas, cognitivas, educacionais, sociais e de inclusão.
+O coletor semanal consulta a API OpenAlex usando o perfil editorial em `config/research-topics.json`. O escopo é especializado em dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências. Tecnologias digitais e inteligência artificial entram como eixo transversal de suporte — nunca como finalidade editorial independente.
 
 ## Escopo editorial
 
 A descoberta prioriza pesquisas sobre:
-- dupla excepcionalidade e interseção entre altas habilidades e condições/deficiências;
+- dupla excepcionalidade e interseção entre altas habilidades e condições, deficiências ou diferenças do neurodesenvolvimento;
 - altas habilidades e superdotação;
-- autismo, TDAH, dislexia e outras diferenças/transtornos específicos de aprendizagem;
-- coordenação motora, linguagem, Tourette e outras condições do neurodesenvolvimento;
+- autismo, TDAH, dislexia, discalculia, disgrafia e outras diferenças/neurodivergências;
+- coordenação motora, linguagem, comunicação, Tourette e outras condições do neurodesenvolvimento;
 - cognição, funções executivas, processamento sensorial e neurociência;
-- identificação, avaliação, diagnóstico diferencial e vieses de reconhecimento;
-- educação, práticas pedagógicas, saúde mental, vida adulta, acessibilidade e direitos;
-- genética, fatores biológicos e interseccionalidade.
+- identificação, avaliação, diagnóstico diferencial, mascaramento e vieses de reconhecimento;
+- educação, práticas pedagógicas, saúde mental, bem-estar, vida adulta, acessibilidade, direitos e interseccionalidade;
+- tecnologias assistivas, comunicação aumentativa e alternativa, acessibilidade digital e inteligência artificial **quando investigadas como suporte** à aprendizagem, comunicação, organização, autorregulação, participação, autonomia ou qualidade de vida de pessoas 2e/neurodivergentes.
 
-Neurodivergência é um termo abrangente, não um diagnóstico único. As categorias não pressupõem que todas as pessoas neurodivergentes tenham as mesmas características, necessidades ou experiências. A dupla excepcionalidade deve ser tratada como a coexistência de altas habilidades/superdotação com uma ou mais condições, deficiências ou diferenças que podem afetar o desenvolvimento, a aprendizagem ou o funcionamento.
+Tecnologia e IA não são um domínio de pesquisa genérico neste projeto. Estudos sobre modelos, aplicativos ou dispositivos só são relevantes quando há relação clara com necessidades, experiências ou resultados de pessoas 2e/neurodivergentes. A ferramenta deve ser avaliada por evidências de benefício, limitações, riscos, privacidade, vieses, acessibilidade e possibilidade de ampliar autonomia — não por novidade ou apelo comercial.
+
+Neurodivergência é um termo abrangente, não um diagnóstico único. As categorias não pressupõem que todas as pessoas neurodivergentes tenham as mesmas características, necessidades ou experiências. A dupla excepcionalidade deve ser tratada com precisão, considerando a coexistência de altas habilidades/superdotação com uma ou mais condições, deficiências ou diferenças que podem afetar desenvolvimento, aprendizagem ou funcionamento.
 
 ## Agenda e execução manual
 
@@ -36,7 +38,7 @@ Neurodivergência é um termo abrangente, não um diagnóstico único. As catego
 
 Descoberta bibliográfica não é revisão por pares. Contagem de citações é metadado contextual, não indicador isolado de qualidade. Acesso aberto não concede automaticamente permissão para republicar texto integral. Cada registro deve ser conferido na página do periódico ou repositório antes da síntese.
 
-A fila de revisão não equivale a endosso científico. A equipe editorial deve verificar DOI, autoria, tipo de publicação, avisos de retratação/correção, relevância para 2e/neurodivergências, licença e limitações da evidência. Estudos observacionais, preprints e relatos individuais devem ser identificados como tais; associação não deve ser apresentada como causalidade.
+A fila de revisão não equivale a endosso científico. A equipe editorial deve verificar DOI, autoria, tipo de publicação, avisos de retratação/correção, relevância para 2e/neurodivergências, licença e limitações da evidência. Estudos observacionais, preprints e relatos individuais devem ser identificados como tais; associação não deve ser apresentada como causalidade. Para estudos de tecnologia/IA, verificar também conflito de interesse, tamanho e diversidade da amostra, acessibilidade real, privacidade e desfechos relevantes para os usuários.
 
 A automação não cria nem publica páginas de artigos. O pull request é a etapa de revisão humana.
 
