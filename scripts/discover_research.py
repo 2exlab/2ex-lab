@@ -18,18 +18,34 @@ API = "https://api.openalex.org/works"
 def get_json(url: str) -> dict:
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2ex-lab)"}
+        headers={
+            "User-Agent": "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2ex-lab)",
+            "Accept": "application/json"
+        }
     )
-    for attempt in range(4):
+    attempts = 6
+    for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=35) as response:
+            with urllib.request.urlopen(request, timeout=45) as response:
                 return json.load(response)
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == 3:
+        except urllib.error.HTTPError as error:
+            retryable = error.code in (408, 425, 429, 500, 502, 503, 504)
+            if not retryable or attempt == attempts - 1:
                 raise
-            time.sleep(2 ** attempt)
-    raise RuntimeError("OpenAlex request failed")
-
+            retry_after = error.headers.get("Retry-After")
+            try:
+                delay = min(60, int(retry_after)) if retry_after else min(30, 2 ** attempt)
+            except ValueError:
+                delay = min(30, 2 ** attempt)
+            print(f"OpenAlex returned HTTP {error.code}; retrying in {delay}s.")
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == attempts - 1:
+                raise
+            delay = min(30, 2 ** attempt)
+            print(f"OpenAlex connection issue ({error}); retrying in {delay}s.")
+            time.sleep(delay)
+    raise RuntimeError("OpenAlex request failed after retries")
 def clean_doi(value: str | None) -> str | None:
     if not value:
         return None
