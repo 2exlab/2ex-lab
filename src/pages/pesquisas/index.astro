@@ -31,7 +31,7 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
         <span class="empty-mark">✳</span>
         <h2>A biblioteca está sendo preparada.</h2>
         <p>As primeiras sínteses serão publicadas após verificação das fontes e revisão editorial. Não exibimos conteúdo científico sem aprovação.</p>
-        <a href="https://github.com/2exlab/2ex-lab/tree/main/src/content/pesquisas">Acompanhe a curadoria no GitHub ↗</a>
+        <a href="https://github.com/2exlab/2exlab.github.io/tree/main/src/content/pesquisas">Acompanhe a curadoria no GitHub ↗</a>
       </div>
     )}
   </main>
@@ -54,11 +54,11 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
 <style>
   .page { min-height:75vh; padding-top:65px; padding-bottom:110px; }
   .back { color:var(--muted); font-size:12px; }.eyebrow { margin-top:65px; }
-  h1 { font:800 clamp(42px,7vw,72px)/1.05 'Manrope'; letter-spacing:-.07em; margin:20px 0; }
+  h1 { font:800 clamp(42px,7vw,72px)/1.05 system-ui; letter-spacing:-.07em; margin:20px 0; }
   h1 em { color:var(--accent); font-style:normal; }
   .intro { max-width:650px; color:var(--muted); line-height:1.8; }
-  .search-label { display:block; margin:45px 0 10px; color:var(--accent); font:10px 'DM Mono'; letter-spacing:.13em; }
-  input { width:100%; max-width:680px; background:var(--panel); border:1px solid var(--line); padding:16px; color:var(--text); font:14px 'DM Sans'; border-radius:2px; }
+  .search-label { display:block; margin:45px 0 10px; color:var(--accent); font:10px ui-monospace; letter-spacing:.13em; }
+  input { width:100%; max-width:680px; background:var(--panel); border:1px solid var(--line); padding:16px; color:var(--text); font:14px system-ui; border-radius:2px; }
   input:focus { outline:1px solid var(--accent); }.count { color:var(--muted); font:10px 'DM Mono'; margin:20px 0; }
   .articles { max-width:850px; border-top:1px solid var(--line); }
   .article { padding:28px 0; border-bottom:1px solid var(--line); }.article[hidden] { display:none; }
