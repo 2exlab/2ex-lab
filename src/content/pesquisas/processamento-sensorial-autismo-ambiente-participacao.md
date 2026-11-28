@@ -15,7 +15,9 @@ tags:
   - "participacao"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.1016/j.cpr.2024.102516"
 citations:
   - title: "A systematic review and meta-analysis of the relationship between sensory processing differences and internalising/externalising problems in autism"
