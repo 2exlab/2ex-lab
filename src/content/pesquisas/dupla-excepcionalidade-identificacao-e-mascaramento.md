@@ -1,6 +1,6 @@
 ---
-title: "Dupla excepcionalidade: identificação, mascaramento e avaliação"
-description: "Síntese de quatro revisões e meta-análises sobre dupla excepcionalidade, mascaramento cognitivo e limites dos métodos de identificação."
+title: "Dupla excepcionalidade: conceitos, perfis e mascaramento cognitivo"
+description: "Uma introdução aos conceitos de dupla excepcionalidade, aos perfis discrepantes e ao que revisões científicas revelam sobre mascaramento cognitivo."
 pubDate: 2026-11-28
 updatedDate: 2026-11-28
 authors:
@@ -114,6 +114,10 @@ Pesquisas futuras precisam avaliar não apenas como reconhecer perfis 2e, mas qu
 A principal mensagem das pesquisas examinadas é metodológica: dupla excepcionalidade não deve ser avaliada por um indicador isolado. As quatro fontes aqui sintetizadas são revisões e uma meta-análise publicadas em periódicos revisados por pares; esta página é uma síntese editorial do 2ex-lab, não um artigo original nem uma revisão sistemática independente. Habilidades elevadas e dificuldades podem coexistir, influenciar o desempenho observado e exigir uma leitura integrada do perfil.
 
 As revisões recentes também apontam uma lacuna entre identificar estudantes 2e e testar intervenções que respondam às suas necessidades. Uma prática responsável deve reconhecer potencial, investigar barreiras, explicitar incertezas e evitar transformar resultados de pesquisa em diagnósticos individuais.
+
+## Para aprofundar
+
+Esta página apresenta uma visão geral dos conceitos e de algumas lacunas da literatura. Para uma análise mais específica dos procedimentos de identificação, métodos formais e informais e limites das medidas isoladas, consulte também [Identificação da dupla excepcionalidade: por que uma medida isolada não basta](/pesquisas/identificacao-dupla-excepcionalidade-avaliacao-multimetodo/).
 
 ## Referências
 
