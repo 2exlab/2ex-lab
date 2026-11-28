@@ -89,11 +89,12 @@
       "topic_id": "fisica-e-astronomia",
       "topic_label": "Física e astronomia",
       "discovered_at": "2026-11-28T01:22:28+00:00",
-      "editorial_status": "discovered",
+      "editorial_status": "selected-for-synthesis",
       "source_database": "OpenAlex",
       "topic_ids": [
         "fisica-e-astronomia"
-      ]
+      ],
+      "editorial_selection_note": "Seleção preliminar do 2ex-lab: publicação recente com fonte primária aberta, métodos quantitativos explícitos e relevância para testes de gravidade; manter ressalva central sobre dados simulados de S301."
     },
     {
       "openalex_id": "https://openalex.org/W7225807617",
