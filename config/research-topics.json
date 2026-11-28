@@ -7,82 +7,82 @@
     {
       "id": "dupla-excepcionalidade-2e",
       "label": "Dupla excepcionalidade (2e)",
-      "query": "\"twice exceptional\" OR \"2e learners\" OR \"gifted and disabled\" OR \"giftedness and autism\" OR \"giftedness and ADHD\""
+      "query": "twice exceptional 2e gifted disability gifted autism ADHD"
     },
     {
       "id": "altas-habilidades-superdotacao",
       "label": "Altas habilidades e superdotação",
-      "query": "\"giftedness\" OR \"high ability\" OR \"intellectual giftedness\" OR \"talented students\""
+      "query": "giftedness high ability intellectual giftedness talented students"
     },
     {
       "id": "autismo",
       "label": "Autismo",
-      "query": "autism OR autistic OR \"autism spectrum disorder\""
+      "query": "autism autistic autism spectrum"
     },
     {
       "id": "tdah",
       "label": "TDAH",
-      "query": "ADHD OR \"attention deficit hyperactivity disorder\""
+      "query": "ADHD attention deficit hyperactivity"
     },
     {
       "id": "dislexia-e-aprendizagem",
       "label": "Dislexia e transtornos específicos de aprendizagem",
-      "query": "dyslexia OR dyscalculia OR dysgraphia OR \"specific learning disorder\" OR \"learning disabilities\""
+      "query": "dyslexia dyscalculia dysgraphia specific learning disorder learning disabilities"
     },
     {
       "id": "coordenacao-e-desenvolvimento-motor",
       "label": "Coordenação e desenvolvimento motor",
-      "query": "dyspraxia OR \"developmental coordination disorder\" OR DCD"
+      "query": "dyspraxia developmental coordination disorder DCD"
     },
     {
       "id": "linguagem-e-comunicacao",
       "label": "Linguagem e comunicação",
-      "query": "\"developmental language disorder\" OR \"language disorder\" OR \"social communication disorder\""
+      "query": "developmental language disorder language disorder social communication"
     },
     {
       "id": "tourette-e-tiques",
       "label": "Síndrome de Tourette e tiques",
-      "query": "Tourette OR \"tic disorder\" OR \"chronic tic disorder\""
+      "query": "Tourette tic disorder chronic tic disorder"
     },
     {
       "id": "neurociencia-e-cognicao",
       "label": "Neurociência, cognição e funções executivas",
-      "query": "neurodevelopment OR cognition OR \"executive function\" OR sensory processing OR neurodiversity"
+      "query": "neurodevelopment cognition executive function sensory processing neurodiversity"
     },
     {
       "id": "identificacao-avaliacao-e-diagnostico",
       "label": "Identificação, avaliação e diagnóstico",
-      "query": "assessment OR identification OR diagnosis OR screening AND (autism OR ADHD OR giftedness OR neurodevelopment)"
+      "query": "assessment identification diagnosis screening autism ADHD giftedness neurodevelopment"
     },
     {
       "id": "educacao-e-praticas-pedagogicas",
       "label": "Educação e práticas pedagógicas",
-      "query": "education OR schooling OR pedagogy OR twice-exceptional OR neurodivergent students OR gifted education"
+      "query": "education pedagogy twice exceptional neurodivergent students gifted education"
     },
     {
       "id": "saude-mental-e-bem-estar",
       "label": "Saúde mental e bem-estar",
-      "query": "mental health OR anxiety OR depression OR wellbeing AND (autism OR ADHD OR giftedness OR neurodivergent)"
+      "query": "mental health anxiety depression wellbeing autism ADHD giftedness neurodivergent"
     },
     {
       "id": "vida-adulta-e-envelhecimento",
       "label": "Vida adulta e envelhecimento",
-      "query": "adult autism OR adult ADHD OR late diagnosis OR neurodivergent adults OR twice-exceptional adults"
+      "query": "adult autism adult ADHD late diagnosis neurodivergent adults twice exceptional adults"
     },
     {
       "id": "inclusao-acessibilidade-e-direitos",
       "label": "Inclusão, acessibilidade e direitos",
-      "query": "neurodiversity OR inclusion OR accessibility OR accommodations OR disability rights"
+      "query": "neurodiversity inclusion accessibility accommodations disability rights"
     },
     {
       "id": "genetica-e-fatores-biologicos",
       "label": "Genética e fatores biológicos",
-      "query": "autism genetics OR ADHD genetics OR neurodevelopmental genetics OR heritability"
+      "query": "autism genetics ADHD genetics neurodevelopmental genetics heritability"
     },
     {
       "id": "interseccionalidade-e-diversidade",
       "label": "Interseccionalidade e diversidade",
-      "query": "neurodivergence OR autism OR ADHD AND (gender OR race OR culture OR socioeconomic OR intersectionality)"
+      "query": "neurodivergence autism ADHD gender culture socioeconomic intersectionality"
     }
   ]
 }
