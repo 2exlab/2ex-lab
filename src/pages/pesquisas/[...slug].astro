@@ -68,20 +68,20 @@ const affiliateRecommendations = article.data.recommendations.filter((item) => i
 <style>
   .article-page { max-width:900px; }
   .back { color:var(--muted); font-size:12px; }
-  h1 { font:800 clamp(38px,6vw,64px)/1.08 system-ui; letter-spacing:-.065em; margin:20px 0; }
+  h1 { font:800 clamp(38px,6vw,64px)/1.08 Inter; letter-spacing:-.065em; margin:20px 0; }
   .dek { color:var(--muted); font-size:17px; line-height:1.8; max-width:760px; }
-  .metadata { color:#91a398; font:10px ui-monospace; margin:28px 0; letter-spacing:.06em; }
-  .notice { padding:14px; border:1px solid rgba(185,239,115,.3); color:var(--accent); font:10px 'DM Mono'; letter-spacing:.08em; }
+  .metadata { color:var(--muted); font:10px ui-monospace; margin:28px 0; letter-spacing:.06em; }
+  .notice { padding:14px; border:1px solid var(--line); color:var(--accent); font:10px ui-monospace; letter-spacing:.08em; }
   .prose { max-width:740px; margin:50px auto; color:var(--text); font-size:16px; line-height:1.9; }
-  .prose :global(h2) { font-size:27px; margin:42px 0 15px; }.prose :global(h3) { font:700 19px 'Manrope'; margin-top:30px; }
+  .prose :global(h2) { font-size:27px; margin:42px 0 15px; }.prose :global(h3) { font:700 19px 'Inter'; margin-top:30px; }
   .prose :global(a) { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
   .recommendations { border:1px solid var(--line); padding:24px; margin:45px 0; background:var(--panel); }
-  .recommendations h2,.sources h2 { font:700 22px 'Manrope'; }
+  .recommendations h2,.sources h2 { font:700 22px 'Inter'; }
   .recommendation-intro,.recommendation p { color:var(--muted); font-size:13px; line-height:1.8; }
-  .disclosure { padding:12px; border-left:2px solid var(--accent); background:var(--panel-soft); color:var(--text); font-size:12px; line-height:1.7; }
+  .disclosure { padding:12px; border-left:2px solid var(--accent); background:var(--surface-muted); color:var(--text); font-size:12px; line-height:1.7; }
   .recommendation-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:20px; }
   .recommendation { border:1px solid var(--line); padding:17px; }
-  .recommendation h3 { font:700 16px 'Manrope'; }.recommendation .rationale,.recommendation .alternatives { font-size:12px; }
+  .recommendation h3 { font:700 16px 'Inter'; }.recommendation .rationale,.recommendation .alternatives { font-size:12px; }
   .recommendation a,.sources a { color:var(--accent); }.recommendation small { display:block; margin-top:10px; color:var(--muted); font-size:10px; }
   .sources { border-top:1px solid var(--line); padding-top:28px; }.sources p,.sources li { color:var(--muted); font-size:12px; line-height:1.8; }.sources li { margin:12px 0; }
   .sources small { display:block; }.source-record { overflow-wrap:anywhere; }
