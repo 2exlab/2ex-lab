@@ -21,7 +21,7 @@ citations:
   - title: "Twice-exceptionality unmasked: A systematic narrative review of the literature on identifying dyslexia in the gifted child"
     url: "https://doi.org/10.1002/dys.1763"
     doi: "10.1002/dys.1763"
-  - title: "Evidence-Based Reading and Writing Assessment for Dyslexia in Gifted Children"
+  - title: "Differences Between Children With Dyslexia Who Are and Are Not Gifted in Verbal Reasoning"
     url: "https://doi.org/10.1177/0016986213500342"
     doi: "10.1177/0016986213500342"
 ---
