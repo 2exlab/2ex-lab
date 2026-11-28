@@ -1,29 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { researchCategories } from '../../data/categories';
 const base = import.meta.env.BASE_URL;
 
 export function getStaticPaths() {
-  const categories = [
-  ['dupla-excepcionalidade-2e','Dupla excepcionalidade (2e)'],
-  ['altas-habilidades-superdotacao','Altas habilidades e superdotação'],
-  ['autismo','Autismo'],
-  ['tdah','TDAH'],
-  ['dislexia-e-aprendizagem','Dislexia e aprendizagem'],
-  ['coordenacao-e-desenvolvimento-motor','Coordenação e desenvolvimento motor'],
-  ['linguagem-e-comunicacao','Linguagem e comunicação'],
-  ['tourette-e-tiques','Tourette e tiques'],
-  ['neurociencia-e-cognicao','Neurociência e cognição'],
-  ['identificacao-avaliacao-e-diagnostico','Identificação e avaliação'],
-  ['educacao-e-praticas-pedagogicas','Educação e práticas pedagógicas'],
-  ['saude-mental-e-bem-estar','Saúde mental e bem-estar'],
-  ['vida-adulta-e-envelhecimento','Vida adulta e envelhecimento'],
-  ['inclusao-acessibilidade-e-direitos','Inclusão, acessibilidade e direitos'],
-  ['genetica-e-fatores-biologicos','Genética e fatores biológicos'],
-  ['interseccionalidade-e-diversidade','Interseccionalidade e diversidade'],
-  ['tecnologia-assistiva-e-ia-de-suporte','Tecnologias assistivas e IA de suporte']
-];
-  return categories.map(([slug, title]) => ({ params: { slug }, props: { title } }));
+  return researchCategories.map(({ slug, title }) => ({ params: { slug }, props: { title } }));
+
 }
 const { slug } = Astro.params;
 const { title } = Astro.props;
