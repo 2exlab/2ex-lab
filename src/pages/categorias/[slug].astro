@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
-const categories = [
+
+export function getStaticPaths() {
+  const categories = [
   ['dupla-excepcionalidade-2e','Dupla excepcionalidade (2e)'],
   ['altas-habilidades-superdotacao','Altas habilidades e superdotação'],
   ['autismo','Autismo'],
@@ -20,7 +22,6 @@ const categories = [
   ['genetica-e-fatores-biologicos','Genética e fatores biológicos'],
   ['interseccionalidade-e-diversidade','Interseccionalidade e diversidade']
 ];
-export function getStaticPaths() {
   return categories.map(([slug, title]) => ({ params: { slug }, props: { title } }));
 }
 const { slug } = Astro.params;
