@@ -99,7 +99,11 @@ def main() -> None:
         existing = []
 
     by_key = {}
+    today = date.today().isoformat()
     for record in existing:
+        # Exclude records with future publication dates; index metadata can be corrected later.
+        if record.get("publication_date") and record["publication_date"] > today:
+            continue
         for key in (record.get("doi"), record.get("openalex_id")):
             if key:
                 by_key[key] = record
@@ -108,7 +112,7 @@ def main() -> None:
     for topic in config["topics"]:
         params = {
             "search": topic["query"],
-            "filter": f"from_publication_date:{since},is_retracted:false",
+            "filter": f"from_publication_date:{since},to_publication_date:{date.today().isoformat()},is_retracted:false",
             "sort": "publication_date:desc",
             "per-page": str(limit),
             "select": "id,doi,title,publication_date,type,authorships,primary_location,best_oa_location,open_access,cited_by_count,is_retracted"
@@ -117,6 +121,9 @@ def main() -> None:
         payload = get_json(url)
         for work in payload.get("results", []):
             record = normalize(work, topic)
+            # Defensive validation in addition to the API date filter.
+            if record.get("publication_date") and record["publication_date"] > today:
+                continue
             key = record.get("doi") or record.get("openalex_id")
             if not key or not record["title"]:
                 continue
