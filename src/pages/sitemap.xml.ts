@@ -6,10 +6,10 @@ const origin = 'https://2exlab.github.io';
 
 export const GET: APIRoute = async () => {
   const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
-  const categorySlugs = researchCategories.map(({ slug }) => slug);
+  const categorySlugs = [...new Set(articles.map(({ data }) => data.category))];
   const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
   const paths = [
-    '', 'pesquisas/', 'categorias/', 'tags/',
+    '', 'pesquisas/', 'categorias/', 'tags/', 'arquivo/', 'sobre/', 'rss.xml',
     ...categorySlugs.map((slug) => `categorias/${slug}/`),
     ...articles.map((article) => `pesquisas/${article.id}/`),
     ...tags.map((tag) => `tags/${encodeURIComponent(tag)}/`)
