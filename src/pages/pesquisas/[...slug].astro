@@ -27,7 +27,7 @@ const affiliateRecommendations = article.data.recommendations.filter((item) => i
 ---
 <BaseLayout title={`${article.data.title} | 2ex-lab`} description={article.data.description}>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  <main class="shell article-page">
+  <main id="main-content" class="shell article-page">
     <a class="back" href={`${base}pesquisas/`}>← Biblioteca científica</a>
     <p class="eyebrow">{article.data.category} · {article.data.evidenceStatus}</p>
     <h1>{article.data.title}</h1>
