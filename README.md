@@ -21,6 +21,10 @@
 5. Generate evidence-linked synthesis drafts with explicit uncertainty and limitations.
 6. Require editorial approval before public publication.
 
+## Cost policy
+
+The project currently operates under a strict **R$ 0 investment** rule. No paid APIs, subscriptions, domains, hosting, or usage-based services may be activated without explicit approval. See [the zero-cost operating policy](docs/zero-cost-policy.md).
+
 ## Technology
 
 The portal is planned with [Astro](https://astro.build/) and content stored as version-controlled Markdown/MDX. Automation will be introduced in stages, with credentials kept in GitHub Actions secrets and never committed to the repository.
