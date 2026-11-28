@@ -52,8 +52,8 @@ const articles = (await getCollection('articles', ({ data }) => data.editorialSt
   });
 </script>
 <style>
-  .page { min-height:75vh; padding-top:65px; padding-bottom:110px; }
-  .back { color:var(--muted); font-size:12px; }.eyebrow { margin-top:65px; }
+  .page { min-height:75vh; }
+  .back { color:var(--muted); font-size:12px; }
   h1 { font:800 clamp(42px,7vw,72px)/1.05 system-ui; letter-spacing:-.07em; margin:20px 0; }
   h1 em { color:var(--accent); font-style:normal; }
   .intro { max-width:650px; color:var(--muted); line-height:1.8; }
