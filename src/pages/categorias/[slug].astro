@@ -30,7 +30,7 @@ const { title } = Astro.props;
 const articles = await getCollection('articles', ({data}) => data.editorialStatus === 'published' && data.category === slug);
 ---
 <BaseLayout title={`${title} | 2ex-lab`} description={`Pesquisas e sínteses científicas sobre ${title}, dupla excepcionalidade e neurodivergências.`}>
-  <main class="shell page"><a class="back" href={`${base}categorias/`}>← Todos os temas</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>{title}</h1>
+  <main id="main-content" class="shell page"><a class="back" href={`${base}categorias/`}>← Todos os temas</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>{title}</h1>
     {articles.length ? <ul>{articles.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <div class="empty"><h2>Curadoria em desenvolvimento.</h2><p>As pesquisas deste tema serão adicionadas após seleção das fontes e revisão editorial.</p><a href={`${base}pesquisas/`}>Ver biblioteca científica ↗</a></div>}
   </main>
 </BaseLayout>
