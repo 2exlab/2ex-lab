@@ -6,7 +6,7 @@ const articles = await getCollection('articles', ({data}) => data.editorialStatu
 const tags = [...new Set(articles.flatMap((article) => article.data.tags))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 ---
 <BaseLayout title="Tags científicas | 2ex-lab" description="Navegue por conceitos, métodos e palavras-chave das pesquisas do 2ex-lab.">
-  <main class="shell page"><a class="back" href={base}>← Início</a><p class="eyebrow">VOCABULÁRIO CONTROLADO</p><h1>Explorar por <em>tags.</em></h1>
+  <main id="main-content" class="shell page"><a class="back" href={base}>← Início</a><p class="eyebrow">VOCABULÁRIO CONTROLADO</p><h1>Explorar por <em>tags.</em></h1>
     {tags.length ? <div class="tags">{tags.map((tag)=><a href={`${base}tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div> : <div class="empty"><h2>As tags aparecerão com as primeiras publicações.</h2><p>Usaremos termos consistentes e específicos, evitando palavras-chave artificiais ou duplicadas.</p></div>}
   </main>
 </BaseLayout>
