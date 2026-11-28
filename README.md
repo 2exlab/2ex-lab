@@ -1,38 +1,50 @@
 # 2ex-lab
 
-**Independent scientific discovery, research synthesis, and knowledge infrastructure.**
+**Ciência, pesquisa e conhecimento sobre dupla excepcionalidade e neurodivergências.**
 
-2ex-lab is an open scientific knowledge project designed to discover relevant research, organize evidence, produce transparent syntheses, and make scientific knowledge easier to explore.
+2ex-lab é um projeto independente de curadoria e divulgação científica dedicado à dupla excepcionalidade (2e), às altas habilidades/superdotação e às neurodivergências. O projeto acompanha pesquisas recentes e organiza evidências sobre desenvolvimento, cognição, educação, identificação, saúde, inclusão e vida adulta.
 
-## Principles
+## Princípios editoriais
 
-- Evidence first: claims should be traceable to reliable primary sources.
-- Clear provenance: distinguish source findings, interpretation, and editorial commentary.
-- Human editorial control: automated drafts are not published as reviewed science.
-- Reproducibility: preserve references, metadata, dates, and revision history.
-- Open by design: publish useful knowledge and methods whenever licensing permits.
+- **Evidência antes de opinião:** afirmações devem ser rastreáveis a fontes científicas confiáveis.
+- **Escopo especializado:** foco em 2e, altas habilidades/superdotação e neurodivergências relacionadas.
+- **Precisão conceitual:** neurodivergência não é diagnóstico único; não generalizar experiências individuais.
+- **Proveniência clara:** distinguir resultados dos estudos, interpretação e comentário editorial.
+- **Revisão humana:** rascunhos automatizados não são publicados como ciência revisada.
+- **Transparência:** preservar referências, metadados, datas, incertezas e histórico de revisão.
 
-## Initial roadmap
+## Linha editorial
 
-1. Establish the editorial taxonomy and publication standards.
-2. Build a fast, accessible, multilingual-ready research portal.
-3. Add structured metadata, canonical URLs, sitemap, and search-friendly pages.
-4. Develop a monitored workflow for literature discovery and metadata enrichment.
-5. Generate evidence-linked synthesis drafts with explicit uncertainty and limitations.
-6. Require editorial approval before public publication.
+1. Dupla excepcionalidade (2e) e interseção entre altas habilidades e condições/deficiências.
+2. Altas habilidades e superdotação.
+3. Autismo, TDAH, dislexia e outras neurodivergências.
+4. Cognição, funções executivas, processamento sensorial e neurociência.
+5. Identificação, avaliação, diagnóstico diferencial e subidentificação.
+6. Educação, práticas pedagógicas e adaptações.
+7. Saúde mental, bem-estar, vida adulta e envelhecimento.
+8. Inclusão, acessibilidade, direitos e interseccionalidade.
 
-## Cost policy
+## Roteiro
 
-The project currently operates under a strict **R$ 0 investment** rule. No paid APIs, subscriptions, domains, hosting, or usage-based services may be activated without explicit approval. See [the zero-cost operating policy](docs/zero-cost-policy.md).
+1. Manter taxonomia editorial e critérios de publicação.
+2. Desenvolver um portal rápido, acessível e preparado para conteúdo multilíngue.
+3. Organizar metadados estruturados, URLs canônicas, sitemap e páginas otimizadas para busca.
+4. Descobrir literatura científica recente por meio de fontes abertas.
+5. Preparar dossiês de evidências e sínteses transparentes, com incertezas e limitações explícitas.
+6. Exigir aprovação editorial humana antes de toda publicação.
 
-## Technology
+## Política de custo
 
-The portal is planned with [Astro](https://astro.build/) and content stored as version-controlled Markdown/MDX. Automation will be introduced in stages, with credentials kept in GitHub Actions secrets and never committed to the repository.
+O projeto opera sob a regra de **investimento de R$ 0** neste momento. Nenhuma API paga, assinatura, domínio, hospedagem ou serviço cobrado por uso será ativado sem autorização explícita. Consulte a [política de operação sem custos](docs/zero-cost-policy.md).
 
-## Editorial status
+## Tecnologia
 
-Automated discovery and synthesis are research assistance only. Every public article must pass source verification, editorial review, and a publication check.
+O portal utiliza [Astro](https://astro.build/) e conteúdo versionado em Markdown/MDX. Segredos devem permanecer em GitHub Actions Secrets e nunca ser incluídos no repositório.
 
-## License
+## Estado editorial
 
-A license has not yet been selected. Until one is added, all rights are reserved by default.
+Descoberta automatizada e preparação de sínteses são ferramentas de apoio. Todo artigo público exige verificação das fontes, revisão editorial e aprovação documentada.
+
+## Licença
+
+Ainda não foi selecionada uma licença para o projeto. Até que isso ocorra, todos os direitos permanecem reservados.
