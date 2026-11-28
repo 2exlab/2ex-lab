@@ -4,7 +4,7 @@ description: "Uma revisão sistemática de 20 estudos examina desafios docentes,
 pubDate: 2026-11-28
 authors:
   - "Equipe editorial 2ex-lab"
-category: "educacao-e-praticas-inclusivas"
+category: "educacao-e-praticas-pedagogicas"
 tags:
   - "dupla-excepcionalidade"
   - "professores"
