@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate internal links and essential metadata in the generated static site."""
+"""Validate internal links, essential metadata, and basic accessibility in the generated site."""
 
 from __future__ import annotations
 
@@ -15,18 +15,33 @@ class PageParser(HTMLParser):
         super().__init__()
         self.links: list[str] = []
         self.ids: set[str] = set()
+        self.duplicate_ids: set[str] = set()
         self.title = False
         self.description = False
         self.canonical = False
         self.robots = ''
+        self.language = ''
+        self.images_without_alt: int = 0
+        self.unsafe_blank_links: int = 0
         self._in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
-        if values.get("id"):
-            self.ids.add(values["id"] or "")
+        element_id = values.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.duplicate_ids.add(element_id)
+            self.ids.add(element_id)
+        if tag == "html":
+            self.language = values.get("lang") or ""
         if tag == "a" and values.get("href"):
             self.links.append(values["href"] or "")
+            if (values.get("target") or "").lower() == "_blank":
+                rel = set((values.get("rel") or "").lower().split())
+                if not {"noopener", "noreferrer"}.intersection(rel):
+                    self.unsafe_blank_links += 1
+        if tag == "img" and "alt" not in values:
+            self.images_without_alt += 1
         if tag == "title":
             self._in_title = True
         if tag == "meta" and values.get("name") == "description" and values.get("content"):
@@ -90,12 +105,21 @@ def main() -> int:
         parser = PageParser()
         parser.feed(page.read_text(encoding="utf-8"))
         parsed_pages[page.resolve()] = parser
+        relative = page.relative_to(root)
         if not parser.title:
-            errors.append(f"{page}: missing document title")
+            errors.append(f"{relative}: missing document title")
         if not parser.description:
-            errors.append(f"{page}: missing meta description")
+            errors.append(f"{relative}: missing meta description")
         if not parser.canonical:
-            errors.append(f"{page}: missing canonical URL")
+            errors.append(f"{relative}: missing canonical URL")
+        if not parser.language:
+            errors.append(f"{relative}: html element is missing its lang attribute")
+        if parser.images_without_alt:
+            errors.append(f"{relative}: {parser.images_without_alt} image(s) missing alt attribute")
+        if parser.unsafe_blank_links:
+            errors.append(f"{relative}: {parser.unsafe_blank_links} link(s) with target=_blank missing noopener/noreferrer")
+        for element_id in sorted(parser.duplicate_ids):
+            errors.append(f"{relative}: duplicate id attribute {element_id!r}")
 
     for page, parser in parsed_pages.items():
         for href in parser.links:
@@ -169,7 +193,10 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Site validation passed: {len(pages)} HTML pages; internal links and essential metadata are valid.")
+    print(
+        f"Site validation passed: {len(pages)} HTML pages; internal links, "
+        "metadata, language declarations, image alt attributes, and external-link safety are valid."
+    )
     return 0
 
 
