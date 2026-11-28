@@ -12,7 +12,7 @@ O 2ex-lab pode aceitar contribuições voluntárias por uma página Buy Me a Cof
 - deve explicar brevemente como os recursos ajudam a manter o projeto;
 - não deve prometer benefícios fiscais ou recibos de doação sem base jurídica.
 
-A página do criador só será vinculada depois que o responsável criar e verificar a própria conta e fornecer o URL público. Não inserir links genéricos ou inventados.
+Página pública informada pelo responsável do projeto: [buymeacoffee.com/2exlab](https://buymeacoffee.com/2exlab). O convite de apoio deve permanecer discreto, opcional e sem conteúdo exclusivo.
 
 ## 2. Afiliados em conteúdo Evergreen
 
