@@ -36,7 +36,7 @@ const articles = defineCollection({
     if (article.editorialStatus === 'published' && (!article.reviewedBy || !article.reviewedAt)) {
       context.addIssue({
         code: 'custom',
-        message: 'Published articles must identify a human reviewer and review date.',
+        message: 'Published articles must include a transparent editorial review record and review date.',
         path: ['reviewedBy']
       });
     }
