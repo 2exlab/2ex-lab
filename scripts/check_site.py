@@ -47,13 +47,13 @@ def resolve_target(root: Path, page: Path, href: str) -> tuple[Path | None, str]
         return None, unquote(parsed.fragment)
 
     raw_path = unquote(parsed.path)
+    root_resolved = root.resolve()
     if raw_path.startswith("/"):
         relative = raw_path.lstrip("/")
     else:
-        relative = str((page.parent / raw_path).relative_to(root))
+        relative = str((page.parent / raw_path).resolve().relative_to(root_resolved))
 
-    target = (root / relative).resolve()
-    root_resolved = root.resolve()
+    target = (root_resolved / relative).resolve()
     if target != root_resolved and root_resolved not in target.parents:
         return None, unquote(parsed.fragment)
 
@@ -99,12 +99,12 @@ def main() -> int:
             if target is None:
                 continue
             if not target.is_file():
-                errors.append(f"{page.relative_to(root)}: broken internal link {href}")
+                errors.append(f"{page.relative_to(root.resolve())}: broken internal link {href}")
                 continue
             if fragment and target.suffix.lower() == ".html":
                 target_parser = parsed_pages.get(target.resolve())
                 if target_parser and fragment not in target_parser.ids:
-                    errors.append(f"{page.relative_to(root)}: missing anchor #{fragment} in {target.relative_to(root)}")
+                    errors.append(f"{page.relative_to(root.resolve())}: missing anchor #{fragment} in {target.relative_to(root.resolve())}")
 
     if errors:
         print(f"Site validation failed: {len(errors)} issue(s)")
