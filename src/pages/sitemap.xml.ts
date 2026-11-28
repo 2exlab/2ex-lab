@@ -1,18 +1,12 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { researchCategories } from '../data/categories';
 
 const origin = 'https://2exlab.github.io';
 
 export const GET: APIRoute = async () => {
   const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
-  const categorySlugs = [
-    'dupla-excepcionalidade-2e', 'altas-habilidades-superdotacao', 'autismo', 'tdah',
-    'dislexia-e-aprendizagem', 'coordenacao-e-desenvolvimento-motor', 'linguagem-e-comunicacao',
-    'tourette-e-tiques', 'neurociencia-e-cognicao', 'identificacao-avaliacao-e-diagnostico',
-    'educacao-e-praticas-pedagogicas', 'saude-mental-e-bem-estar', 'vida-adulta-e-envelhecimento',
-    'inclusao-acessibilidade-e-direitos', 'genetica-e-fatores-biologicos',
-    'interseccionalidade-e-diversidade', 'tecnologia-assistiva-e-ia-de-suporte'
-  ];
+  const categorySlugs = researchCategories.map(({ slug }) => slug);
   const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
   const paths = [
     '', 'pesquisas/', 'categorias/', 'tags/',
