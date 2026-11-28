@@ -16,6 +16,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate research automation
+        run: |
+          python -m py_compile scripts/*.py
+          python -m json.tool config/research-topics.json > /dev/null
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
