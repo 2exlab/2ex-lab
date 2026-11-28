@@ -1,4 +1,4 @@
-# Scientific research content
+# Conteúdo científico sobre 2e e neurodivergências
 
 Add one Markdown file per research synthesis in `src/content/pesquisas/`. The filename becomes the permanent article slug.
 
@@ -13,10 +13,10 @@ description: "A concise summary between 40 and 180 characters, grounded in the c
 pubDate: 2026-11-27
 authors:
   - "2ex-lab Editorial Team"
-category: "computacao-e-inteligencia-artificial"
+category: "dupla-excepcionalidade-2e"
 tags:
-  - "machine-learning"
-  - "reproducibility"
+  - "dupla-excepcionalidade"
+  - "neurodivergencia"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
 editorialStatus: "in-review"
