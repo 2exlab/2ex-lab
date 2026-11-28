@@ -11,7 +11,8 @@ The weekly discovery job queries the OpenAlex Works API using the editable profi
 ## What the collector does
 
 - Searches across the initial 11 editorial categories.
-- Looks back 30 days by default (configurable).
+- Looks back 30 days by default (configurable), with an upper publication-date bound of the current UTC runner date.
+- Rejects future-dated records defensively and removes previously cached records whose publication dates are in the future.
 - Stores title, authors, publication date, work type, venue, DOI, OpenAlex ID, open-access metadata, citation count and source URL when available.
 - Deduplicates by DOI, falling back to OpenAlex ID.
 - Preserves existing editorial metadata when records are encountered again.
