@@ -1,32 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { researchCategories } from '../../data/categories';
 const base = import.meta.env.BASE_URL;
-const categories = [
-  ['dupla-excepcionalidade-2e', 'Dupla excepcionalidade (2e)', 'Altas habilidades em coexistência com condições ou diferenças que podem afetar aprendizagem e desenvolvimento.'],
-  ['altas-habilidades-superdotacao', 'Altas habilidades e superdotação', 'Potenciais elevados, desenvolvimento de talentos, identificação e enriquecimento.'],
-  ['autismo', 'Autismo', 'Evidências sobre espectro autista, desenvolvimento, comunicação e participação.'],
-  ['tdah', 'TDAH', 'Atenção, autorregulação, funções executivas e diferentes fases da vida.'],
-  ['dislexia-e-aprendizagem', 'Dislexia e aprendizagem', 'Dislexia, discalculia, disgrafia e diferenças específicas de aprendizagem.'],
-  ['coordenacao-e-desenvolvimento-motor', 'Coordenação e desenvolvimento motor', 'Dispraxia, coordenação motora e desenvolvimento.'],
-  ['linguagem-e-comunicacao', 'Linguagem e comunicação', 'Desenvolvimento da linguagem, comunicação e interação social.'],
-  ['tourette-e-tiques', 'Tourette e tiques', 'Síndrome de Tourette e transtornos de tiques.'],
-  ['neurociencia-e-cognicao', 'Neurociência e cognição', 'Cognição, funções executivas, processamento sensorial e neurodesenvolvimento.'],
-  ['identificacao-avaliacao-e-diagnostico', 'Identificação e avaliação', 'Avaliação, diagnóstico diferencial, subidentificação e vieses.'],
-  ['educacao-e-praticas-pedagogicas', 'Educação e práticas pedagógicas', 'Aprendizagem, enriquecimento, adaptações e práticas inclusivas.'],
-  ['saude-mental-e-bem-estar', 'Saúde mental e bem-estar', 'Saúde emocional, comorbidades, suporte e qualidade de vida.'],
-  ['vida-adulta-e-envelhecimento', 'Vida adulta e envelhecimento', 'Trajetórias, diagnóstico tardio e experiências na vida adulta.'],
-  ['inclusao-acessibilidade-e-direitos', 'Inclusão, acessibilidade e direitos', 'Acomodações, participação, direitos e desenho inclusivo.'],
-  ['genetica-e-fatores-biologicos', 'Genética e fatores biológicos', 'Bases biológicas e genéticas, sem reducionismos.'],
-  ['interseccionalidade-e-diversidade', 'Interseccionalidade e diversidade', 'Gênero, cultura, raça, contexto socioeconômico e diversidade de experiências.'],
-  ['tecnologia-assistiva-e-ia-de-suporte', 'Tecnologias assistivas e IA de suporte', 'Recursos de acessibilidade, comunicação, aprendizagem e autonomia avaliados pelo benefício real para pessoas 2e e neurodivergentes.']
-];
+const categories = researchCategories;
 ---
 <BaseLayout title="Temas de pesquisa | 2ex-lab" description="Explore pesquisas sobre dupla excepcionalidade, altas habilidades e neurodivergências.">
   <main id="main-content" class="shell page">
     <a class="back" href={base}>← Início</a>
     <p class="eyebrow">MAPA DO CONHECIMENTO</p><h1>Temas de <em>investigação.</em></h1>
     <p class="intro">Uma taxonomia especializada em dupla excepcionalidade, altas habilidades e neurodivergências. Tecnologias e IA aparecem como recursos de suporte, acessibilidade e autonomia.</p>
-    <div class="grid">{categories.map(([slug,title,description],i) => <a class="card" href={`${base}categorias/${slug}/`}><span>{String(i+1).padStart(2,'0')} ↗</span><h2>{title}</h2><p>{description}</p></a>)}</div>
+    <div class="grid">{categories.map(({slug,title,description},i) => <a class="card" href={`${base}categorias/${slug}/`}><span>{String(i+1).padStart(2,'0')} ↗</span><h2>{title}</h2><p>{description}</p></a>)}</div>
   </main>
 </BaseLayout>
 <style>
