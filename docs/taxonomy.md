@@ -1,50 +1,51 @@
-# Topic taxonomy and metadata
+# Taxonomia editorial do 2ex-lab
 
-The taxonomy is intentionally broad until the editorial scope is validated against actual coverage. Categories describe subject areas; tags describe specific concepts, methods, populations, materials, or applications.
+A taxonomia do portal é especializada em dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências. Não é uma taxonomia científica genérica. Tecnologia assistiva e inteligência artificial entram somente como recursos de suporte, acessibilidade, aprendizagem, comunicação, autonomia ou bem-estar.
 
-## Initial top-level categories
+## Fonte única de categorias
 
-- Biology and Life Sciences
-- Medicine and Health
-- Chemistry and Materials
-- Physics and Astronomy
-- Earth and Environmental Sciences
-- Mathematics and Statistics
-- Computer Science and Artificial Intelligence
-- Engineering and Technology
-- Social Sciences
-- Humanities and Philosophy of Science
-- Interdisciplinary Research
+As categorias oficiais estão definidas em `src/data/categories.ts`. Essa é a única fonte de verdade utilizada pela página inicial, diretório de temas, páginas individuais e sitemap. Não duplicar a lista em páginas ou documentos paralelos.
 
-## Tagging rules
+## Categorias editoriais oficiais
 
-- Assign one primary category and only relevant secondary categories.
-- Prefer stable, specific, lowercase, hyphenated tags (for example: machine-learning, climate-modeling, systematic-review).
-- Reuse existing tags; avoid near-duplicates and singular/plural variants.
-- Do not create tags solely to chase search volume.
-- Use author keywords as candidate tags, not automatically approved tags.
-- Keep tags focused on concepts genuinely discussed in the article.
+- Dupla excepcionalidade (2e)
+- Altas habilidades e superdotação
+- Autismo
+- TDAH
+- Dislexia e diferenças de aprendizagem
+- Coordenação e desenvolvimento motor
+- Linguagem e comunicação
+- Tourette e tiques
+- Outras neurodivergências
+- Neurociência e cognição
+- Identificação e avaliação
+- Educação e práticas pedagógicas
+- Saúde mental e bem-estar
+- Vida adulta e envelhecimento
+- Inclusão, acessibilidade e direitos
+- Genética e fatores biológicos
+- Interseccionalidade e diversidade
+- Tecnologias assistivas e IA como suporte
 
-## Research and evidence descriptors
+## Categorias e tags
 
-Where applicable, record controlled descriptors separately from topic tags:
-- source-type: original-study, systematic-review, meta-analysis, review, dataset, preprint, report.
-- study-design: randomized-trial, observational, cohort, case-control, cross-sectional, qualitative, computational, experimental.
-- evidence-status: peer-reviewed, preprint, official-report, evidence-uncertain.
-- editorial-status: discovered, metadata-checked, synthesis-draft, in-review, approved, published, correction-needed.
+- A categoria indica o eixo temático principal da publicação.
+- Tags descrevem conceitos específicos, métodos, populações, condições, contextos e aplicações realmente abordados.
+- Cada artigo deve ter uma categoria principal.
+- Reutilizar tags existentes e evitar sinônimos redundantes, variações de singular/plural e termos criados apenas para atrair tráfego.
+- Usar termos em português; acrescentar o equivalente em inglês quando isso melhorar a descoberta científica.
+- Tecnologia e IA não são categorias genéricas independentes do escopo humano do projeto.
 
-Only use a descriptor when the source supports it. Unknown values should remain unknown rather than guessed.
+## Descritores de evidência e fluxo editorial
 
-## SEO and GEO metadata
+Manter os descritores controlados no frontmatter, sem confundi-los com tags temáticas:
 
-Each published page should have:
-- A unique descriptive title and meta description.
-- A stable canonical URL.
-- A clear H1 and logical heading hierarchy.
-- Descriptive internal links and breadcrumbs.
-- Open Graph metadata.
-- Relevant structured data only when the page qualifies (for example, Article or ScholarlyArticle where supported by the actual content).
-- Author/editor attribution and dates that reflect the real workflow.
-- Direct citations and links to primary sources.
+- `sourceType`: original-study, systematic-review, meta-analysis, review, dataset, preprint, report.
+- `evidenceStatus`: peer-reviewed, preprint, official-report, evidence-uncertain.
+- `editorialStatus`: discovered, metadata-checked, synthesis-draft, in-review, approved, published, correction-needed.
 
-Do not add unsupported claims, fake authorship, fake review status, keyword stuffing, or fabricated structured data.
+Usar somente valores sustentados pelas fontes. Não inferir revisão por pares, qualidade metodológica ou certeza da evidência.
+
+## SEO e GEO
+
+Cada página publicada deve ter título e descrição únicos, URL canônica estável, H1 claro, hierarquia de títulos lógica, links internos descritivos, metadados Open Graph, autoria e datas verdadeiras, dados estruturados compatíveis com o conteúdo e referências rastreáveis. Não usar keyword stuffing, páginas quase duplicadas, autoridade inventada ou credenciais não verificadas.
