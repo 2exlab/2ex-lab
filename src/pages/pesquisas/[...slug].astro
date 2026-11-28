@@ -18,7 +18,7 @@ const structuredData = {
   description: article.data.description,
   datePublished: article.data.pubDate.toISOString(),
   dateModified: (article.data.updatedDate ?? article.data.pubDate).toISOString(),
-  author: article.data.authors.map((name) => ({ '@type': 'Person', name })),
+  author: article.data.authors.map((name) => ({ '@type': 'Organization', name })),
   url: canonical.toString(),
   isBasedOn: article.data.citations.map((source) => source.url),
   identifier: article.data.doi ? `https://doi.org/${article.data.doi}` : undefined
@@ -29,7 +29,7 @@ const affiliateRecommendations = article.data.recommendations.filter((item) => i
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <main id="main-content" class="shell article-page">
     <a class="back" href={`${base}pesquisas/`}>← Biblioteca científica</a>
-    <p class="eyebrow">{article.data.category} · {article.data.evidenceStatus}</p>
+    <p class="eyebrow">{article.data.category} · {article.data.evidenceStatus === 'peer-reviewed' ? 'EVIDÊNCIAS REVISADAS POR PARES' : article.data.evidenceStatus}</p>
     <h1>{article.data.title}</h1>
     <p class="dek">{article.data.description}</p>
     <div class="metadata">
