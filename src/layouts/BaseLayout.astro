@@ -8,6 +8,7 @@ const {
   description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH, dislexia e outras neurodivergências.'
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -17,34 +18,31 @@ const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="2ex-lab — Pesquisas sobre 2e e neurodivergências" href="https://2exlab.github.io/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="2ex-lab — Pesquisas sobre 2e e neurodivergências" href={`${base}rss.xml`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="2ex-lab" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#101C2C" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F6F5F0" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
-    <header class="site-header shell">
-      <a class="brand" href="/" aria-label="2ex-lab — página inicial">
-        <svg class="brand-symbol" viewBox="0 0 40 40" role="img" aria-label="Símbolo geométrico 2ex-lab">
-          <path d="M5 8H18V20H5Z" fill="#438F8B"/>
-          <path d="M22 8H35V20H22Z" fill="#B6D8C8"/>
-          <path d="M5 24H18V32H5Z" fill="#B6D8C8"/>
-          <path d="M22 24H35V32H22Z" fill="#438F8B"/>
-          <path d="M18 14H22M18 28H22" stroke="#101C2C" stroke-width="2"/>
-        </svg>
-        <span class="brand-name">2ex-lab</span>
-      </a>
-      <nav aria-label="Navegação principal">
-        <a href="/pesquisas/">Pesquisas</a><a href="/categorias/">Temas</a><a href="/#sobre">Sobre</a>
-      </nav>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={base} aria-label="2ex-lab — página inicial">
+          <span class="brand-name">2ex-lab<span class="brand-dot">.</span></span>
+        </a>
+        <nav aria-label="Navegação principal">
+          <a href={`${base}pesquisas/`}>Pesquisas</a>
+          <a href={`${base}categorias/`}>Temas</a>
+          <a href={`${base}#sobre`}>Sobre</a>
+        </nav>
+      </div>
     </header>
     <slot />
   </body>
@@ -75,24 +73,31 @@ const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; min-width: 320px; }
-  .shell { width: min(820px, calc(100% - 40px)); margin-inline: auto; }
-  .site-header { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--line); }
-  .brand { display:inline-flex; align-items:center; gap:11px; color:var(--ink-navy); }
-  .brand-symbol { width:34px; height:34px; flex:none; }
+  .header-inner { width: min(820px, calc(100% - 40px)); min-height: 76px; margin-inline: auto; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--line); }
+  .site-header { width:100%; }
+  .brand { display:inline-flex; align-items:center; color:var(--ink-navy); }
   .brand-name { font:800 22px/1 "Manrope",sans-serif; letter-spacing:-.075em; }
+  .brand-dot { color:var(--accent); }
   .site-header nav { display:flex; align-items:center; gap:25px; color:var(--muted); font-size:13px; }
-  .site-header nav a:hover { color:var(--research-teal); }
-  @media(max-width:560px){.site-header{min-height:70px}.site-header nav{gap:14px;font-size:12px}.brand-symbol{width:30px;height:30px}.brand-name{font-size:20px}}
+  .site-header nav a { transition:color .18s ease; }
+  .site-header nav a:hover { color:var(--accent); }
+  .shell { width: min(820px, calc(100% - 40px)); margin-inline: auto; }
   /* Ritmo vertical consistente em todas as páginas internas. */
   .page, .article-page {
     padding-top: clamp(24px, 4vw, 40px);
     padding-bottom: clamp(72px, 9vw, 104px);
   }
   .page > .eyebrow, .article-page > .eyebrow { margin-top: 24px; }
-  @media (max-width: 560px) { .shell { width: min(100% - 32px, 820px); } }
   a { color: inherit; text-decoration: none; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media(max-width:560px) {
+    .header-inner { width: min(100% - 32px, 820px); min-height:66px; }
+    .site-header nav { gap:15px; font-size:12px; }
+    .brand-name { font-size:20px; }
+    .shell { width: min(100% - 32px, 820px); }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .site-header nav a { transition:none; }
   }
 </style>
