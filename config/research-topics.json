@@ -1,88 +1,26 @@
 {
-  "version": 2,
-  "description": "Focused discovery profile for 2e (twice-exceptional), giftedness/high abilities, and neurodivergent development, education, health, and inclusion.",
+  "version": 3,
+  "description": "Editorial discovery profile centered on twice-exceptionality (2e), giftedness/high abilities, and neurodivergences. Technology and AI are included only when studied as support, accessibility, accommodation, learning, communication, autonomy, or wellbeing tools.",
   "lookback_days": 30,
   "max_results_per_topic": 15,
   "topics": [
-    {
-      "id": "dupla-excepcionalidade-2e",
-      "label": "Dupla excepcionalidade (2e)",
-      "query": "twice exceptional 2e gifted disability gifted autism ADHD"
-    },
-    {
-      "id": "altas-habilidades-superdotacao",
-      "label": "Altas habilidades e superdotação",
-      "query": "giftedness high ability intellectual giftedness talented students"
-    },
-    {
-      "id": "autismo",
-      "label": "Autismo",
-      "query": "autism autistic autism spectrum"
-    },
-    {
-      "id": "tdah",
-      "label": "TDAH",
-      "query": "ADHD attention deficit hyperactivity"
-    },
-    {
-      "id": "dislexia-e-aprendizagem",
-      "label": "Dislexia e transtornos específicos de aprendizagem",
-      "query": "dyslexia dyscalculia dysgraphia specific learning disorder learning disabilities"
-    },
-    {
-      "id": "coordenacao-e-desenvolvimento-motor",
-      "label": "Coordenação e desenvolvimento motor",
-      "query": "dyspraxia developmental coordination disorder DCD"
-    },
-    {
-      "id": "linguagem-e-comunicacao",
-      "label": "Linguagem e comunicação",
-      "query": "developmental language disorder language disorder social communication"
-    },
-    {
-      "id": "tourette-e-tiques",
-      "label": "Síndrome de Tourette e tiques",
-      "query": "Tourette tic disorder chronic tic disorder"
-    },
-    {
-      "id": "neurociencia-e-cognicao",
-      "label": "Neurociência, cognição e funções executivas",
-      "query": "neurodevelopment cognition executive function sensory processing neurodiversity"
-    },
-    {
-      "id": "identificacao-avaliacao-e-diagnostico",
-      "label": "Identificação, avaliação e diagnóstico",
-      "query": "assessment identification diagnosis screening autism ADHD giftedness neurodevelopment"
-    },
-    {
-      "id": "educacao-e-praticas-pedagogicas",
-      "label": "Educação e práticas pedagógicas",
-      "query": "education pedagogy twice exceptional neurodivergent students gifted education"
-    },
-    {
-      "id": "saude-mental-e-bem-estar",
-      "label": "Saúde mental e bem-estar",
-      "query": "mental health anxiety depression wellbeing autism ADHD giftedness neurodivergent"
-    },
-    {
-      "id": "vida-adulta-e-envelhecimento",
-      "label": "Vida adulta e envelhecimento",
-      "query": "adult autism adult ADHD late diagnosis neurodivergent adults twice exceptional adults"
-    },
-    {
-      "id": "inclusao-acessibilidade-e-direitos",
-      "label": "Inclusão, acessibilidade e direitos",
-      "query": "neurodiversity inclusion accessibility accommodations disability rights"
-    },
-    {
-      "id": "genetica-e-fatores-biologicos",
-      "label": "Genética e fatores biológicos",
-      "query": "autism genetics ADHD genetics neurodevelopmental genetics heritability"
-    },
-    {
-      "id": "interseccionalidade-e-diversidade",
-      "label": "Interseccionalidade e diversidade",
-      "query": "neurodivergence autism ADHD gender culture socioeconomic intersectionality"
-    }
+    {"id":"dupla-excepcionalidade-2e","label":"Dupla excepcionalidade (2e)","query":"twice exceptional 2e gifted disability gifted autism ADHD"},
+    {"id":"altas-habilidades-superdotacao","label":"Altas habilidades e superdotação","query":"giftedness high ability intellectual giftedness talented students"},
+    {"id":"autismo","label":"Autismo","query":"autism autistic autism spectrum"},
+    {"id":"tdah","label":"TDAH","query":"ADHD attention deficit hyperactivity"},
+    {"id":"dislexia-e-aprendizagem","label":"Dislexia e diferenças de aprendizagem","query":"dyslexia dyscalculia dysgraphia specific learning disorder learning disabilities"},
+    {"id":"coordenacao-e-desenvolvimento-motor","label":"Coordenação e desenvolvimento motor","query":"dyspraxia developmental coordination disorder DCD"},
+    {"id":"linguagem-e-comunicacao","label":"Linguagem e comunicação","query":"developmental language disorder language disorder social communication"},
+    {"id":"tourette-e-tiques","label":"Tourette e tiques","query":"Tourette tic disorder chronic tic disorder"},
+    {"id":"outras-neurodivergencias","label":"Outras neurodivergências e neurodesenvolvimento","query":"neurodevelopmental conditions intellectual disability fetal alcohol spectrum disorder sensory processing disorder nonverbal learning disability"},
+    {"id":"neurociencia-e-cognicao","label":"Neurociência, cognição e funções executivas","query":"neurodivergent cognition executive function sensory processing neurodevelopment"},
+    {"id":"identificacao-avaliacao-e-diagnostico","label":"Identificação, avaliação e diagnóstico","query":"assessment identification diagnosis screening autism ADHD giftedness neurodevelopment masking twice exceptional"},
+    {"id":"educacao-e-praticas-pedagogicas","label":"Educação e práticas pedagógicas","query":"education pedagogy twice exceptional neurodivergent students gifted education inclusive education"},
+    {"id":"saude-mental-e-bem-estar","label":"Saúde mental e bem-estar","query":"mental health anxiety depression wellbeing autism ADHD giftedness neurodivergent"},
+    {"id":"vida-adulta-e-envelhecimento","label":"Vida adulta e envelhecimento","query":"adult autism adult ADHD late diagnosis neurodivergent adults twice exceptional adults"},
+    {"id":"inclusao-acessibilidade-e-direitos","label":"Inclusão, acessibilidade e direitos","query":"neurodiversity inclusion accessibility accommodations disability rights"},
+    {"id":"genetica-e-fatores-biologicos","label":"Genética e fatores biológicos","query":"autism genetics ADHD genetics neurodevelopmental genetics heritability"},
+    {"id":"interseccionalidade-e-diversidade","label":"Interseccionalidade e diversidade","query":"neurodivergence autism ADHD gender culture socioeconomic intersectionality"},
+    {"id":"tecnologia-assistiva-e-ia-de-suporte","label":"Tecnologias assistivas e IA como suporte","query":"assistive technology autism ADHD dyslexia augmentative alternative communication AAC accessibility artificial intelligence support neurodivergent learning adaptive tools"}
   ]
 }
