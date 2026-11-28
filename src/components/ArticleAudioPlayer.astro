@@ -1,0 +1,128 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<section class="audio-player" data-audio-player data-text={text} aria-label="Leitor de áudio do artigo">
+  <div class="audio-heading">
+    <span class="audio-icon" aria-hidden="true">♫</span>
+    <div><strong>Ouvir este artigo</strong><small>Leitura em voz alta · Português</small></div>
+  </div>
+  <div class="audio-controls">
+    <button class="play-button" type="button" data-play aria-label="Reproduzir artigo"><span aria-hidden="true">▶</span><span data-play-label>Ouvir artigo</span></button>
+    <button class="icon-button" type="button" data-stop aria-label="Parar reprodução" disabled>■</button>
+    <label class="speed-control">Velocidade
+      <select data-rate aria-label="Velocidade da leitura">
+        <option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+      </select>
+    </label>
+  </div>
+  <p class="audio-status" data-status role="status" aria-live="polite">Toque em “Ouvir artigo” para começar. A voz depende dos recursos disponíveis no seu dispositivo.</p>
+  <noscript><p>Ative o JavaScript do navegador para usar a leitura em voz alta.</p></noscript>
+</section>
+<script>
+  const players = document.querySelectorAll<HTMLElement>('[data-audio-player]');
+  players.forEach((player) => {
+    const play = player.querySelector<HTMLButtonElement>('[data-play]');
+    const stop = player.querySelector<HTMLButtonElement>('[data-stop]');
+    const label = player.querySelector<HTMLElement>('[data-play-label]');
+    const status = player.querySelector<HTMLElement>('[data-status]');
+    const rate = player.querySelector<HTMLSelectElement>('[data-rate]');
+    let utterance: SpeechSynthesisUtterance | null = null;
+    let paused = false;
+    const cleanText = (player.dataset.text ?? '')
+      .replace(/^---[\s\S]*?---\s*/, '')
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/[#>*_`~|]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    if (!supported) {
+      if (play) play.disabled = true;
+      if (status) status.textContent = 'A leitura em voz alta não é compatível com este navegador. Experimente abrir o artigo em outro navegador ou dispositivo.';
+      return;
+    }
+
+    const setIdle = () => {
+      paused = false;
+      if (label) label.textContent = 'Ouvir artigo';
+      if (play) { play.setAttribute('aria-label', 'Reproduzir artigo'); play.disabled = false; }
+      if (stop) stop.disabled = true;
+    };
+
+    play?.addEventListener('click', () => {
+      if (window.speechSynthesis.speaking && paused) {
+        window.speechSynthesis.resume();
+        paused = false;
+        if (label) label.textContent = 'Pausar';
+        if (play) play.setAttribute('aria-label', 'Pausar leitura');
+        if (status) status.textContent = 'Leitura em andamento.';
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        paused = true;
+        if (label) label.textContent = 'Continuar';
+        if (play) play.setAttribute('aria-label', 'Continuar leitura');
+        if (status) status.textContent = 'Leitura pausada.';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'pt-BR';
+      utterance.rate = Number(rate?.value ?? 1);
+      const voices = window.speechSynthesis.getVoices();
+      const portugueseVoice = voices.find((voice) => voice.lang.toLowerCase() === 'pt-br')
+        ?? voices.find((voice) => voice.lang.toLowerCase().startsWith('pt'));
+      if (portugueseVoice) utterance.voice = portugueseVoice;
+      utterance.onstart = () => {
+        if (label) label.textContent = 'Pausar';
+        if (play) play.setAttribute('aria-label', 'Pausar leitura');
+        if (stop) stop.disabled = false;
+        if (status) status.textContent = 'Leitura em andamento.';
+      };
+      utterance.onend = () => {
+        setIdle();
+        if (status) status.textContent = 'Artigo concluído.';
+      };
+      utterance.onerror = (event) => {
+        setIdle();
+        if (status) status.textContent = event.error === 'canceled' ? 'Reprodução interrompida.' : 'Não foi possível reproduzir o áudio neste dispositivo.';
+      };
+      window.speechSynthesis.speak(utterance);
+    });
+
+    stop?.addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+      setIdle();
+      if (status) status.textContent = 'Reprodução interrompida.';
+    });
+    rate?.addEventListener('change', () => {
+      if (window.speechSynthesis.speaking) {
+        const wasPaused = window.speechSynthesis.paused;
+        window.speechSynthesis.cancel();
+        if (status) status.textContent = 'Velocidade atualizada. Toque em “Ouvir artigo” para continuar.';
+        setIdle();
+        if (wasPaused) return;
+      }
+    });
+    window.addEventListener('pagehide', () => window.speechSynthesis.cancel(), { once: true });
+  });
+</script>
+<style>
+.audio-player{max-width:740px;margin:28px auto 0;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.audio-heading{display:flex;align-items:center;gap:12px}.audio-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:20px}
+.audio-heading div{display:grid;gap:4px}.audio-heading strong{font-size:14px}.audio-heading small,.audio-status{color:var(--muted);font-size:11px;line-height:1.6}
+.audio-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.audio-controls button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 13px;border-radius:2px;cursor:pointer}
+.audio-controls .play-button{display:flex;align-items:center;gap:9px;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.audio-controls .icon-button{width:40px;padding:0}.audio-controls button:disabled{opacity:.45;cursor:not-allowed}
+.speed-control{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:11px}
+.speed-control select{min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 8px;border-radius:2px}
+.audio-status{margin:11px 0 0}
+@media(max-width:420px){.speed-control{margin-left:0;width:100%;justify-content:flex-start}}
+</style>
