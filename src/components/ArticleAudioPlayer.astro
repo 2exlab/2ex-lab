@@ -3,11 +3,21 @@ interface Props {
   text: string;
 }
 const { text } = Astro.props;
+const plainText = text
+  .replace(/^---[\\s\\S]*?---\\s*/, '')
+  .replace(/!\\[([^\\]]*)\\]\\([^)]*\\)/g, '$1')
+  .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1')
+  .replace(/<[^>]*>/g, ' ')
+  .replace(/[#>*_`~|]/g, ' ')
+  .replace(/\\s+/g, ' ')
+  .trim();
+const wordCount = plainText ? plainText.split(/\\s+/).length : 0;
+const estimatedMinutes = Math.max(1, Math.ceil(wordCount / 150));
 ---
 <section class="audio-player" data-audio-player data-text={text} aria-label="Leitor de áudio do artigo">
   <div class="audio-heading">
     <span class="audio-icon" aria-hidden="true">♫</span>
-    <div><strong>Ouvir este artigo</strong><small>Leitura em voz alta · Português</small></div>
+    <div><strong>Ouvir este artigo</strong><small>Leitura em voz alta · Português · Aproximadamente {estimatedMinutes} min</small></div>
   </div>
   <div class="audio-controls">
     <button class="play-button" type="button" data-play aria-label="Reproduzir artigo"><span aria-hidden="true">▶</span><span data-play-label>Ouvir artigo</span></button>
