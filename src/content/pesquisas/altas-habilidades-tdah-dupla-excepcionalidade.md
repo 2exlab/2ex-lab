@@ -15,7 +15,9 @@ tags:
   - "apoio-escolar"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.18800/psico.202202.019"
 citations:
   - title: "Giftedness and ADHD: A systematic literature review"
