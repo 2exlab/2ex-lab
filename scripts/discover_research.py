@@ -85,6 +85,66 @@ def normalize(work: dict, topic: dict) -> dict:
         "source_database": "OpenAlex"
     }
 
+def crossref_date(item: dict) -> str | None:
+    for field in ("published-online", "published-print", "published", "created"):
+        parts = ((item.get(field) or {}).get("date-parts") or [])
+        if parts and parts[0]:
+            values = parts[0]
+            year = int(values[0])
+            month = int(values[1]) if len(values) > 1 else 1
+            day = int(values[2]) if len(values) > 2 else 1
+            return date(year, month, day).isoformat()
+    return None
+
+def normalize_crossref(item: dict, topic: dict) -> dict | None:
+    doi = clean_doi(item.get("DOI"))
+    title_values = item.get("title") or []
+    title = (title_values[0] if title_values else "").strip()
+    if not doi or not title:
+        return None
+    authors = []
+    for author in item.get("author") or []:
+        name = " ".join(part for part in (author.get("given"), author.get("family")) if part)
+        if name and name not in authors:
+            authors.append(name)
+    container = item.get("container-title") or []
+    return {
+        "openalex_id": None,
+        "doi": doi,
+        "title": title,
+        "publication_date": crossref_date(item),
+        "type": item.get("type"),
+        "authors": authors,
+        "venue": container[0] if container else None,
+        "landing_page_url": item.get("URL") or ("https://doi.org/" + doi),
+        "doi_url": "https://doi.org/" + doi,
+        "is_open_access": None,
+        "cited_by_count": item.get("is-referenced-by-count", 0),
+        "is_retracted": None,
+        "topic_id": topic["id"],
+        "topic_label": topic["label"],
+        "discovered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "editorial_status": "discovered",
+        "source_database": "Crossref",
+        "source_databases": ["Crossref"]
+    }
+
+def discover_crossref(topic: dict, since: str, today: str, limit: int) -> list[dict]:
+    params = {
+        "query.bibliographic": topic["query"],
+        "filter": f"from-pub-date:{since},until-pub-date:{today}",
+        "sort": "published",
+        "order": "desc",
+        "rows": str(limit),
+        "select": "DOI,title,author,published,published-online,published-print,created,type,container-title,URL,is-referenced-by-count"
+    }
+    url = "https://api.crossref.org/works?" + urllib.parse.urlencode(params)
+    payload = get_json(url)
+    return [
+        record for item in (payload.get("message") or {}).get("items", [])
+        if (record := normalize_crossref(item, topic)) is not None
+    ]
+
 def main() -> None:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     lookback = int(config.get("lookback_days", 30))
@@ -156,6 +216,34 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
+    crossref_added = 0
+    crossref_errors = []
+    for topic in config["topics"]:
+        try:
+            crossref_records = discover_crossref(topic, since, today, limit)
+        except Exception as error:
+            crossref_errors.append(f"{topic['id']}: {error}")
+            print(f"Crossref lookup failed for {topic['id']}: {error}")
+            continue
+        for record in crossref_records:
+            if record.get("publication_date") and record["publication_date"] > today:
+                continue
+            existing_record = by_key.get(record["doi"])
+            if existing_record:
+                sources = set(existing_record.get("source_databases") or [existing_record.get("source_database", "OpenAlex")])
+                sources.add("Crossref")
+                existing_record["source_databases"] = sorted(sources)
+                topic_ids = set(existing_record.get("topic_ids") or [])
+                if existing_record.get("topic_id"):
+                    topic_ids.add(existing_record["topic_id"])
+                topic_ids.add(topic["id"])
+                existing_record["topic_ids"] = sorted(topic_ids)
+                continue
+            record["topic_ids"] = [topic["id"]]
+            by_key[record["doi"]] = record
+            crossref_added += 1
+        time.sleep(0.2)
+
     # DOI and OpenAlex ID are aliases for the same work; emit each object once.
     unique_records = {id(record): record for record in by_key.values()}
     records = sorted(
@@ -166,15 +254,15 @@ def main() -> None:
     output = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "OpenAlex API",
+        "source": "OpenAlex API + Crossref REST API",
         "lookback_days": lookback,
         "records_total": len(records),
-        "records_added_this_run": added,
+        "records_added_this_run": added + crossref_added,\n        "records_added_openalex": added,\n        "records_added_crossref": crossref_added,\n        "source_warnings": crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }
     INBOX_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Discovery complete: {added} new records; {len(records)} total in inbox.")
+    print(f"Discovery complete: {added} OpenAlex + {crossref_added} Crossref records; {len(records)} total in inbox.")
 
 if __name__ == "__main__":
     main()
