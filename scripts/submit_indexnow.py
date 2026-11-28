@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit the public sitemap URLs to IndexNow after a successful deployment."""
+"""Submit the deployed sitemap URLs to IndexNow after a successful deployment."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -8,17 +8,21 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 SITE = "https://2exlab.github.io"
-SITEMAP = Path("dist/sitemap.xml")
-KEY_FILE = Path("dist/indexnow-key.txt")
+KEY_FILE = Path("public/indexnow-key.txt")
 ENDPOINT = "https://api.indexnow.org/indexnow"
 
 def main() -> int:
-    if not SITEMAP.is_file() or not KEY_FILE.is_file():
-        print("IndexNow skipped: sitemap or verification key file is missing.")
+    if not KEY_FILE.is_file():
+        print("IndexNow skipped: verification key file is missing.")
         return 0
     key = KEY_FILE.read_text(encoding="utf-8").strip()
+    try:
+        with urlopen(f"{SITE}/sitemap.xml", timeout=30) as response:
+            root = ET.fromstring(response.read())
+    except (HTTPError, URLError, TimeoutError) as error:
+        print(f"IndexNow skipped: unable to fetch deployed sitemap ({error}).")
+        return 0
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    root = ET.parse(SITEMAP).getroot()
     urls = sorted({
         (node.text or "").strip()
         for node in root.findall(".//sm:loc", namespace)
