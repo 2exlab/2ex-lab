@@ -6,8 +6,12 @@ const origin = 'https://2exlab.github.io';
 export const GET: APIRoute = async () => {
   const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
   const categorySlugs = [
-    'dupla-excepcionalidade', 'altas-habilidades', 'autismo', 'tdah',
-    'outras-neurodivergencias', 'educacao-e-inclusao'
+    'dupla-excepcionalidade-2e', 'altas-habilidades-superdotacao', 'autismo', 'tdah',
+    'dislexia-e-aprendizagem', 'coordenacao-e-desenvolvimento-motor', 'linguagem-e-comunicacao',
+    'tourette-e-tiques', 'neurociencia-e-cognicao', 'identificacao-avaliacao-e-diagnostico',
+    'educacao-e-praticas-pedagogicas', 'saude-mental-e-bem-estar', 'vida-adulta-e-envelhecimento',
+    'inclusao-acessibilidade-e-direitos', 'genetica-e-fatores-biologicos',
+    'interseccionalidade-e-diversidade', 'tecnologia-assistiva-e-ia-de-suporte'
   ];
   const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
   const paths = [
