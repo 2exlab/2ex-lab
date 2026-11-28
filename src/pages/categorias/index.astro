@@ -2,24 +2,29 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL;
 const categories = [
-  ['biologia-e-ciencias-da-vida', 'Biologia e ciências da vida', 'Sistemas vivos, ecologia, genética e biodiversidade.'],
-  ['medicina-e-saude', 'Medicina e saúde', 'Pesquisa biomédica, saúde pública e evidências clínicas.'],
-  ['quimica-e-materiais', 'Química e materiais', 'Estrutura, propriedades, reações e novos materiais.'],
-  ['fisica-e-astronomia', 'Física e astronomia', 'Matéria, energia, universo e fenômenos fundamentais.'],
-  ['terra-e-meio-ambiente', 'Terra e meio ambiente', 'Clima, geociências, conservação e sustentabilidade.'],
-  ['matematica-e-estatistica', 'Matemática e estatística', 'Modelagem, inferência, métodos quantitativos e teoria.'],
-  ['computacao-e-inteligencia-artificial', 'Computação e inteligência artificial', 'Algoritmos, sistemas, dados e aprendizado de máquina.'],
-  ['engenharia-e-tecnologia', 'Engenharia e tecnologia', 'Sistemas aplicados, inovação e desenvolvimento tecnológico.'],
-  ['ciencias-sociais', 'Ciências sociais', 'Sociedade, comportamento, economia e instituições.'],
-  ['humanidades-e-filosofia-da-ciencia', 'Humanidades e filosofia da ciência', 'História, epistemologia e pensamento crítico.'],
-  ['pesquisa-interdisciplinar', 'Pesquisa interdisciplinar', 'Questões que atravessam diferentes campos científicos.']
+  ['dupla-excepcionalidade-2e', 'Dupla excepcionalidade (2e)', 'Altas habilidades em coexistência com condições ou diferenças que podem afetar aprendizagem e desenvolvimento.'],
+  ['altas-habilidades-superdotacao', 'Altas habilidades e superdotação', 'Potenciais elevados, desenvolvimento de talentos, identificação e enriquecimento.'],
+  ['autismo', 'Autismo', 'Evidências sobre espectro autista, desenvolvimento, comunicação e participação.'],
+  ['tdah', 'TDAH', 'Atenção, autorregulação, funções executivas e diferentes fases da vida.'],
+  ['dislexia-e-aprendizagem', 'Dislexia e aprendizagem', 'Dislexia, discalculia, disgrafia e diferenças específicas de aprendizagem.'],
+  ['coordenacao-e-desenvolvimento-motor', 'Coordenação e desenvolvimento motor', 'Dispraxia, coordenação motora e desenvolvimento.'],
+  ['linguagem-e-comunicacao', 'Linguagem e comunicação', 'Desenvolvimento da linguagem, comunicação e interação social.'],
+  ['tourette-e-tiques', 'Tourette e tiques', 'Síndrome de Tourette e transtornos de tiques.'],
+  ['neurociencia-e-cognicao', 'Neurociência e cognição', 'Cognição, funções executivas, processamento sensorial e neurodesenvolvimento.'],
+  ['identificacao-avaliacao-e-diagnostico', 'Identificação e avaliação', 'Avaliação, diagnóstico diferencial, subidentificação e vieses.'],
+  ['educacao-e-praticas-pedagogicas', 'Educação e práticas pedagógicas', 'Aprendizagem, enriquecimento, adaptações e práticas inclusivas.'],
+  ['saude-mental-e-bem-estar', 'Saúde mental e bem-estar', 'Saúde emocional, comorbidades, suporte e qualidade de vida.'],
+  ['vida-adulta-e-envelhecimento', 'Vida adulta e envelhecimento', 'Trajetórias, diagnóstico tardio e experiências na vida adulta.'],
+  ['inclusao-acessibilidade-e-direitos', 'Inclusão, acessibilidade e direitos', 'Acomodações, participação, direitos e desenho inclusivo.'],
+  ['genetica-e-fatores-biologicos', 'Genética e fatores biológicos', 'Bases biológicas e genéticas, sem reducionismos.'],
+  ['interseccionalidade-e-diversidade', 'Interseccionalidade e diversidade', 'Gênero, cultura, raça, contexto socioeconômico e diversidade de experiências.']
 ];
 ---
-<BaseLayout title="Categorias científicas | 2ex-lab" description="Explore o conhecimento científico por grandes áreas e disciplinas.">
+<BaseLayout title="Temas de pesquisa | 2ex-lab" description="Explore pesquisas sobre dupla excepcionalidade, altas habilidades e neurodivergências.">
   <main class="shell page">
     <a class="back" href={base}>← Início</a>
-    <p class="eyebrow">MAPA DO CONHECIMENTO</p><h1>Áreas de <em>investigação.</em></h1>
-    <p class="intro">Uma taxonomia editorial para navegar por disciplinas e temas interconectados.</p>
+    <p class="eyebrow">MAPA DO CONHECIMENTO</p><h1>Temas de <em>investigação.</em></h1>
+    <p class="intro">Uma taxonomia especializada em dupla excepcionalidade, altas habilidades e neurodivergências, conectando evidências de diferentes disciplinas.</p>
     <div class="grid">{categories.map(([slug,title,description],i) => <a class="card" href={`${base}categorias/${slug}/`}><span>{String(i+1).padStart(2,'0')} ↗</span><h2>{title}</h2><p>{description}</p></a>)}</div>
   </main>
 </BaseLayout>
