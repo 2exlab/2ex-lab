@@ -4,15 +4,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { researchCategories } from '../data/categories';
 
 const base = import.meta.env.BASE_URL;
-const published = (await getCollection('articles', ({ data }) => data.editorialStatus === 'published'))
+const allPublished = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
+const published = [...allPublished]
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 8);
+const categoryCounts = new Map<string, number>();
+for (const article of allPublished) categoryCounts.set(article.data.category, (categoryCounts.get(article.data.category) ?? 0) + 1);
 
-const featuredTopics = [["dupla-excepcionalidade-2e","2e, identificação, avaliação e desenvolvimento"],["altas-habilidades-superdotacao","Superdotação, talentos e enriquecimento"],["autismo","Autismo ao longo da vida e diferentes perfis"],["tdah","Atenção, funções executivas e autorregulação"],["neurociencia-e-cognicao","Cognição, cérebro e desenvolvimento"],["vida-adulta-e-envelhecimento","Neurodivergência na vida adulta"],["saude-mental-e-bem-estar","Saúde mental, bem-estar e autorregulação"],["tecnologia-assistiva-e-ia-de-suporte","Tecnologias assistivas e IA como suporte"]];
-const topics = featuredTopics.map(([slug, description]) => {
-  const category = researchCategories.find((item) => item.slug === slug);
-  return [category?.title ?? slug, description, slug];
-});
+const featuredTopics = [["dupla-excepcionalidade-2e","Altas habilidades e necessidades de apoio em um mesmo perfil"],["autismo","Autismo, desenvolvimento, ambiente e participação"],["dislexia-e-aprendizagem","Dislexia, leitura e diferenças de aprendizagem"],["neurociencia-e-cognicao","Cognição, funções executivas e desenvolvimento"],["identificacao-avaliacao-e-diagnostico","Avaliação, identificação e perfis discrepantes"],["educacao-e-praticas-pedagogicas","Aprendizagem, enriquecimento e práticas inclusivas"],["vida-adulta-e-envelhecimento","Altas habilidades e neurodivergência na vida adulta"]]
+const topics = featuredTopics
+  .filter(([slug]) => (categoryCounts.get(slug) ?? 0) > 0)
+  .map(([slug, description]) => {
+    const category = researchCategories.find((item) => item.slug === slug);
+    return [category?.title ?? slug, description, slug, categoryCounts.get(slug) ?? 0];
+  });
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -20,6 +25,7 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'lo
   title="2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências"
   description="Pesquisa científica, sínteses críticas e conhecimento acessível sobre dupla excepcionalidade, altas habilidades e neurodivergências."
 >
+  <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"2ex-lab",url:"https://2exlab.github.io/",inLanguage:"pt-BR",publisher:{"@type":"Organization",name:"2ex-lab",url:"https://2exlab.github.io/",email:"2exlab.br@gmail.com",sameAs:["https://github.com/2exlab/2exlab.github.io"]}})} />
   <div class="site">
     <main id="main-content">
       <section class="intro">
@@ -59,8 +65,8 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'lo
           <h2 id="topics-heading">Explore por tema</h2>
         </div>
         <ul class="topic-list">
-          {topics.map(([name, description, slug]) => (
-            <li><a href={`${base}categorias/${slug}/`}><span class="topic-name">{name}</span><span class="topic-description">{description}</span><span aria-hidden="true">→</span></a></li>
+          {topics.map(([name, description, slug, count]) => (
+            <li><a href={`${base}categorias/${slug}/`}><span class="topic-name">{name}</span><span class="topic-description">{description} · {count} {count === 1 ? 'publicação' : 'publicações'}</span><span aria-hidden="true">→</span></a></li>
           ))}
         </ul>
       </section>

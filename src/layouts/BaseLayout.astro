@@ -1,6 +1,6 @@
 ---
-interface Props { title?: string; description?: string; ogType?: 'website' | 'article'; publishedAt?: string; modifiedAt?: string; }
-const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.', ogType = 'website', publishedAt, modifiedAt } = Astro.props;
+interface Props { title?: string; description?: string; ogType?: 'website' | 'article'; publishedAt?: string; modifiedAt?: string; robots?: string; }
+const { title = '2ex-lab — Ciência sobre dupla excepcionalidade e neurodivergências', description = 'Pesquisa científica sobre dupla excepcionalidade (2e), altas habilidades, autismo, TDAH e neurodivergências.', ogType = 'website', publishedAt, modifiedAt, robots = 'index,follow,max-image-preview:large' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
@@ -20,7 +20,7 @@ const path = Astro.url.pathname;
     {modifiedAt && <meta property="og:updated_time" content={modifiedAt} />}
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#FFFFFF" /><link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
@@ -34,6 +34,7 @@ const path = Astro.url.pathname;
         <a href={`${base}pesquisas/`} aria-current={path.startsWith('/pesquisas/') ? 'page' : undefined}>Pesquisas</a>
         <a href={`${base}arquivo/`} aria-current={path.startsWith('/arquivo/') ? 'page' : undefined}>Arquivo</a>
         <a href={`${base}categorias/`} aria-current={path.startsWith('/categorias/') ? 'page' : undefined}>Temas</a>
+        <a href={`${base}tags/`} aria-current={path.startsWith('/tags/') ? 'page' : undefined}>Tags</a>
         <a href={`${base}sobre/`} aria-current={path.startsWith('/sobre/') ? 'page' : undefined}>Sobre</a>
       </nav>
     </div></header>

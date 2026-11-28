@@ -6,6 +6,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 import sys
 
 
@@ -17,6 +18,7 @@ class PageParser(HTMLParser):
         self.title = False
         self.description = False
         self.canonical = False
+        self.robots = ''
         self._in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -29,6 +31,8 @@ class PageParser(HTMLParser):
             self._in_title = True
         if tag == "meta" and values.get("name") == "description" and values.get("content"):
             self.description = True
+        if tag == "meta" and values.get("name") == "robots":
+            self.robots = values.get("content") or ""
         if tag == "link" and values.get("rel") == "canonical" and values.get("href"):
             self.canonical = True
 
@@ -105,6 +109,59 @@ def main() -> int:
                 target_parser = parsed_pages.get(target.resolve())
                 if target_parser and fragment not in target_parser.ids:
                     errors.append(f"{page.relative_to(root.resolve())}: missing anchor #{fragment} in {target.relative_to(root.resolve())}")
+
+    sitemap_path = root / "sitemap.xml"
+    robots_path = root / "robots.txt"
+    sitemap_urls: set[str] = set()
+
+    if not sitemap_path.is_file():
+        errors.append("dist/sitemap.xml: missing sitemap")
+    else:
+        try:
+            sitemap = ET.parse(sitemap_path).getroot()
+            namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            locations = [node.text or "" for node in sitemap.findall(".//sm:loc", namespace)]
+            if not locations:
+                errors.append("dist/sitemap.xml: contains no URL locations")
+            for location in locations:
+                parsed = urlsplit(location)
+                if parsed.scheme != "https" or parsed.netloc != "2exlab.github.io":
+                    errors.append(f"dist/sitemap.xml: unexpected URL host or scheme: {location}")
+                    continue
+                if location in sitemap_urls:
+                    errors.append(f"dist/sitemap.xml: duplicate URL: {location}")
+                sitemap_urls.add(location)
+                relative = unquote(parsed.path).lstrip("/")
+                target = root / relative
+                if not relative or parsed.path.endswith("/"):
+                    target = target / "index.html"
+                elif not target.suffix:
+                    target = target / "index.html"
+                if not target.is_file():
+                    errors.append(f"dist/sitemap.xml: URL does not resolve to a generated page: {location}")
+                    continue
+                target_parser = parsed_pages.get(target.resolve())
+                if target_parser and "noindex" in target_parser.robots.lower():
+                    errors.append(f"dist/sitemap.xml: noindex page must not be listed: {location}")
+        except ET.ParseError as error:
+            errors.append(f"dist/sitemap.xml: invalid XML ({error})")
+
+    if not robots_path.is_file():
+        errors.append("dist/robots.txt: missing robots file")
+    elif "sitemap: https://2exlab.github.io/sitemap.xml" not in robots_path.read_text(encoding="utf-8").lower():
+        errors.append("dist/robots.txt: sitemap declaration missing")
+
+    for page, parser in parsed_pages.items():
+        if "noindex" in parser.robots.lower() or page.name == "404.html":
+            continue
+        relative = page.relative_to(root.resolve())
+        if relative.name == "index.html":
+            parent = relative.parent.as_posix()
+            expected_path = "/" if parent == "." else f"/{parent}/"
+        else:
+            expected_path = f"/{relative.as_posix()}"
+        if not any(urlsplit(location).path == expected_path for location in sitemap_urls):
+            errors.append(f"{relative}: indexable page is missing from sitemap")
 
     if errors:
         print(f"Site validation failed: {len(errors)} issue(s)")
