@@ -8,7 +8,7 @@ const published = (await getCollection('articles', ({ data }) => data.editorialS
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 8);
 
-const featuredTopics = [["dupla-excepcionalidade-2e","2e, identificação, avaliação e desenvolvimento"],["altas-habilidades-superdotacao","Superdotação, talentos e enriquecimento"],["autismo","Autismo ao longo da vida e diferentes perfis"],["tdah","Atenção, funções executivas e autorregulação"],["dislexia-e-aprendizagem","Dislexia, dispraxia e condições associadas"],["educacao-e-praticas-pedagogicas","Aprendizagem, acessibilidade e participação"]];
+const featuredTopics = [["dupla-excepcionalidade-2e","2e, identificação, avaliação e desenvolvimento"],["altas-habilidades-superdotacao","Superdotação, talentos e enriquecimento"],["autismo","Autismo ao longo da vida e diferentes perfis"],["tdah","Atenção, funções executivas e autorregulação"],["neurociencia-e-cognicao","Cognição, cérebro e desenvolvimento"],["vida-adulta-e-envelhecimento","Neurodivergência na vida adulta"],["saude-mental-e-bem-estar","Saúde mental, bem-estar e autorregulação"],["tecnologia-assistiva-e-ia-de-suporte","Tecnologias assistivas e IA como suporte"]];
 const topics = featuredTopics.map(([slug, description]) => {
   const category = researchCategories.find((item) => item.slug === slug);
   return [category?.title ?? slug, description, slug];
@@ -25,8 +25,8 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'lo
       <section class="intro">
         <p class="kicker">LABORATÓRIO INDEPENDENTE DE PESQUISA</p>
         <h1>Ciência sobre <em>dupla excepcionalidade</em> e neurodivergências.</h1>
-        <p class="lead">Um espaço independente para descobrir, analisar e compartilhar evidências sobre altas habilidades, superdotação e neurodiversidade.</p>
-        <p class="intro-links"><a href={`${base}pesquisas/`}>Explorar pesquisas <span aria-hidden="true">→</span></a><a href={`${base}categorias/`}>Ver temas <span aria-hidden="true">→</span></a></p>
+        <p class="lead">Um laboratório independente que aproxima ciência e vida real: investigamos temas em evidência nas redes e comparamos narrativas populares com o que a literatura científica sustenta, incluindo recursos de acessibilidade e tecnologias de suporte.</p>
+        <p class="intro-links"><a href={`${base}pesquisas/`}>Explorar pesquisas <span aria-hidden="true">→</span></a><a href={`${base}categorias/`}>Ver temas <span aria-hidden="true">→</span></a><a href={`${base}arquivo/`}>Arquivo de publicações <span aria-hidden="true">→</span></a></p>
       </section>
 
       <section class="content-section" aria-labelledby="latest-heading">
