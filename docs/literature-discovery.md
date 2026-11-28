@@ -1,6 +1,6 @@
 # Descoberta automatizada de literatura
 
-O coletor semanal consulta a API OpenAlex usando o perfil editorial em `config/research-topics.json`. O escopo é especializado em dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências. Tecnologias digitais e inteligência artificial entram como eixo transversal de suporte — nunca como finalidade editorial independente.
+O coletor semanal consulta OpenAlex e Crossref usando o perfil editorial em `config/research-topics.json`. OpenAlex fornece metadados enriquecidos; Crossref amplia a cobertura por DOI e metadados depositados pelos editores. O escopo é especializado em dupla excepcionalidade (2e), altas habilidades/superdotação e neurodivergências. Tecnologias digitais e inteligência artificial entram como eixo transversal de suporte — nunca como finalidade editorial independente.
 
 ## Escopo editorial
 
@@ -26,7 +26,9 @@ Neurodivergência é um termo abrangente, não um diagnóstico único. As catego
 
 ## O que o coletor faz
 
-- Consulta os temas definidos no perfil editorial especializado.
+- Consulta os temas definidos no perfil editorial especializado em OpenAlex e Crossref.
+- Consolida registros que aparecem nas duas bases pelo DOI, mantendo a proveniência das fontes.
+- Trata campos ausentes como desconhecidos; por exemplo, ausência de sinalização de retratação no Crossref não equivale a confirmação de que o trabalho não foi retratado.
 - Busca publicações dos últimos 30 dias por padrão (configurável), com limite superior na data UTC atual.
 - Descarta defensivamente registros com data futura.
 - Armazena título, autores, data, tipo de trabalho, periódico/fonte, DOI, OpenAlex ID, metadados de acesso aberto, citações e URL de origem quando disponíveis.
@@ -45,6 +47,7 @@ A automação não cria nem publica páginas de artigos. O pull request é a eta
 ## Dados
 
 - Perfil: `config/research-topics.json`
+- Fontes: [OpenAlex](https://openalex.org/) e [Crossref REST API](https://api.crossref.org/)
 - Coletor: `scripts/discover_research.py`
 - Fila: `data/discovery/inbox.json`
 - Workflow: `.github/workflows/discover-research.yml`
