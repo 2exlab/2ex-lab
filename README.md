@@ -43,6 +43,10 @@ O projeto opera sob a regra de **investimento de R$ 0** neste momento. Nenhuma A
 
 O portal utiliza [Astro](https://astro.build/) e conteúdo versionado em Markdown/MDX. Segredos devem permanecer em GitHub Actions Secrets e nunca ser incluídos no repositório.
 
+## Sustentabilidade e monetização
+
+A sustentabilidade do projeto pode combinar apoio voluntário e recomendações contextuais de recursos úteis, sem anúncios invasivos. Links comissionados serão identificados, avaliados editorialmente e acompanhados de alternativas quando possível. Consulte [monetização ética](docs/monetization.md) e o [padrão de conteúdo Evergreen](docs/evergreen-content.md).
+
 ## Estado editorial
 
 Descoberta automatizada e preparação de sínteses são ferramentas de apoio. Todo artigo público exige verificação das fontes, revisão editorial e aprovação documentada.
