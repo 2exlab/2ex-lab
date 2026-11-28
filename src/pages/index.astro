@@ -107,7 +107,7 @@ const areas = [
   <footer class="shell footer">
     <a class="brand" href={base}><span class="brand-mark">2<span>e</span>x</span><span class="brand-name">2ex-lab<small>INDEPENDENT SCIENCE</small></span></a>
     <span>© 2026 2ex-lab · Ciência sobre 2e e neurodivergências.</span>
-    <a href="https://github.com/2exlab/2ex-lab">OPEN SOURCE REPOSITORY ↗</a>
+    <div class="footer-links"><a href="https://buymeacoffee.com/2exlab" target="_blank" rel="noopener noreferrer">APOIE O 2EX-LAB ↗</a><a href="https://github.com/2exlab/2ex-lab" target="_blank" rel="noopener noreferrer">OPEN SOURCE REPOSITORY ↗</a></div>
   </footer>
 </BaseLayout>
 
@@ -179,7 +179,7 @@ const areas = [
   .footer { min-height:100px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font:9px 'DM Mono'; letter-spacing:.06em; }
   .footer .brand-name { color:var(--text); font:800 13px 'Manrope'; letter-spacing:0; }
   .footer .brand-name small { font:8px 'DM Mono'; color:var(--muted); letter-spacing:.1em; }
-  .footer>a:last-child { color:var(--accent); }
+  .footer-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }\n  .footer-links a { color:var(--accent); }
   @media(max-width:850px) {
     .hero { grid-template-columns:1fr  .8fr; }.hero-art { transform:scale(.85); }
     .about-grid,.method-grid { gap:45px; }.area-grid { grid-template-columns:repeat(2,1fr); }
