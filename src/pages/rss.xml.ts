@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const site = 'https://2exlab.github.io/2ex-lab/';
+const site = 'https://2exlab.github.io/';
 const escapeXml = (value: string) => value
   .replaceAll('&', '&amp;')
   .replaceAll('<', '&lt;')
