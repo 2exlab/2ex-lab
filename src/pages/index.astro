@@ -8,12 +8,12 @@ const published = (await getCollection('articles', ({ data }) => data.editorialS
   .slice(0, 8);
 
 const topics = [
-  ['Dupla excepcionalidade', '2e, identificação, avaliação e desenvolvimento'],
-  ['Altas habilidades', 'Superdotação, talentos e enriquecimento'],
-  ['Autismo', 'Autismo ao longo da vida e diferentes perfis'],
-  ['TDAH', 'Atenção, funções executivas e autorregulação'],
-  ['Outras neurodivergências', 'Dislexia, dispraxia e condições associadas'],
-  ['Educação e inclusão', 'Aprendizagem, acessibilidade e participação']
+  ['Dupla excepcionalidade', '2e, identificação, avaliação e desenvolvimento', 'dupla-excepcionalidade-2e'],
+  ['Altas habilidades', 'Superdotação, talentos e enriquecimento', 'altas-habilidades-superdotacao'],
+  ['Autismo', 'Autismo ao longo da vida e diferentes perfis', 'autismo'],
+  ['TDAH', 'Atenção, funções executivas e autorregulação', 'tdah'],
+  ['Outras neurodivergências', 'Dislexia, dispraxia e condições associadas', 'dislexia-e-aprendizagem'],
+  ['Educação e inclusão', 'Aprendizagem, acessibilidade e participação', 'educacao-e-praticas-pedagogicas']
 ];
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -70,8 +70,8 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'lo
           <h2 id="topics-heading">Explore por tema</h2>
         </div>
         <ul class="topic-list">
-          {topics.map(([name, description]) => (
-            <li><a href={`${base}categorias/`}><span class="topic-name">{name}</span><span class="topic-description">{description}</span><span aria-hidden="true">→</span></a></li>
+          {topics.map(([name, description, slug]) => (
+            <li><a href={`${base}categorias/${slug}/`}><span class="topic-name">{name}</span><span class="topic-description">{description}</span><span aria-hidden="true">→</span></a></li>
           ))}
         </ul>
       </section>
