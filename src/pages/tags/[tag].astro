@@ -12,7 +12,7 @@ const articles = await getCollection('articles', ({ data }) => data.editorialSta
 const matches = articles.filter((article) => article.data.tags.includes(tag));
 ---
 <BaseLayout title={`#${tag} | 2ex-lab`} description={`Pesquisas científicas relacionadas a ${tag}.`}>
-  <main class="shell page"><a class="back" href={`${base}tags/`}>← Todas as tags</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>#{tag}</h1>
+  <main id="main-content" class="shell page"><a class="back" href={`${base}tags/`}>← Todas as tags</a><p class="eyebrow">TEMA DE PESQUISA</p><h1>#{tag}</h1>
     {matches.length ? <ul>{matches.map((article)=><li><a href={`${base}pesquisas/${article.id}/`}>{article.data.title} ↗</a><p>{article.data.description}</p></li>)}</ul> : <p class="muted">Nenhuma publicação associada a esta tag.</p>}
   </main>
 </BaseLayout>
