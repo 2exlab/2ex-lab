@@ -15,7 +15,9 @@ tags:
   - "evidencias-cientificas"
 sourceType: "systematic-review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+reviewedBy: "2ex-lab — revisão editorial assistida por IA"
+reviewedAt: 2026-11-28
 sourceUrl: "https://doi.org/10.3390/educsci16060941"
 citations:
   - title: "Systematic Review of Interventions for Twice-Exceptional Autistic Learners"
