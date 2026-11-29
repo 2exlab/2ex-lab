@@ -82,7 +82,7 @@ const path = Astro.url.pathname;
         const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
         if (saved && ['light', 'dark', 'sepia'].includes(saved.theme) && Number.isFinite(saved.textScale)) {
           preferences.theme = saved.theme;
-          preferences.textScale = Math.min(1.5, Math.max(0.85, saved.textScale));
+          preferences.textScale = Math.min(2, Math.max(0.85, saved.textScale));
         }
       } catch (_) {}
       const apply = () => {
@@ -101,7 +101,7 @@ const path = Astro.url.pathname;
         root.style.setProperty('--accent-hover', palette.accentHover);
         root.style.setProperty('--focus', palette.focus);
         root.style.setProperty('--text-scale', String(preferences.textScale));
-        document.querySelectorAll('[data-a11y-theme]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.a11yTheme === preferences.theme)));
+        const themeColor = document.querySelector('meta[name="theme-color"]');\n        if (themeColor) themeColor.setAttribute('content', palette.bg);\n        document.querySelectorAll('[data-a11y-theme]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.a11yTheme === preferences.theme)));
         document.querySelectorAll('[data-a11y-size]').forEach((output) => { output.textContent = Math.round(preferences.textScale * 100) + '%'; });
         try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch (_) {}
       };
@@ -111,7 +111,7 @@ const path = Astro.url.pathname;
         const themeButton = target.closest('[data-a11y-theme]');
         const textButton = target.closest('[data-a11y-text]');
         if (themeButton) preferences.theme = themeButton.dataset.a11yTheme;
-        if (textButton) preferences.textScale = Math.min(1.5, Math.max(0.85, preferences.textScale + (textButton.dataset.a11yText === 'increase' ? 0.1 : -0.1)));
+        if (textButton) preferences.textScale = Math.min(2, Math.max(0.85, preferences.textScale + (textButton.dataset.a11yText === 'increase' ? 0.1 : -0.1)));
         if (target.closest('[data-a11y-reset]')) preferences = { ...defaults };
         if (themeButton || textButton || target.closest('[data-a11y-reset]')) apply();
       });
