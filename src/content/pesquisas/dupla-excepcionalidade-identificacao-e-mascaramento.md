@@ -16,10 +16,12 @@ tags:
   - "neurodivergencia"
 sourceType: "review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
 doi: "10.1177/1932202X251387416"
-reviewedBy: "Revisão editorial assistida por IA; publicação autorizada pelo responsável editorial"
-reviewedAt: 2026-11-28
+reviewedBy: "Responsável editorial do 2ex-lab"
+reviewedAt: 2026-11-29
+humanReviewedBy: "Responsável editorial do 2ex-lab"
+humanReviewedAt: 2026-11-29
 sourceUrl: "https://doi.org/10.1177/1932202X251387416"
 citations:
   - title: "Identifying Twice-Exceptional Students: A Systematic Research Review"
