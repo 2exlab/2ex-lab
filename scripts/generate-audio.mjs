@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, rm, stat } from 'node:fs/promises';
+import { readdir, readFile, mkdir, rm, stat, chmod } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PiperNativeTTS } from 'pipertts';
 
@@ -6,6 +6,8 @@ const contentDir = join(process.cwd(), 'src', 'content', 'pesquisas');
 const outputDir = join(process.cwd(), 'public', 'audio');
 const previewReview = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development';
 const modelUrl = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx';
+const espeakBinary = join(process.cwd(), 'scripts', 'espeak-ng-wasm');
+await chmod(espeakBinary, 0o755);
 
 function readFrontmatter(source) {
   const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/);
@@ -51,7 +53,7 @@ if (articles.length === 0) {
 }
 
 console.log('Preparing ' + articles.length + ' article audio file(s) with Piper Cadu (pt-BR).');
-const tts = await PiperNativeTTS.load({ modelUrl, modelsDir: join(process.cwd(), '.cache', 'piper') });
+const tts = await PiperNativeTTS.load({ modelUrl, modelsDir: join(process.cwd(), '.cache', 'piper'), espeakBinary });
 for (const article of articles) {
   const destination = join(outputDir, article.slug + '.mp3');
   const text = speechText(article.body, article.title);
