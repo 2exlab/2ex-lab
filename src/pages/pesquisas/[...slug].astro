@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const audioFile = join(process.cwd(), 'public', 'audio', article.id + '.mp3');
 const hasAudio = existsSync(audioFile);
+const isAudioPreview = process.env.VERCEL_ENV === 'preview' || import.meta.env.DEV;
 const { Content } = await render(article);
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(`${base}pesquisas/${article.id}/`, 'https://2exlab.github.io');
@@ -45,7 +46,7 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
 <div class="metadata"><span>PUBLICADO EM {article.data.pubDate.toLocaleDateString('pt-BR', dateOptions)}</span>{article.data.updatedDate && article.data.updatedDate.valueOf() > article.data.pubDate.valueOf() && <span> · ATUALIZADO EM {article.data.updatedDate.toLocaleDateString('pt-BR', dateOptions)}</span>}{article.data.authors.length>0&&<span> · {article.data.authors.join(', ')}</span>}</div>
 <div class="notice">SÍNTESE EDITORIAL · REVISÃO HUMANA POR {article.data.humanReviewedBy} EM {article.data.humanReviewedAt?.toLocaleDateString('pt-BR', dateOptions)}</div>
 {hasAudio && <section class="listen-player" aria-labelledby="listen-heading">
-  <div class="listen-copy"><p class="eyebrow">ACESSIBILIDADE · LEITURA EM ÁUDIO</p><h2 id="listen-heading">Ouvir esta pesquisa</h2><p>Versão narrada em português brasileiro. O texto integral continua disponível abaixo.</p></div>
+  <div class="listen-copy"><p class="eyebrow">ACESSIBILIDADE · LEITURA EM ÁUDIO</p><h2 id="listen-heading">Ouvir esta pesquisa</h2><p>{isAudioPreview ? 'Amostra curta para testar a reprodução. A versão integral será gerada na publicação.' : 'Versão integral narrada em português brasileiro. O texto completo também está disponível abaixo.'}</p></div>
   <audio controls preload="none" src={base + 'audio/' + article.id + '.mp3'} aria-label={'Ouvir: ' + article.data.title}>Seu navegador não oferece suporte ao áudio HTML5. Leia o texto integral abaixo.</audio>
   <label class="audio-speed">Velocidade da narração <select data-audio-speed aria-label="Velocidade da narração"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
 </section>}
