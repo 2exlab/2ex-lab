@@ -101,7 +101,9 @@ const path = Astro.url.pathname;
         root.style.setProperty('--accent-hover', palette.accentHover);
         root.style.setProperty('--focus', palette.focus);
         root.style.setProperty('--text-scale', String(preferences.textScale));
-        const themeColor = document.querySelector('meta[name="theme-color"]');\n        if (themeColor) themeColor.setAttribute('content', palette.bg);\n        document.querySelectorAll('[data-a11y-theme]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.a11yTheme === preferences.theme)));
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', palette.bg);
+        document.querySelectorAll('[data-a11y-theme]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.a11yTheme === preferences.theme)));
         document.querySelectorAll('[data-a11y-size]').forEach((output) => { output.textContent = Math.round(preferences.textScale * 100) + '%'; });
         try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch (_) {}
       };
