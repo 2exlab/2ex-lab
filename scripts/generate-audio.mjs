@@ -1,5 +1,4 @@
 import { readdir, readFile, mkdir, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PiperNativeTTS } from 'pipertts';
 
@@ -55,13 +54,6 @@ const tts = await PiperNativeTTS.load({ modelUrl, modelsDir: join(process.cwd(),
 for (const article of articles) {
   const destination = join(outputDir, article.slug + '.mp3');
   const text = speechText(article.body, article.title);
-  if (existsSync(destination)) {
-    const existing = await stat(destination);
-    if (existing.size > 1024) {
-      console.log('Keeping existing audio: ' + article.slug + '.mp3');
-      continue;
-    }
-  }
   await tts.synthesize(text, { outputFormat: 'mp3', outputFile: destination, lengthScale: 1.0, sentenceSilence: 0.25, normalizeAudio: true });
   const result = await stat(destination);
   if (result.size < 1024) throw new Error('Audio output is unexpectedly small: ' + destination);
