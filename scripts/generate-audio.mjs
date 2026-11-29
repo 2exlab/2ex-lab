@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, stat } from 'node:fs/promises';
+import { readdir, readFile, mkdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PiperNativeTTS } from 'pipertts';
 
@@ -33,6 +33,7 @@ function speechText(markdown, title) {
   return title + '.\n\n' + text;
 }
 
+await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 const entries = (await readdir(contentDir)).filter((name) => name.endsWith('.md')).sort();
 const articles = [];
