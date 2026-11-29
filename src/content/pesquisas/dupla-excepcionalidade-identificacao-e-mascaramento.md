@@ -16,7 +16,7 @@ tags:
   - "neurodivergencia"
 sourceType: "review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "published"
+editorialStatus: "in-review"
 doi: "10.1177/1932202X251387416"
 reviewedBy: "Revisão editorial assistida por IA; publicação autorizada pelo responsável editorial"
 reviewedAt: 2026-11-28
