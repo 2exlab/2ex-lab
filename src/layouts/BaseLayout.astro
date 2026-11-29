@@ -38,6 +38,25 @@ const path = Astro.url.pathname;
         <a href={`${base}tags/`} aria-current={path.startsWith('/tags/') ? 'page' : undefined}>Tags</a>
         <a href={`${base}sobre/`} aria-current={path.startsWith('/sobre/') ? 'page' : undefined}>Sobre</a>
       </nav>
+      <details class="accessibility-tools">
+        <summary aria-label="Abrir controles de acessibilidade">Acessibilidade</summary>
+        <div class="accessibility-panel" aria-label="Preferências de leitura">
+          <fieldset><legend>Tema de leitura</legend>
+            <button type="button" data-a11y-theme="light" aria-pressed="true">Claro</button>
+            <button type="button" data-a11y-theme="dark" aria-pressed="false">Preto</button>
+            <button type="button" data-a11y-theme="sepia" aria-pressed="false">Sépia</button>
+          </fieldset>
+          <fieldset><legend>Tamanho do texto</legend>
+            <button type="button" data-a11y-text="decrease" aria-label="Diminuir texto">A−</button>
+            <output data-a11y-size aria-live="polite">100%</output>
+            <button type="button" data-a11y-text="increase" aria-label="Aumentar texto">A+</button>
+          </fieldset>
+          <fieldset><legend>Espaçamento do texto</legend>
+            <button type="button" data-a11y-spacing aria-pressed="false">Ampliar espaçamento</button>
+          </fieldset>
+          <button type="button" class="a11y-reset" data-a11y-reset>Restaurar padrão</button>
+        </div>
+      </details>
     </div></header>
     <slot />
     <footer class="site-footer"><div class="footer-inner">
@@ -51,13 +70,73 @@ const path = Astro.url.pathname;
       </nav>
       <small>© {new Date().getFullYear()} 2ex-lab · Independência editorial · Acesso aberto</small>
     </div></footer>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const storageKey = '2exlab-reading-preferences-v1';
+      const defaults = { theme: 'light', textScale: 1, spacing: false };
+      const themes = {
+        light: { bg: '#FFFFFF', surface: '#F6F7F5', mutedSurface: '#EEF1ED', text: '#1D2321', muted: '#555F59', line: '#D9DED9', accent: '#1B5E41', accentHover: '#144A32', focus: '#1B5E41', link: '#075C3B' },
+        dark: { bg: '#000000', surface: '#121212', mutedSurface: '#202020', text: '#F5F5F5', muted: '#C2C2C2', line: '#555555', accent: '#9ADBB8', accentHover: '#B8E9CE', focus: '#FFD166', link: '#B8F5D0' },
+        sepia: { bg: '#F4ECD8', surface: '#EDE2C8', mutedSurface: '#E5D8BA', text: '#3B3025', muted: '#665746', line: '#CBBDA4', accent: '#654A2E', accentHover: '#49351F', focus: '#8A4B08', link: '#5B3A12' }
+      };
+      let preferences = { ...defaults };
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (saved && ['light', 'dark', 'sepia'].includes(saved.theme) && Number.isFinite(saved.textScale)) {
+          preferences.theme = saved.theme;
+          preferences.textScale = Math.min(2, Math.max(0.85, saved.textScale));
+          preferences.spacing = saved.spacing === true;
+        }
+      } catch (_) {}
+      const apply = () => {
+        const palette = themes[preferences.theme];
+        root.dataset.theme = preferences.theme;
+        root.style.colorScheme = preferences.theme === 'dark' ? 'dark' : 'light';
+        root.style.setProperty('--bg', palette.bg);
+        root.style.setProperty('--surface', palette.surface);
+        root.style.setProperty('--surface-muted', palette.mutedSurface);
+        root.style.setProperty('--panel', palette.surface);
+        root.style.setProperty('--panel-soft', palette.mutedSurface);
+        root.style.setProperty('--text', palette.text);
+        root.style.setProperty('--muted', palette.muted);
+        root.style.setProperty('--line', palette.line);
+        root.style.setProperty('--accent', palette.accent);
+        root.style.setProperty('--accent-hover', palette.accentHover);
+        root.style.setProperty('--focus', palette.focus);
+        root.style.setProperty('--link', palette.link);
+        root.style.setProperty('--text-scale', String(preferences.textScale));
+        root.dataset.textSpacing = preferences.spacing ? 'wide' : 'normal';
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', palette.bg);
+        document.querySelectorAll('[data-a11y-theme]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.a11yTheme === preferences.theme)));
+        document.querySelectorAll('[data-a11y-size]').forEach((output) => { output.textContent = Math.round(preferences.textScale * 100) + '%'; });
+        document.querySelectorAll('[data-a11y-spacing]').forEach((button) => button.setAttribute('aria-pressed', String(preferences.spacing)));
+        try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch (_) {}
+      };
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const themeButton = target.closest('[data-a11y-theme]');
+        const textButton = target.closest('[data-a11y-text]');
+        const spacingButton = target.closest('[data-a11y-spacing]');
+        if (themeButton) preferences.theme = themeButton.dataset.a11yTheme;
+        if (textButton) preferences.textScale = Math.min(2, Math.max(0.85, preferences.textScale + (textButton.dataset.a11yText === 'increase' ? 0.1 : -0.1)));
+        if (spacingButton) preferences.spacing = !preferences.spacing;
+        if (target.closest('[data-a11y-reset]')) preferences = { ...defaults };
+        if (themeButton || textButton || spacingButton || target.closest('[data-a11y-reset]')) apply();
+      });
+      apply();
+    })();
+  </script>
   </body>
 </html>
 <style is:global>
-:root{color-scheme:light;--bg:#fff;--surface:#F6F7F5;--surface-muted:#EEF1ED;--panel:var(--surface);--panel-soft:var(--surface-muted);--text:#1D2321;--muted:#555F59;--line:#D9DED9;--accent:#1B5E41;--accent-hover:#144A32;--focus:#1B5E41;--content-width:820px;--page-gutter:20px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:2px;font-family:"Inter",Arial,sans-serif;background:var(--bg);color:var(--text);font-synthesis:none;text-rendering:optimizeLegibility}
-*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;min-width:320px;background:var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}::selection{background:#DCEBE2;color:var(--text)}
+:root{color-scheme:light;--bg:#fff;--surface:#F6F7F5;--surface-muted:#EEF1ED;--panel:var(--surface);--panel-soft:var(--surface-muted);--text:#1D2321;--muted:#555F59;--line:#D9DED9;--accent:#1B5E41;--accent-hover:#144A32;--focus:#1B5E41;--link:#075C3B;--content-width:820px;--page-gutter:20px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--radius-sm:2px;font-family:"Inter",Arial,sans-serif;background:var(--bg);color:var(--text);font-synthesis:none;text-rendering:optimizeLegibility}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px;font-size:100%}body{margin:0;min-width:320px;width:calc(100% / var(--text-scale, 1));zoom:var(--text-scale, 1);background:var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}::selection{background:var(--accent);color:var(--bg)}
+main :is(p,li,dd,dt,blockquote,figcaption) a, main .prose a, main .about-copy a{color:var(--link);font-weight:650;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-skip-ink:auto;text-decoration-color:currentColor}main :is(p,li,dd,dt,blockquote,figcaption) a:hover,main .prose a:hover,main .about-copy a:hover{color:var(--accent-hover);text-decoration-thickness:3px}main :is(p,li,dd,dt,blockquote,figcaption) a:focus-visible,main .prose a:focus-visible{background:var(--surface);border-radius:2px}
 .skip-link{position:absolute;top:8px;left:8px;z-index:100;transform:translateY(-160%);padding:12px 16px;background:var(--text);color:#fff}.skip-link:focus{transform:translateY(0)}
-.site-header{width:100%;background:var(--bg)}.header-inner{width:min(var(--content-width),calc(100% - 2 * var(--page-gutter)));min-height:76px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:40;width:100%;background:var(--bg)}.header-inner{width:min(var(--content-width),calc(100% - 2 * var(--page-gutter)));min-height:76px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;color:var(--text);flex:0 0 auto}.brand-name{font:900 22px/1 "Montserrat",sans-serif;letter-spacing:-.075em}.brand-dot{color:var(--accent)}
 .site-header nav,.site-footer nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;color:var(--muted);font-size:13px}.site-header nav a,.site-footer nav a{transition:color .18s ease}.site-header nav a:hover,.site-footer nav a:hover,.site-header nav a[aria-current="page"]{color:var(--accent)}
 .shell{width:min(var(--content-width),calc(100% - 2 * var(--page-gutter)));margin-inline:auto}.page,.article-page{padding-top:clamp(28px,4vw,40px);padding-bottom:clamp(64px,9vw,96px)}
@@ -65,4 +144,7 @@ const path = Astro.url.pathname;
 @media(max-width:560px){:root{--page-gutter:16px}.header-inner{min-height:66px;gap:12px;align-items:center}.brand-name{font-size:20px}.site-header nav{gap:10px 12px;font-size:11px;justify-content:flex-end}.site-header nav a{min-height:36px;display:inline-flex;align-items:center}.footer-inner{grid-template-columns:1fr;gap:12px}.footer-inner nav,.footer-inner small{grid-column:1}}
 @media(max-width:380px){.header-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:12px}.site-header nav{width:100%;justify-content:space-between;gap:8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.accessibility-tools{position:relative;flex:0 0 auto;font-size:12px;color:var(--text)}.accessibility-tools>summary{cursor:pointer;list-style:none;border:1px solid var(--line);padding:9px 11px;min-height:40px;display:flex;align-items:center;color:var(--accent);font-weight:600}.accessibility-tools>summary::-webkit-details-marker{display:none}.accessibility-tools>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.accessibility-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(290px,calc(100vw - 32px));padding:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 28px rgb(0 0 0 / .14);display:grid;gap:14px}.accessibility-panel fieldset{border:0;padding:0;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:7px}.accessibility-panel legend{width:100%;font-weight:700;margin-bottom:8px}.accessibility-panel button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 10px;min-height:38px;cursor:pointer}.accessibility-panel button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.accessibility-panel button:hover{border-color:var(--accent)}.accessibility-panel button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.accessibility-panel output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}.accessibility-panel .a11y-reset{justify-self:start;color:var(--accent)}.article-page .prose{font-size:16px;line-height:1.9}.article-page h1{font-size:clamp(38px,6vw,64px)}.article-page .dek{font-size:17px}.article-page .prose h2{font-size:27px}.article-page .prose h3{font-size:19px}html[data-text-spacing="wide"] body{letter-spacing:.04em;word-spacing:.12em;line-height:1.8}html[data-text-spacing="wide"] :is(p,li,dd,dt,blockquote,label,input,textarea,select,button,summary,figcaption){line-height:1.8;letter-spacing:.04em;word-spacing:.12em}html[data-text-spacing="wide"] p{margin-block-end:1.5em}
+@media(max-width:700px){.header-inner{flex-wrap:wrap;padding-block:10px}.site-header nav{order:3;width:100%;justify-content:space-between}.accessibility-tools{margin-left:auto}.accessibility-panel{right:0}}
 </style>
