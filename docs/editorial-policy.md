@@ -29,6 +29,7 @@ Every research synthesis should record:
 - Limitations, uncertainty, and conflicts of interest when reported.
 - Date accessed or last checked.
 - Editorial status and reviewer.
+- For approved or published content, the human reviewer's identity and review date in `humanReviewedBy` and `humanReviewedAt`.
 
 ## Writing rules
 
@@ -39,15 +40,18 @@ Every research synthesis should record:
 - Avoid causal language when the study only supports association.
 - Label preprints and non-peer-reviewed material prominently.
 - Do not present automated summaries as expert or peer review.
+- AI-assisted review may be disclosed in `reviewedBy`, but it never substitutes for a named human reviewer.
 
 ## Publication gates
 
-A draft may be published only after:
+A draft may be approved or published only after:
 1. Source links and bibliographic metadata are checked.
 2. Claims are compared with the underlying source.
 3. Limitations and uncertainty are represented fairly.
-4. Editorial review is recorded.
+4. A human editor substantively reviews the work and records their identity and date in `humanReviewedBy` and `humanReviewedAt`.
 5. Accessibility, metadata, and links are checked.
+
+The content schema rejects `approved` and `published` records that lack the human review fields. This is a technical safeguard, not proof that the review was adequate: the named reviewer remains accountable for the actual review.
 
 Automation may discover sources, normalize metadata, and prepare drafts. It must not silently approve or publish scientific claims.
 
