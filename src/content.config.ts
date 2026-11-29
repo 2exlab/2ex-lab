@@ -18,6 +18,11 @@ const articles = defineCollection({
     sourceUrl: z.string().url(),
     reviewedBy: z.string().optional(),
     reviewedAt: z.coerce.date().optional(),
+    humanReviewedBy: z.string().trim().min(3).refine(
+      (value) => !/(\b(?:ai|ia)\b|intelig[eê]ncia artificial|artificial intelligence|revis[aã]o assistida|autom[aá]tic[oa])/i.test(value),
+      'This field must identify a human reviewer, not an AI or automated process.'
+    ).optional(),
+    humanReviewedAt: z.coerce.date().optional(),
     citations: z.array(z.object({
       title: z.string(),
       url: z.string().url(),
@@ -33,12 +38,21 @@ const articles = defineCollection({
       lastChecked: z.coerce.date().optional()
     })).default([])
   }).superRefine((article, context) => {
-    if (article.editorialStatus === 'published' && (!article.reviewedBy || !article.reviewedAt)) {
-      context.addIssue({
-        code: 'custom',
-        message: 'Published articles must include a transparent editorial review record and review date.',
-        path: ['reviewedBy']
-      });
+    if (article.editorialStatus === 'approved' || article.editorialStatus === 'published') {
+      if (!article.humanReviewedBy) {
+        context.addIssue({
+          code: 'custom',
+          message: 'Approved or published articles require a named human reviewer in humanReviewedBy.',
+          path: ['humanReviewedBy']
+        });
+      }
+      if (!article.humanReviewedAt) {
+        context.addIssue({
+          code: 'custom',
+          message: 'Approved or published articles require a human review date in humanReviewedAt.',
+          path: ['humanReviewedAt']
+        });
+      }
     }
     for (const recommendation of article.recommendations) {
       if (recommendation.relationship === 'affiliate' && !recommendation.lastChecked) {
