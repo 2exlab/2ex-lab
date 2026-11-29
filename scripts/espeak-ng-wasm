@@ -1,0 +1,19 @@
+#!/usr/bin/env node
+import ESpeakNg from 'espeak-ng';
+
+const args = process.argv.slice(2);
+const voiceIndex = args.indexOf('-v');
+const voice = voiceIndex >= 0 ? args[voiceIndex + 1] : 'pt-br';
+const text = args[args.length - 1] ?? '';
+const outputFile = '/phonemes.txt';
+
+try {
+  const engine = await ESpeakNg({
+    arguments: ['-b=1', '--ipa=3', '--sep=', '-q', '-v', voice, '--phonout', outputFile, text]
+  });
+  const phonemes = engine.FS.readFile(outputFile, { encoding: 'utf8' });
+  process.stdout.write(phonemes);
+} catch (error) {
+  process.stderr.write(String(error?.stack ?? error) + '\n');
+  process.exitCode = 1;
+}
