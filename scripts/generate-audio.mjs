@@ -17,7 +17,7 @@ function readFrontmatter(source) {
   return { title: title.replace(/[\"']$/, ''), status, body: match[2] };
 }
 
-function speechText(markdown, title) {
+function speechText(markdown, title, sample = false) {
   const text = markdown
     .replace(/^\s*```[\s\S]*?^\s*```\s*$/gm, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -60,7 +60,7 @@ console.log('Preparing ' + audioArticles.length + ' article audio file(s) with P
 const tts = await PiperNativeTTS.load({ modelUrl, modelsDir: join(process.cwd(), '.cache', 'piper'), espeakBinary });
 for (const article of audioArticles) {
   const destination = join(outputDir, article.slug + '.mp3');
-  const text = speechText(article.body, article.title);
+  const text = speechText(article.body, article.title, previewReview);
   await tts.synthesize(text, { outputFormat: 'mp3', outputFile: destination, lengthScale: 1.0, sentenceSilence: 0.25, normalizeAudio: true });
   const result = await stat(destination);
   if (result.size < 1024) throw new Error('Audio output is unexpectedly small: ' + destination);
