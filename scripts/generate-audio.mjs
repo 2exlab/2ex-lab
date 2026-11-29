@@ -32,7 +32,11 @@ function speechText(markdown, title, sample = false) {
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-  return title + '.\n\n' + text;
+  const fullText = title + '.\n\n' + text;
+  if (!sample) return fullText;
+  const excerpt = fullText.slice(0, 1800);
+  const lastSpace = excerpt.lastIndexOf(' ');
+  return excerpt.slice(0, lastSpace > 0 ? lastSpace : excerpt.length) + '.';
 }
 
 await rm(outputDir, { recursive: true, force: true });
