@@ -47,14 +47,18 @@ for (const name of entries) {
   if (eligible) articles.push({ slug: name.replace(/\.md$/, ''), ...metadata });
 }
 
-if (articles.length === 0) {
-  console.log('Audio generation skipped: no published articles in this environment.');
+const audioArticles = previewReview
+  ? articles.filter((article) => article.slug === 'dupla-excepcionalidade-identificacao-e-mascaramento')
+  : articles;
+
+if (audioArticles.length === 0) {
+  console.log('Audio generation skipped: no eligible articles in this environment.');
   process.exit(0);
 }
 
-console.log('Preparing ' + articles.length + ' article audio file(s) with Piper Cadu (pt-BR).');
+console.log('Preparing ' + audioArticles.length + ' article audio file(s) with Piper Cadu (pt-BR).');
 const tts = await PiperNativeTTS.load({ modelUrl, modelsDir: join(process.cwd(), '.cache', 'piper'), espeakBinary });
-for (const article of articles) {
+for (const article of audioArticles) {
   const destination = join(outputDir, article.slug + '.mp3');
   const text = speechText(article.body, article.title);
   await tts.synthesize(text, { outputFormat: 'mp3', outputFile: destination, lengthScale: 1.0, sentenceSilence: 0.25, normalizeAudio: true });
