@@ -216,7 +216,7 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
-    crossref_matches = 0
+    crossref_matched_dois: set[str] = set()
     crossref_unmatched_ignored = 0
     crossref_errors = []
     for topic in config["topics"]:
@@ -251,7 +251,7 @@ def main() -> None:
             for field in ("authors", "publication_date", "venue", "landing_page_url", "type"):
                 if not existing_record.get(field) and record.get(field):
                     existing_record[field] = record[field]
-            crossref_matches += 1
+            crossref_matched_dois.add(record["doi"])
         time.sleep(0.2)
 
     # DOI and OpenAlex ID are aliases for the same work; emit each object once.
@@ -270,14 +270,14 @@ def main() -> None:
         "records_added_this_run": added,
         "records_added_openalex": added,
         "records_added_crossref": 0,
-        "records_enriched_crossref": crossref_matches,
+        "records_enriched_crossref": len(crossref_matched_dois),
         "crossref_unmatched_ignored": crossref_unmatched_ignored,
         "source_warnings": crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }
     INBOX_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Discovery complete: {added} OpenAlex records; Crossref enriched {crossref_matches} matches and ignored {crossref_unmatched_ignored} unmatched results; {len(records)} total in inbox.")
+    print(f"Discovery complete: {added} OpenAlex records; Crossref enriched {len(crossref_matched_dois)} matches and ignored {crossref_unmatched_ignored} unmatched results; {len(records)} total in inbox.")
 
 if __name__ == "__main__":
     main()
