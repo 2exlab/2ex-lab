@@ -1,0 +1,62 @@
+name: Deploy pull request preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build production site
+        run: |
+          npm install
+          npm run build
+          mkdir -p site
+          cp -a dist/. site/
+
+      - name: Checkout pull request source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: preview-src
+
+      - name: Build pull request preview
+        working-directory: preview-src
+        env:
+          ASTRO_BASE: /pr-preview/${{ github.event.pull_request.number }}
+        run: |
+          npm install
+          npm run build
+          mkdir -p ../site/pr-preview/${{ github.event.pull_request.number }}
+          cp -a dist/. ../site/pr-preview/${{ github.event.pull_request.number }}/
+
+      - name: Upload combined production and preview site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy preview to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

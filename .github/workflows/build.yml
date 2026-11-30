@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check Astro and TypeScript diagnostics
+        run: npm run check
       - name: Build Astro site
         run: npm run build
       - name: Validate generated pages and internal links
