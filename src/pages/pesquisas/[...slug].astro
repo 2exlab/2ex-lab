@@ -3,7 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { researchCategories } from '../../data/categories';
 export async function getStaticPaths() {
-  const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
+  // Include in-review drafts only in isolated PR previews; production builds expose published articles only.
+  const isPullRequestPreview = import.meta.env.BASE_URL.startsWith('/pr-preview/');
+  const articles = await getCollection('articles', ({ data }) =>
+    data.editorialStatus === 'published' || (isPullRequestPreview && data.editorialStatus === 'in-review')
+  );
   return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
 const { article } = Astro.props;
