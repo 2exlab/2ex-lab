@@ -74,7 +74,7 @@ Os autores organizaram os achados em um processo denominado *Grief, Relief, and 
 - **Gratidão e alívio:** encontrar uma explicação que ajude a compreender dificuldades e experiências antes atribuídas a falhas pessoais.
 - **Esgotamento após a identificação:** perceber o custo emocional e físico acumulado e, em alguns casos, a falta de apoio depois do reconhecimento.
 
-O estudo usa “identificação tardia” como um termo abrangente, incluindo diagnóstico clínico ou aut identificação na vida adulta, porque nem sempre as publicações analisadas deixavam claro qual percurso havia ocorrido. Portanto, ele não deve ser interpretado como uma validação clínica de autodiagnósticos. Seu foco é compreender experiências e sentidos relatados por pessoas que passaram a reconhecer sua neurodivergência na vida adulta.
+O estudo usa “identificação tardia” como um termo abrangente, incluindo diagnóstico clínico ou autoidentificação na vida adulta, porque nem sempre as publicações analisadas deixavam claro qual percurso havia ocorrido. Portanto, ele não deve ser interpretado como uma validação clínica de autodiagnósticos. Seu foco é compreender experiências e sentidos relatados por pessoas que passaram a reconhecer sua neurodivergência na vida adulta.
 
 Como se trata de análise qualitativa de publicações públicas, os resultados não estimam quantas pessoas vivenciam cada sentimento. Eles mostram temas presentes naquele conjunto de relatos e ajudam a formular perguntas sobre o que acontece depois da identificação. A mensagem central dos autores é que reconhecer uma condição não deveria ser tratado como o fim do cuidado: apoio individualizado e contínuo também importa.
 
