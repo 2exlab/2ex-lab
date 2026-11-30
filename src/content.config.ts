@@ -21,6 +21,9 @@ const articles = defineCollection({
     humanReviewedBy: z.string().trim().min(3).refine(
       (value) => !/(\b(?:ai|ia)\b|intelig[eê]ncia artificial|artificial intelligence|revis[aã]o assistida|autom[aá]tic[oa])/i.test(value),
       'This field must identify a human reviewer, not an AI or automated process.'
+    ).refine(
+      (value) => !/^(respons[aá]vel editorial|equipe editorial|editorial)$/i.test(value.trim()),
+      'Use the human reviewer’s name, not a generic role or team label.'
     ).optional(),
     humanReviewedAt: z.coerce.date().optional(),
     citations: z.array(z.object({
