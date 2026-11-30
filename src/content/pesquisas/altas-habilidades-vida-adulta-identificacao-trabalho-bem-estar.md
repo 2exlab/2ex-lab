@@ -18,7 +18,7 @@ evidenceStatus: "peer-reviewed"
 editorialStatus: "published"
 reviewedBy: "Responsável editorial do 2ex-lab"
 reviewedAt: 2026-11-29
-humanReviewedBy: "Responsável editorial do 2ex-lab"
+humanReviewedBy: "Rodolfo Calado"
 humanReviewedAt: 2026-11-29
 sourceUrl: "https://doi.org/10.1177/0016986215600795"
 citations:
