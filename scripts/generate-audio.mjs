@@ -4,7 +4,7 @@ import { PiperNativeTTS } from 'pipertts';
 
 const contentDir = join(process.cwd(), 'src', 'content', 'pesquisas');
 const outputDir = join(process.cwd(), 'public', 'audio');
-const previewReview = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development';
+const previewReview = process.env.SITE_PREVIEW === 'preview' || process.env.NODE_ENV === 'development';
 const modelUrl = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx';
 const espeakBinary = join(process.cwd(), 'scripts', 'espeak-ng-wasm');
 await chmod(espeakBinary, 0o755);
