@@ -11,13 +11,22 @@ const published = [...allPublished]
 const categoryCounts = new Map<string, number>();
 for (const article of allPublished) categoryCounts.set(article.data.category, (categoryCounts.get(article.data.category) ?? 0) + 1);
 
-const featuredTopics = [["dupla-excepcionalidade-2e","Altas habilidades e necessidades de apoio em um mesmo perfil"],["autismo","Autismo, desenvolvimento, ambiente e participação"],["dislexia-e-aprendizagem","Dislexia, leitura e diferenças de aprendizagem"],["neurociencia-e-cognicao","Cognição, funções executivas e desenvolvimento"],["identificacao-avaliacao-e-diagnostico","Avaliação, identificação e perfis discrepantes"],["educacao-e-praticas-pedagogicas","Aprendizagem, enriquecimento e práticas inclusivas"],["vida-adulta-e-envelhecimento","Altas habilidades e neurodivergência na vida adulta"]]
-const topics = featuredTopics
-  .filter(([slug]) => (categoryCounts.get(slug) ?? 0) > 0)
-  .map(([slug, description]) => {
-    const category = researchCategories.find((item) => item.slug === slug);
-    return [category?.title ?? slug, description, slug, categoryCounts.get(slug) ?? 0];
-  });
+const featuredTopicSlugs = [
+  "dupla-excepcionalidade-2e",
+  "autismo",
+  "dislexia-e-aprendizagem",
+  "neurociencia-e-cognicao",
+  "identificacao-avaliacao-e-diagnostico",
+  "educacao-e-praticas-pedagogicas",
+  "vida-adulta-e-envelhecimento"
+];
+const topics = featuredTopicSlugs.flatMap((slug) => {
+  const category = researchCategories.find((item) => item.slug === slug);
+  const count = categoryCounts.get(slug) ?? 0;
+  return category && count > 0
+    ? [[category.title, category.description, slug, count]]
+    : [];
+});
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
