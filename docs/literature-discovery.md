@@ -18,6 +18,12 @@ Tecnologia e IA não são um domínio de pesquisa genérico neste projeto. Estud
 
 Neurodivergência é um termo abrangente, não um diagnóstico único. As categorias não pressupõem que todas as pessoas neurodivergentes tenham as mesmas características, necessidades ou experiências. A dupla excepcionalidade deve ser tratada com precisão, considerando a coexistência de altas habilidades/superdotação com uma ou mais condições, deficiências ou diferenças que podem afetar desenvolvimento, aprendizagem ou funcionamento.
 
+## Sinais de tendências da internet
+
+A descoberta acadêmica continua sendo a base da pauta científica. Em paralelo, a equipe editorial pode observar tendências de busca, notícias, redes sociais e comunidades para identificar dúvidas emergentes, termos em circulação e possíveis lacunas de informação. Esses sinais devem ser registrados separadamente da fila bibliográfica e nunca tratados como evidência. O procedimento de triagem, as fontes e os critérios de publicação estão em `docs/trend-monitoring.md`.
+
+A rotina automatizada atual consulta bases acadêmicas (OpenAlex e Crossref); ela **não monitora automaticamente** redes sociais, mecanismos de busca ou tendências em tempo real. A observação de tendências é uma etapa editorial complementar, feita com fontes públicas e gratuitas quando disponíveis. Não adicionar serviços pagos ou scraping frágil para simular monitoramento contínuo.
+
 ## Agenda e execução manual
 
 - Agenda: segundas-feiras às 09:00 UTC.
