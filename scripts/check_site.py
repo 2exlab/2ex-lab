@@ -138,7 +138,7 @@ def main() -> int:
     sitemap_path = root / "sitemap.xml"
     robots_path = root / "robots.txt"
     sitemap_urls: set[str] = set()
-    is_preview_build = os.environ.get("SITE_PREVIEW") == "preview"
+    is_preview_build = os.environ.get("SITE_PREVIEW") == "true"
 
     if not sitemap_path.is_file():
         errors.append("dist/sitemap.xml: missing sitemap")
