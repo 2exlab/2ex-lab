@@ -10,29 +10,29 @@ const espeakBinary = join(process.cwd(), 'scripts', 'espeak-ng-wasm');
 await chmod(espeakBinary, 0o755);
 
 function readFrontmatter(source) {
-  const match = source.match(/^---\\s*\\r?\\n([\\s\\S]*?)\\r?\\n---\\s*\\r?\\n([\\s\\S]*)$/);
+  const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/);
   if (!match) return null;
-  const title = (match[1].match(/^title:\\s*[\\\"']?(.*?)[\\\"']?\\s*$/m) || [])[1] || '';
-  const status = (match[1].match(/^editorialStatus:\\s*[\\\"']?([^\\\"'\\n]+)[\\\"']?\\s*$/m) || [])[1]?.trim() || '';
-  return { title: title.replace(/[\\\"']$/, ''), status, body: match[2] };
+  const title = (match[1].match(/^title:\s*["']?(.*?)["']?\s*$/m) || [])[1] || '';
+  const status = (match[1].match(/^editorialStatus:\s*["']?([^"'\n]+)["']?\s*$/m) || [])[1]?.trim() || '';
+  return { title: title.replace(/["']$/, ''), status, body: match[2] };
 }
 
 function speechText(markdown, title, sample = false) {
   const text = markdown
-    .replace(/^\\s*```[\\s\\S]*?^\\s*```\\s*$/gm, ' ')
-    .replace(/!\\[([^\\]]*)\\]\\([^)]+\\)/g, '$1')
-    .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, '$1')
+    .replace(/^\s*\x60{3}[\s\S]*?^\s*\x60{3}\s*$/gm, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/^\\s{0,3}#{1,6}\\s*/gm, '')
-    .replace(/^\\s{0,3}>\\s?/gm, '')
-    .replace(/^\\s*[-*+]\\s+/gm, '')
-    .replace(/^\\s*\\d+[.)]\\s+/gm, '')
-    .replace(/\\*\\*|__|\\*|~~|`/g, '')
-    .replace(/\\s+([,.;:!?])/g, '$1')
-    .replace(/[ \\t]+/g, ' ')
-    .replace(/\\n{3,}/g, '\\n\\n')
+    .replace(/^\s{0,3}#{1,6}\s*/gm, '')
+    .replace(/^\s{0,3}>\s?/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*\d+[.)]\s+/gm, '')
+    .replace(/\*\*|__|\*|~~|\x60/g, '')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
-  const fullText = title + '.\\n\\n' + text;
+  const fullText = title + '.\n\n' + text;
   if (!sample) return fullText;
   const excerpt = fullText.slice(0, 1800);
   const lastSentence = Math.max(excerpt.lastIndexOf('. '), excerpt.lastIndexOf('? '), excerpt.lastIndexOf('! '));
@@ -50,7 +50,7 @@ for (const name of entries) {
   const metadata = readFrontmatter(source);
   if (!metadata) continue;
   const eligible = metadata.status === 'published' || (previewReview && metadata.status === 'in-review');
-  if (eligible) articles.push({ slug: name.replace(/\\.md$/, ''), ...metadata });
+  if (eligible) articles.push({ slug: name.replace(/\.md$/, ''), ...metadata });
 }
 
 const audioArticles = previewReview
