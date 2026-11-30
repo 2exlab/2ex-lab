@@ -51,13 +51,13 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
 {hasAudio && <section class="listen-player" aria-labelledby="listen-heading">
   <div class="listen-copy"><p class="eyebrow">ACESSIBILIDADE · LEITURA EM ÁUDIO</p><h2 id="listen-heading">Ouvir esta pesquisa</h2><p>{isAudioPreview ? 'Amostra curta para testar a reprodução. A versão integral será gerada na publicação.' : 'Versão integral narrada em português brasileiro. O texto completo também está disponível abaixo.'}</p></div>
   <audio controls preload="none" src={base + 'audio/' + article.id + '.mp3'} aria-label={'Ouvir: ' + article.data.title}>Seu navegador não oferece suporte ao áudio HTML5. Leia o texto integral abaixo.</audio>
-  <label class="audio-speed">Velocidade da narração <select data-audio-speed aria-label="Velocidade da narração"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label>
+  <label class="audio-speed">Velocidade da narração <select data-audio-speed aria-label="Velocidade da narração"><option value="0.9">0,9×</option><option value="1" selected>1× (normal)</option><option value="1.1">1,1×</option><option value="1.2">1,2×</option></select></label>
 </section>}
 <script is:inline>
   document.querySelectorAll('.listen-player').forEach((player) => {
     const audio = player.querySelector('audio');
     const speed = player.querySelector('[data-audio-speed]');
-    if (audio && speed) speed.addEventListener('change', () => { audio.playbackRate = Number(speed.value); });
+    if (audio && speed) {\n      audio.defaultPlaybackRate = 1;\n      audio.playbackRate = 1;\n      audio.volume = 1;\n      if ('preservesPitch' in audio) audio.preservesPitch = true;\n      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;\n      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;\n      speed.addEventListener('change', () => {\n        audio.playbackRate = Number(speed.value) || 1;\n      });\n    }
   });
 </script>
 <article class="prose"><Content /></article>
