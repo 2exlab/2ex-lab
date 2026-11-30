@@ -216,7 +216,8 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
-    crossref_added = 0
+    crossref_matched_dois: set[str] = set()
+    crossref_unmatched_ignored = 0
     crossref_errors = []
     for topic in config["topics"]:
         try:
@@ -228,20 +229,29 @@ def main() -> None:
         for record in crossref_records:
             if record.get("publication_date") and record["publication_date"] > today:
                 continue
+            # Crossref's broad bibliographic search can return weak topical matches.
+            # Use it to corroborate and enrich OpenAlex candidates, never to add
+            # unverified Crossref-only records to the editorial inbox.
             existing_record = by_key.get(record["doi"])
-            if existing_record:
-                sources = set(existing_record.get("source_databases") or [existing_record.get("source_database", "OpenAlex")])
-                sources.add("Crossref")
-                existing_record["source_databases"] = sorted(sources)
-                topic_ids = set(existing_record.get("topic_ids") or [])
-                if existing_record.get("topic_id"):
-                    topic_ids.add(existing_record["topic_id"])
-                topic_ids.add(topic["id"])
-                existing_record["topic_ids"] = sorted(topic_ids)
+            if not existing_record:
+                crossref_unmatched_ignored += 1
                 continue
-            record["topic_ids"] = [topic["id"]]
-            by_key[record["doi"]] = record
-            crossref_added += 1
+
+            sources = set(existing_record.get("source_databases") or [existing_record.get("source_database", "OpenAlex")])
+            sources.add("Crossref")
+            existing_record["source_databases"] = sorted(sources)
+
+            topic_ids = set(existing_record.get("topic_ids") or [])
+            if existing_record.get("topic_id"):
+                topic_ids.add(existing_record["topic_id"])
+            topic_ids.add(topic["id"])
+            existing_record["topic_ids"] = sorted(topic_ids)
+
+            # Fill gaps only; OpenAlex remains the primary discovery record.
+            for field in ("authors", "publication_date", "venue", "landing_page_url", "type"):
+                if not existing_record.get(field) and record.get(field):
+                    existing_record[field] = record[field]
+            crossref_matched_dois.add(record["doi"])
         time.sleep(0.2)
 
     # DOI and OpenAlex ID are aliases for the same work; emit each object once.
@@ -254,18 +264,20 @@ def main() -> None:
     output = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "OpenAlex API + Crossref REST API",
+        "source": "OpenAlex discovery with Crossref DOI enrichment",
         "lookback_days": lookback,
         "records_total": len(records),
-        "records_added_this_run": added + crossref_added,
+        "records_added_this_run": added,
         "records_added_openalex": added,
-        "records_added_crossref": crossref_added,
+        "records_added_crossref": 0,
+        "records_enriched_crossref": len(crossref_matched_dois),
+        "crossref_unmatched_ignored": crossref_unmatched_ignored,
         "source_warnings": crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }
     INBOX_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Discovery complete: {added} OpenAlex + {crossref_added} Crossref records; {len(records)} total in inbox.")
+    print(f"Discovery complete: {added} OpenAlex records; Crossref enriched {len(crossref_matched_dois)} matches and ignored {crossref_unmatched_ignored} unmatched results; {len(records)} total in inbox.")
 
 if __name__ == "__main__":
     main()
