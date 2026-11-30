@@ -20,7 +20,7 @@ editorialStatus: "published"
 doi: "10.1177/1932202X251387416"
 reviewedBy: "Responsável editorial do 2ex-lab"
 reviewedAt: 2026-11-29
-humanReviewedBy: "Responsável editorial do 2ex-lab"
+humanReviewedBy: "Rodolfo Calado"
 humanReviewedAt: 2026-11-29
 sourceUrl: "https://doi.org/10.1177/1932202X251387416"
 citations:
