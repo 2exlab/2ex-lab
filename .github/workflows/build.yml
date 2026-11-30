@@ -27,6 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build Astro site
+        env:
+          VERCEL_ENV: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
         run: npm run build
       - name: Validate generated pages and internal links
         run: python scripts/check_site.py
