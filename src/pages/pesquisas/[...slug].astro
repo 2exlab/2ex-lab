@@ -39,6 +39,7 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
 <h1>{article.data.title}</h1><p class="dek">{article.data.description}</p>
 <div class="metadata"><span>PUBLICADO EM {article.data.pubDate.toLocaleDateString('pt-BR', dateOptions)}</span>{article.data.updatedDate && article.data.updatedDate.valueOf() > article.data.pubDate.valueOf() && <span> · ATUALIZADO EM {article.data.updatedDate.toLocaleDateString('pt-BR', dateOptions)}</span>}{article.data.authors.length>0&&<span> · {article.data.authors.join(', ')}</span>}</div>
 <div class="notice">SÍNTESE EDITORIAL · REVISÃO HUMANA: {article.data.humanReviewedBy} · PRODUZIDA COM APOIO DE IA · CONSULTE AS FONTES ORIGINAIS</div>
+{article.data.editorialOrigin === 'internet-trend' && <div class="notice">PAUTA IDENTIFICADA EM TENDÊNCIA DIGITAL{article.data.trendSourceUrl && <> · <a href={article.data.trendSourceUrl} target="_blank" rel="noopener noreferrer">ver origem da pauta</a></>}</div>}
 <article class="prose"><Content /></article>
 <section class="related" aria-labelledby="related-heading"><h2 id="related-heading">Continue explorando</h2><div class="related-list">{relatedArticles.map((related)=><a href={`${base}pesquisas/${related.id}/`}><strong>{related.data.title}</strong><span>{related.data.description}</span><small>Ler pesquisa →</small></a>)}</div></section>
 <section class="article-tags" aria-label="Tags do artigo"><h2>Explore este conteúdo</h2><div class="tag-list">{article.data.tags.map((tag)=><a href={`${base}tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div></section>
