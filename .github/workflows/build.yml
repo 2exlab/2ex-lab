@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERCEL_ENV: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      SITE_PREVIEW: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,3 +32,10 @@ jobs:
         run: npm run build
       - name: Validate generated pages and internal links
         run: python scripts/check_site.py
+      - name: Upload preview artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2ex-lab-preview-${{ github.event.number }}
+          path: ./dist
+          retention-days: 5
