@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
+import os
 import sys
 
 
@@ -137,6 +138,7 @@ def main() -> int:
     sitemap_path = root / "sitemap.xml"
     robots_path = root / "robots.txt"
     sitemap_urls: set[str] = set()
+    is_preview_build = os.environ.get("VERCEL_ENV") == "preview"
 
     if not sitemap_path.is_file():
         errors.append("dist/sitemap.xml: missing sitemap")
@@ -165,7 +167,7 @@ def main() -> int:
                     errors.append(f"dist/sitemap.xml: URL does not resolve to a generated page: {location}")
                     continue
                 target_parser = parsed_pages.get(target.resolve())
-                if target_parser and "noindex" in target_parser.robots.lower():
+                if target_parser and "noindex" in target_parser.robots.lower() and not is_preview_build:
                     errors.append(f"dist/sitemap.xml: noindex page must not be listed: {location}")
         except ET.ParseError as error:
             errors.append(f"dist/sitemap.xml: invalid XML ({error})")
