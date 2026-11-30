@@ -17,6 +17,21 @@ Prefer sources in this order, according to the claim being made:
 
 A source's prestige does not remove the need to inspect its methods, limitations, date, and relevance.
 
+## Internet trends and editorial discovery
+
+Internet trends may be used as **signals for discovering and prioritizing topics**, never as evidence that a scientific or clinical claim is true.
+
+When a topic is prompted by a trend, the editorial record must:
+- Identify the public trend or discussion that prompted the topic and record its URL and the date it was observed.
+- Describe the trend neutrally, without treating virality, search volume, influencer commentary, or social engagement as scientific validation.
+- Search for relevant original studies, systematic reviews, meta-analyses, official datasets, and recognized institutional guidance.
+- Compare each substantive claim with the underlying evidence and explain when evidence is absent, preliminary, conflicting, or indirect.
+- Distinguish clearly between what is trending, what research supports, and what remains unknown.
+- Avoid amplifying misinformation, sensational headlines, diagnostic self-tests, or causal claims unsupported by the evidence.
+- If robust evidence is not yet available, either hold the article as a draft or publish only an explicitly exploratory “what we know so far” analysis, with the evidence gaps prominent.
+- Keep the named human-review and publication gates unchanged. Trend-driven content is never auto-approved or auto-published.
+
+On published articles prompted by an internet trend, display a transparent trend-origin label and link to the public source that prompted the topic. The trend source documents the origin of the question; scientific references support the article's findings.
 ## Required article metadata
 
 Every research synthesis should record:
@@ -30,6 +45,7 @@ Every research synthesis should record:
 - Date accessed or last checked.
 - Editorial status and reviewer.
 - For approved or published content, the human reviewer's full name and review date in `humanReviewedBy` and `humanReviewedAt`.
+- For trend-driven content, the public trend source URL and date observed.
 - The 2ex-lab founder and human editorial reviewer is Rodolfo Calado, as recorded for the ten articles reviewed in November 2026.
 
 ## Writing rules
