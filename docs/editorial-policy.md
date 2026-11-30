@@ -43,6 +43,12 @@ Every research synthesis should record:
 - Do not present automated summaries as expert or peer review.
 - AI-assisted review may be disclosed in `reviewedBy`, but it never substitutes for a named human reviewer.
 
+## Internet trends and editorial relevance
+
+Trends from search, social platforms, news, communities, and public discussion may be used as discovery signals and to understand readers’ questions. They are not scientific evidence and do not, by themselves, justify an article. Before proposing a trend-led synthesis, the editor must verify that the subject is materially relevant to twice-exceptionality (2e), giftedness/high abilities, or neurodivergence, and locate reliable primary research or authoritative scientific sources. If evidence is weak, absent, contradictory, or not yet available, publish no scientific conclusion: either decline the topic or prepare a clearly labeled explainer about what is known, unknown, and still being studied.
+
+Trend-led content must distinguish the viral claim or public narrative from what the research actually shows; link to the original trend signal and scientific sources; record when and where the signal was observed; avoid sensational headlines and unsupported causal claims; and disclose uncertainty, conflicts, and commercial interests. Never frame a trend as a diagnosis, treatment recommendation, or consensus. A trend does not bypass source verification, named human review, accessibility checks, or the normal publication gates. See `docs/trend-monitoring.md`.
+
 ## Publication gates
 
 A draft may be approved or published only after:
