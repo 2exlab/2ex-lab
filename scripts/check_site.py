@@ -23,6 +23,10 @@ class PageParser(HTMLParser):
         self.language = ''
         self.images_without_alt: int = 0
         self.unsafe_blank_links: int = 0
+        self.main_landmarks: int = 0
+        self.h1_count: int = 0
+        self.label_targets: set[str] = set()
+        self.form_controls: list[tuple[str, str, str]] = []
         self._in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -34,6 +38,14 @@ class PageParser(HTMLParser):
             self.ids.add(element_id)
         if tag == "html":
             self.language = values.get("lang") or ""
+        if tag == "main":
+            self.main_landmarks += 1
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "label" and values.get("for"):
+            self.label_targets.add(values["for"])
+        if tag in {"input", "select", "textarea"}:
+            self.form_controls.append((tag, values.get("id") or "", values.get("aria-label") or ""))
         if tag == "a" and values.get("href"):
             self.links.append(values["href"] or "")
             if (values.get("target") or "").lower() == "_blank":
@@ -114,6 +126,13 @@ def main() -> int:
             errors.append(f"{relative}: missing canonical URL")
         if not parser.language:
             errors.append(f"{relative}: html element is missing its lang attribute")
+        if parser.main_landmarks != 1:
+            errors.append(f"{relative}: expected exactly one main landmark, found {parser.main_landmarks}")
+        if parser.h1_count != 1:
+            errors.append(f"{relative}: expected exactly one h1, found {parser.h1_count}")
+        for tag, control_id, aria_label in parser.form_controls:
+            if not aria_label and (not control_id or control_id not in parser.label_targets):
+                errors.append(f"{relative}: {tag} control must have an associated label or aria-label")
         if parser.images_without_alt:
             errors.append(f"{relative}: {parser.images_without_alt} image(s) missing alt attribute")
         if parser.unsafe_blank_links:
@@ -195,7 +214,7 @@ def main() -> int:
 
     print(
         f"Site validation passed: {len(pages)} HTML pages; internal links, "
-        "metadata, language declarations, image alt attributes, and external-link safety are valid."
+        "metadata, landmarks, heading structure, form labels, image alt attributes, and external-link safety are valid."
     )
     return 0
 
