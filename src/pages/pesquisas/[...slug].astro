@@ -57,7 +57,17 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
   document.querySelectorAll('.listen-player').forEach((player) => {
     const audio = player.querySelector('audio');
     const speed = player.querySelector('[data-audio-speed]');
-    if (audio && speed) {\n      audio.defaultPlaybackRate = 1;\n      audio.playbackRate = 1;\n      audio.volume = 1;\n      if ('preservesPitch' in audio) audio.preservesPitch = true;\n      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;\n      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;\n      speed.addEventListener('change', () => {\n        audio.playbackRate = Number(speed.value) || 1;\n      });\n    }
+    if (audio && speed) {
+      audio.defaultPlaybackRate = 1;
+      audio.playbackRate = 1;
+      audio.volume = 1;
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+      speed.addEventListener('change', () => {
+        audio.playbackRate = Number(speed.value) || 1;
+      });
+    }
   });
 </script>
 <article class="prose"><Content /></article>
