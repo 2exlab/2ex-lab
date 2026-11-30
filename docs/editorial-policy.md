@@ -29,7 +29,8 @@ Every research synthesis should record:
 - Limitations, uncertainty, and conflicts of interest when reported.
 - Date accessed or last checked.
 - Editorial status and reviewer.
-- For approved or published content, the human reviewer's identity and review date in `humanReviewedBy` and `humanReviewedAt`.
+- For approved or published content, the human reviewer's full name and review date in `humanReviewedBy` and `humanReviewedAt`.
+- The 2ex-lab founder and human editorial reviewer is Rodolfo Calado, as recorded for the ten articles reviewed in November 2026.
 
 ## Writing rules
 
@@ -51,7 +52,7 @@ A draft may be approved or published only after:
 4. A human editor substantively reviews the work and records their identity and date in `humanReviewedBy` and `humanReviewedAt`.
 5. Accessibility, metadata, and links are checked.
 
-The content schema rejects `approved` and `published` records that lack the human review fields. This is a technical safeguard, not proof that the review was adequate: the named reviewer remains accountable for the actual review.
+The content schema rejects `approved` and `published` records that lack the human review fields. The reviewer must be identified by name, not by a generic role or team label. This is a technical safeguard, not proof that the review was adequate: the named reviewer remains accountable for the actual review.
 
 Automation may discover sources, normalize metadata, and prepare drafts. It must not silently approve or publish scientific claims.
 
