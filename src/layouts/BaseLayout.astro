@@ -5,6 +5,7 @@ const canonical = new URL(Astro.url.pathname, 'https://2exlab.github.io');
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
 const isPreview = process.env.VERCEL_ENV === 'preview';
+const pageRobots = isPreview ? 'noindex,nofollow,noarchive' : robots;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,7 +23,7 @@ const isPreview = process.env.VERCEL_ENV === 'preview';
     {modifiedAt && <meta property="og:updated_time" content={modifiedAt} />}
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
-    <meta name="robots" content={robots} />
+    <meta name="robots" content={pageRobots} />
     <meta name="theme-color" content="#FFFFFF" /><link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
