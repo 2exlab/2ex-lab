@@ -14,6 +14,9 @@ const articles = defineCollection({
     sourceType: z.enum(['original-study', 'systematic-review', 'meta-analysis', 'review', 'dataset', 'preprint', 'report']),
     evidenceStatus: z.enum(['peer-reviewed', 'preprint', 'official-report', 'evidence-uncertain']),
     editorialStatus: z.enum(['discovered', 'metadata-checked', 'synthesis-draft', 'in-review', 'approved', 'published', 'correction-needed']),
+    editorialOrigin: z.enum(['scientific-discovery', 'internet-trend', 'community-question', 'news-event']).optional(),
+    trendSourceUrl: z.string().url().optional(),
+    trendObservedAt: z.coerce.date().optional(),
     doi: z.string().optional(),
     sourceUrl: z.string().url(),
     reviewedBy: z.string().optional(),
@@ -56,6 +59,20 @@ const articles = defineCollection({
           path: ['humanReviewedAt']
         });
       }
+    }
+    if (article.editorialOrigin === 'internet-trend' && !article.trendSourceUrl) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Trend-driven articles must record the public trend source URL.',
+        path: ['trendSourceUrl']
+      });
+    }
+    if (article.editorialOrigin === 'internet-trend' && !article.trendObservedAt) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Trend-driven articles must record the date the trend was observed.',
+        path: ['trendObservedAt']
+      });
     }
     for (const recommendation of article.recommendations) {
       if (recommendation.relationship === 'affiliate' && !recommendation.lastChecked) {
