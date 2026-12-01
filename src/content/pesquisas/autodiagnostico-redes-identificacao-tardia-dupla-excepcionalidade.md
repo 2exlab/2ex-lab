@@ -18,6 +18,9 @@ tags:
 sourceType: "review"
 evidenceStatus: "peer-reviewed"
 editorialStatus: "in-review"
+editorialOrigin: "internet-trend"
+trendSourceUrl: "https://www1.folha.uol.com.br/equilibrio/2026/09/patologizar-comportamentos-e-sentimentos-faz-pessoas-se-autodiagnosticarem-com-transtornos-que-nao-tem.shtml"
+trendObservedAt: 2026-11-30
 sourceUrl: "https://doi.org/10.1177/13623613261437916"
 reviewedBy: "Síntese editorial assistida por IA"
 reviewedAt: 2026-11-30
