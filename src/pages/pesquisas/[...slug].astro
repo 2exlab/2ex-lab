@@ -3,7 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { researchCategories } from '../../data/categories';
 export async function getStaticPaths() {
-  const articles = await getCollection('articles', ({ data }) => data.editorialStatus === 'published');
+  // Include in-review drafts only in isolated PR previews; production builds expose published articles only.
+  const isPullRequestPreview = import.meta.env.BASE_URL.startsWith('/pr-preview/');
+  const articles = await getCollection('articles', ({ data }) =>
+    data.editorialStatus === 'published' || (isPullRequestPreview && data.editorialStatus === 'in-review')
+  );
   return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
 const { article } = Astro.props;
@@ -15,6 +19,7 @@ const shareTitle = encodeURIComponent(article.data.title);
 const shareUrl = encodeURIComponent(canonical.toString());
 const publishedAt = article.data.pubDate.toISOString();
 const modifiedAt = (article.data.updatedDate ?? article.data.pubDate).toISOString();
+const isInReview = article.data.editorialStatus === 'in-review';
 const dateOptions: Intl.DateTimeFormatOptions = { timeZone: 'UTC', day: '2-digit', month: 'long', year: 'numeric' };
 const structuredData = {'@context':'https://schema.org','@type':'Article',headline:article.data.title,description:article.data.description,datePublished:publishedAt,dateModified:modifiedAt,inLanguage:'pt-BR',isAccessibleForFree:true,articleSection:category?.title??article.data.category,keywords:article.data.tags,citation:article.data.citations.map((source)=>({'@type':'CreativeWork',name:source.title,url:source.url})),author:article.data.authors.map((name)=>({'@type':'Organization',name})),publisher:{'@type':'Organization',name:'2ex-lab',url:'https://2exlab.github.io/'},mainEntityOfPage:canonical.toString(),url:canonical.toString(),isBasedOn:article.data.citations.map((source)=>source.url),identifier:article.data.doi?`https://doi.org/${article.data.doi}`:undefined};
 const affiliateRecommendations = article.data.recommendations.filter((item) => item.relationship === 'affiliate');
@@ -37,8 +42,9 @@ const relatedArticles = (await getCollection('articles', ({ data }) => data.edit
 <a class="back" href={`${base}pesquisas/`}>← Biblioteca científica</a>
 <p class="eyebrow"><a href={`${base}categorias/${article.data.category}/`}>{category?.title ?? article.data.category}</a> · {article.data.evidenceStatus === 'peer-reviewed' ? 'FONTE PRINCIPAL REVISADA POR PARES' : article.data.evidenceStatus}</p>
 <h1>{article.data.title}</h1><p class="dek">{article.data.description}</p>
-<div class="metadata"><span>PUBLICADO EM {article.data.pubDate.toLocaleDateString('pt-BR', dateOptions)}</span>{article.data.updatedDate && article.data.updatedDate.valueOf() > article.data.pubDate.valueOf() && <span> · ATUALIZADO EM {article.data.updatedDate.toLocaleDateString('pt-BR', dateOptions)}</span>}{article.data.authors.length>0&&<span> · {article.data.authors.join(', ')}</span>}</div>
-<div class="notice">SÍNTESE EDITORIAL · REVISÃO HUMANA: {article.data.humanReviewedBy} · PRODUZIDA COM APOIO DE IA · CONSULTE AS FONTES ORIGINAIS</div>
+<div class="metadata"><span>{isInReview ? 'EM REVISÃO EDITORIAL — NÃO PUBLICADO' : 'PUBLICADO EM ' + article.data.pubDate.toLocaleDateString('pt-BR', dateOptions)}</span>{!isInReview && article.data.updatedDate && article.data.updatedDate.valueOf() > article.data.pubDate.valueOf() && <span> · ATUALIZADO EM {article.data.updatedDate.toLocaleDateString('pt-BR', dateOptions)}</span>}{article.data.authors.length>0&&<span> · {article.data.authors.join(', ')}</span>}</div>
+<div class="notice">{article.data.humanReviewedBy ? 'SÍNTESE EDITORIAL · REVISÃO HUMANA: ' + article.data.humanReviewedBy : 'SÍNTESE EDITORIAL · REVISÃO HUMANA PENDENTE — NÃO APROVADO PARA PUBLICAÇÃO'} · PRODUZIDA COM APOIO DE IA · CONSULTE AS FONTES ORIGINAIS</div>
+{article.data.editorialOrigin === 'internet-trend' && <div class="notice">PAUTA IDENTIFICADA EM TENDÊNCIA DIGITAL{article.data.trendObservedAt && <> · REGISTRADA EM {article.data.trendObservedAt.toLocaleDateString('pt-BR', dateOptions)}</>}{article.data.trendSourceUrl && <> · <a href={article.data.trendSourceUrl} target="_blank" rel="noopener noreferrer">ver origem da pauta</a></>}</div>}
 <article class="prose"><Content /></article>
 <section class="related" aria-labelledby="related-heading"><h2 id="related-heading">Continue explorando</h2><div class="related-list">{relatedArticles.map((related)=><a href={`${base}pesquisas/${related.id}/`}><strong>{related.data.title}</strong><span>{related.data.description}</span><small>Ler pesquisa →</small></a>)}</div></section>
 <section class="article-tags" aria-label="Tags do artigo"><h2>Explore este conteúdo</h2><div class="tag-list">{article.data.tags.map((tag)=><a href={`${base}tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}</div></section>
