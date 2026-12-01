@@ -17,13 +17,15 @@ tags:
   - "redes-sociais"
 sourceType: "review"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
 editorialOrigin: "internet-trend"
 trendSourceUrl: "https://www1.folha.uol.com.br/equilibrio/2026/09/patologizar-comportamentos-e-sentimentos-faz-pessoas-se-autodiagnosticarem-com-transtornos-que-nao-tem.shtml"
 trendObservedAt: 2026-11-30
 sourceUrl: "https://doi.org/10.1177/13623613261437916"
 reviewedBy: "Síntese editorial assistida por IA"
-reviewedAt: 2026-11-30
+reviewedAt: 2026-12-01
+humanReviewedBy: "Rodolfo Calado"
+humanReviewedAt: 2026-12-01
 citations:
   - title: "Deconstructing Information About Autism Diagnosis in Adults on TikTok: A Cross-Sectional, Descriptive Content Analysis"
     url: "https://doi.org/10.1007/s10803-025-07123-0"
