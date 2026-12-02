@@ -87,19 +87,22 @@ Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o arti
 | Artigo do site | Referência aprofundada e busca orgânica | Contexto, evidências, limitações, referências e SEO |
 | YouTube (vídeo) | Explicar uma ideia com narrativa | Roteiro autoral, exemplos cuidadosos, fontes na descrição |
 | Shorts | Descoberta e uma ideia memorável | Uma pergunta, uma explicação e uma ressalva essencial; chamada para aprofundar |
-| Podcast/Audio Overview | Conversa e compreensão | Perguntas, contrapontos e distinção entre evidência e hipótese |
+| Podcast/Audio Overview | Formato futuro, fora do primeiro ciclo | Só retomar depois de validar o fluxo de vídeo no YouTube |
 | Slides/carrossel | Síntese visual | Uma ideia por quadro, linguagem acessível e referências finais |
 
 Não copiar o artigo integralmente para voz ou vídeo. Não criar volume repetitivo de vídeos com a mesma estrutura superficial. Não omitir ressalvas essenciais ao encurtar o conteúdo.
 
 ### 7. Uso do NotebookLM e ferramentas externas
 
-NotebookLM pode ser usado manualmente como etapa auxiliar para Audio Overview, Video Overview ou slides, quando esses recursos estiverem disponíveis na conta. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis.
+NotebookLM será a ferramenta inicial de produção audiovisual, usando como fonte um artigo público já publicado no 2ex-lab e, quando necessário, as fontes científicas primárias relacionadas. O primeiro formato será Video Overview para YouTube; áudio/podcast e slides ficam para uma etapa posterior. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis.
 
+- Importar a URL de um artigo específico do site como fonte; a página inicial não substitui a seleção do artigo.
+- Não presumir que o NotebookLM sincronize automaticamente todos os artigos do site. A importação por URL é uma etapa manual até existir uma integração oficial, gratuita e validada.
+- Gerar o Video Overview em português, com estilo explicativo e identidade visual do 2ex-lab, quando essas opções estiverem disponíveis.
 - Não presumir disponibilidade, limites ou exportação ilimitada.
 - Não inserir dados pessoais ou materiais sob restrição de uso.
 - Conferir nomes, números, citações, pronúncia e afirmações geradas.
-- Revisar o roteiro e a mídia antes de publicar.
+- Revisar a mídia antes de publicar; a geração não substitui aprovação humana.
 - Não depender de integração não oficial, extensão ou API paga.
 - A API de notebooks, quando disponível, não deve ser tratada como API de geração de podcasts/vídeos.
 
@@ -175,19 +178,17 @@ O responsável pelo projeto deve concentrar sua participação em decisões de a
 
 ## Calendário inicial de publicação e engajamento
 
-A frequência deve ser regular e sustentável, sem transformar o projeto em uma obrigação diária. Começar com um ciclo experimental de quatro semanas:
+A frequência deve ser regular e sustentável, sem transformar o projeto em uma obrigação diária. Começar com um ciclo experimental de quatro semanas, priorizando a conclusão de um primeiro vídeo principal no YouTube. Só depois de validar qualidade e esforço, derivar Shorts:
 
 | Canal/formato | Frequência inicial | Papel |
 | --- | --- | --- |
 | YouTube Shorts | 2 por semana | Descoberta, alcance e entrada de novos públicos |
 | YouTube — episódio principal | 1 a cada 15 dias | Aprofundamento e construção de audiência |
-| Spotify — podcast | 1 a cada 15 dias | Consumo em áudio e relacionamento recorrente |
 | Site — artigo científico | Até 1 por semana, somente com pauta validada | Referência aprofundada, SEO e GEO |
 
 ### Reaproveitamento sem duplicação mecânica
 
 - Um episódio principal pode originar dois ou três Shorts com perguntas e conclusões distintas.
-- O áudio do episódio pode ser publicado no Spotify como podcast, com título, descrição, capa e referências adequados ao formato.
 - O vídeo completo permanece no YouTube; o artigo do site aprofunda fontes, método, limites e referências.
 - Cada Short precisa entregar uma ideia completa, não apenas funcionar como anúncio do episódio.
 - Não publicar artigo só para cumprir calendário quando não houver evidência ou pauta suficientemente relevante.
@@ -197,14 +198,11 @@ A frequência deve ser regular e sustentável, sem transformar o projeto em uma 
 Avaliar:
 - visualizações e retenção dos Shorts;
 - impressões, taxa de cliques e tempo de exibição dos episódios no YouTube;
-- ouvintes, streams e consumo por episódio no Spotify;
 - tráfego orgânico e consultas de busca dos artigos;
 - tempo real de produção e esforço necessário para manter o ritmo.
 
 Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qualidade ou continuidade. Se houver capacidade e sinais positivos, ajustar gradualmente. Não tratar frequência isolada como garantia de alcance ou monetização.
 
-### Operação no Spotify
+### Etapa futura: podcast e Spotify
 
-O podcast pode ser hospedado gratuitamente no Spotify for Creators e distribuído a outras plataformas por RSS, conforme configurações e disponibilidade. A publicação no Spotify não distribui automaticamente para todos os demais serviços: cada destino pode exigir envio e verificação próprios. Antes de ativar RSS público, verificar quais dados de contato ficam expostos no feed.
-
-O programa de monetização do Spotify tem critérios próprios, variáveis por país e sujeitos a mudança. Não contar com receita no início; construir catálogo e audiência primeiro. A operação deve continuar sem assinatura, hospedagem paga ou serviço com cobrança automática.
+A distribuição em áudio e o Spotify ficam explicitamente fora do primeiro ciclo. Só retomar depois que o fluxo artigo → Video Overview → YouTube estiver validado, publicado e sustentável. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
