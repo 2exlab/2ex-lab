@@ -6,12 +6,14 @@ Este arquivo registra mudanças relevantes de processo, arquitetura e documenta�
 - Criados MASTER_PROMPT.md e AGENTS.md.
 - Criados PROJECT_CONTEXT.md, DECISIONS.md, TASKS.md e CHANGELOG.md.
 - PR #29 integrado à main no commit `7362dd52c0504e9ba46dfa13ae2b4f7f65dacd29`.
-- Build e preview do PR concluíram com sucesso.
 - Build e deploy de GitHub Pages no push da main concluíram com sucesso.
 
-## 2026-12-02 — Linha de base da auditoria UX e técnica
-- Inspecionados BaseLayout, homepage, páginas de pesquisas/categorias/sobre, schema de conteúdo e workflows.
-- Confirmada a presença de 10 artigos publicados e 1 rascunho; os artigos publicados contêm metadados de revisão humana e referências declaradas.
-- Registrados pontos positivos e verificações pendentes em `docs/ux-audit-2026-12-02.md`.
-- Não foram feitas alterações no código do site nesta etapa.
-- Testes em dispositivos reais, verificação bibliográfica, conferência ponta a ponta do Pix e decisão sobre dados pessoais públicos permanecem pendentes.
+## 2026-12-02 — Auditoria UX, acessibilidade e integridade editorial
+- Inspecionados layout compartilhado, páginas editoriais, navegação, SEO técnico e workflows.
+- Calculados contrastes das paletas claro, preto e sépia; todos os pares de texto excedem WCAG AA.
+- Conferidos o payload Pix copiado e o CRC16 (checksum `1A9E`).
+- Conferidos títulos, DOIs e tipos editoriais das fontes centrais dos dez artigos publicados e referências adicionais; resultados e limites registrados em `docs/ux-audit-2026-12-02.md`.
+- Confirmada a presença dos metadados de revisão humana nos dez artigos; isso não substitui revisão crítica do texto integral.
+- Build e validador automatizado do site no PR #30 concluíram com sucesso.
+- Permanecem pendentes apenas testes físicos do site/QR, decisão do editor sobre e-mail pessoal público e consulta direta à cobertura de indexação.
+- Nenhuma alteração de CSS, conteúdo publicado ou configuração de produção foi feita nesta auditoria.
