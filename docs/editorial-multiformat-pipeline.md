@@ -172,3 +172,39 @@ Cada pauta aprovada para produção deve gerar um único pacote de trabalho cont
 ## Regra de economia de tempo
 
 O responsável pelo projeto deve concentrar sua participação em decisões de alto valor: selecionar/validar a pauta, revisar o pacote final e aprovar publicação. Não exigir produção manual de cada formato quando uma adaptação editorial puder ser preparada em conjunto. Não criar tarefas diárias nem obrigações de publicação frequente.
+
+## Calendário inicial de publicação e engajamento
+
+A frequência deve ser regular e sustentável, sem transformar o projeto em uma obrigação diária. Começar com um ciclo experimental de quatro semanas:
+
+| Canal/formato | Frequência inicial | Papel |
+| --- | --- | --- |
+| YouTube Shorts | 2 por semana | Descoberta, alcance e entrada de novos públicos |
+| YouTube — episódio principal | 1 a cada 15 dias | Aprofundamento e construção de audiência |
+| Spotify — podcast | 1 a cada 15 dias | Consumo em áudio e relacionamento recorrente |
+| Site — artigo científico | Até 1 por semana, somente com pauta validada | Referência aprofundada, SEO e GEO |
+
+### Reaproveitamento sem duplicação mecânica
+
+- Um episódio principal pode originar dois ou três Shorts com perguntas e conclusões distintas.
+- O áudio do episódio pode ser publicado no Spotify como podcast, com título, descrição, capa e referências adequados ao formato.
+- O vídeo completo permanece no YouTube; o artigo do site aprofunda fontes, método, limites e referências.
+- Cada Short precisa entregar uma ideia completa, não apenas funcionar como anúncio do episódio.
+- Não publicar artigo só para cumprir calendário quando não houver evidência ou pauta suficientemente relevante.
+
+### Revisão após quatro semanas
+
+Avaliar:
+- visualizações e retenção dos Shorts;
+- impressões, taxa de cliques e tempo de exibição dos episódios no YouTube;
+- ouvintes, streams e consumo por episódio no Spotify;
+- tráfego orgânico e consultas de busca dos artigos;
+- tempo real de produção e esforço necessário para manter o ritmo.
+
+Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qualidade ou continuidade. Se houver capacidade e sinais positivos, ajustar gradualmente. Não tratar frequência isolada como garantia de alcance ou monetização.
+
+### Operação no Spotify
+
+O podcast pode ser hospedado gratuitamente no Spotify for Creators e distribuído a outras plataformas por RSS, conforme configurações e disponibilidade. A publicação no Spotify não distribui automaticamente para todos os demais serviços: cada destino pode exigir envio e verificação próprios. Antes de ativar RSS público, verificar quais dados de contato ficam expostos no feed.
+
+O programa de monetização do Spotify tem critérios próprios, variáveis por país e sujeitos a mudança. Não contar com receita no início; construir catálogo e audiência primeiro. A operação deve continuar sem assinatura, hospedagem paga ou serviço com cobrança automática.
