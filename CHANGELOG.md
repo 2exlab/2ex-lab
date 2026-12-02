@@ -2,12 +2,19 @@
 
 Este arquivo registra mudanças relevantes de processo, arquitetura e documentação. Mudanças de código do site devem continuar seguindo o histórico de commits.
 
-## 2026-12-02 — Sistema operacional de agentes (proposta em branch)
-- Criado MASTER_PROMPT.md com o protocolo estratégico, técnico, científico e operacional do 2ex-lab.
-- Criado AGENTS.md como ponto de entrada para agentes de programação compatíveis com instruções de repositório.
-- Criado PROJECT_CONTEXT.md para separar contexto duradouro de histórico que exige verificação.
-- Criado DECISIONS.md para registrar decisões e suas justificativas.
-- Criado TASKS.md para acompanhar prioridades sem depender apenas do histórico de conversas.
-- Inicializado CHANGELOG.md para registrar alterações operacionais.
-- Alterações isoladas na branch `chore/agent-operating-system`; não publicadas na branch principal nesta etapa.
-- Validação pendente: conferir arquivos na branch, revisar diff e abrir PR.
+## 2026-12-02 — Sistema operacional de agentes integrado
+- Criados MASTER_PROMPT.md e AGENTS.md.
+- Criados PROJECT_CONTEXT.md, DECISIONS.md, TASKS.md e CHANGELOG.md.
+- PR #29 integrado à main no commit `7362dd52c0504e9ba46dfa13ae2b4f7f65dacd29`.
+- Build e deploy de GitHub Pages no push da main concluíram com sucesso.
+
+## 2026-12-02 — Auditoria UX, acessibilidade e integridade editorial
+- Inspecionados layout compartilhado, páginas editoriais, navegação, SEO técnico e workflows.
+- Calculados contrastes das paletas claro, preto e sépia; todos os pares de texto excedem WCAG AA.
+- Conferidos o payload Pix copiado e o CRC16 (checksum `1A9E`).
+- Conferidos títulos, DOIs e tipos editoriais das fontes centrais dos dez artigos publicados e referências adicionais; resultados e limites registrados em `docs/ux-audit-2026-12-02.md`.
+- Confirmada a presença dos metadados de revisão humana nos dez artigos; isso não substitui revisão crítica do texto integral.
+- Build e validador automatizado do site no PR #30 concluíram com sucesso.
+- Permanecem pendentes apenas testes físicos do site/QR, decisão do editor sobre e-mail pessoal público e consulta direta à cobertura de indexação.
+- Removido `.github/workflows/preview.yml`, que apenas gerava artefatos de preview de PR; o workflow `build.yml` permanece executando testes e build.
+- Nenhuma alteração de CSS, conteúdo publicado ou configuração de produção foi feita nesta auditoria.
