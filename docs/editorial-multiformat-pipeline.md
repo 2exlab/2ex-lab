@@ -1,0 +1,208 @@
+# Fluxo editorial multiplataforma — 2ex-lab
+
+## Objetivo
+
+Transformar uma pauta relevante em um conjunto de entregáveis coerentes, reduzindo retrabalho sem automatizar decisões científicas. O fluxo deve operar com investimento financeiro de R$ 0, preservar a independência editorial e exigir aprovação humana antes de qualquer publicação.
+
+## Princípios inegociáveis
+
+1. Evidência antes de tendência, alcance ou comissão.
+2. Uma fonte científica validada pode originar vários formatos, mas cada formato deve acrescentar valor próprio.
+3. IA pode apoiar descoberta, organização, síntese e adaptação; não é revisora humana nem autora de validação científica.
+4. Nenhum rascunho, roteiro ou mídia gerada é publicado automaticamente.
+5. Não ativar APIs pagas, serviços com cobrança por uso, cartões ou faturamento. Seguir `docs/zero-cost-policy.md`.
+6. Se a evidência for fraca, conflitante ou preliminar, isso deve aparecer no texto e pode justificar não publicar.
+7. Conteúdo comercial nunca determina pauta, conclusão ou destaque editorial.
+
+## Etapas do fluxo
+
+### 1. Descoberta e registro da pauta
+
+Fontes preferenciais: artigos revisados por pares, revisões sistemáticas, meta-análises, repositórios acadêmicos, DOI, OpenAlex e páginas institucionais de pesquisa. Notícias e tendências podem sugerir perguntas, mas não substituem a fonte primária.
+
+Registrar:
+- pergunta central e público a quem ela interessa;
+- fonte primária, DOI/URL, data de publicação e tipo de estudo;
+- população/amostra, método e principais limitações, quando disponíveis;
+- se é estudo revisado por pares, preprint, relatório ou notícia;
+- origem editorial: descoberta científica, tendência da internet, pergunta da comunidade ou acontecimento noticioso;
+- data em que a tendência foi observada e URL pública, quando aplicável.
+
+### 2. Triagem editorial
+
+Pontuar de 0 a 2 cada critério: (a) relevância para 2e/neurodivergências; (b) qualidade e transparência da evidência; (c) novidade ou utilidade pública; (d) possibilidade de explicar sem extrapolar; (e) perguntas reais que o conteúdo responde.
+
+A pontuação organiza a fila, não substitui julgamento editorial. Rejeitar ou adiar pautas sem fonte verificável, com risco de desinformação, causalidade indevida, diagnóstico individual ou extrapolação comercial.
+
+### 3. Dossiê de evidências
+
+Antes de redigir, produzir um dossiê interno com:
+- referência bibliográfica completa e link persistente;
+- pergunta, desenho do estudo e amostra;
+- resultados observados, sem transformar associação em causalidade;
+- limitações, conflitos de interesse e financiamento, se informados;
+- o que o estudo permite afirmar;
+- o que ainda não permite afirmar;
+- contexto com revisões ou fontes independentes relevantes.
+
+Separar explicitamente fatos do estudo, interpretação editorial e perguntas ainda em aberto. Não inventar dados ausentes.
+
+### 4. Pacote SEO e GEO
+
+Definir uma intenção de busca principal e um conjunto pequeno de termos relacionados antes de escrever.
+
+Entregáveis:
+- palavra-chave principal em linguagem natural;
+- 3–6 palavras-chave de cauda longa em forma de dúvidas específicas;
+- entidades e conceitos relacionados, incluindo sinônimos em português e inglês quando úteis;
+- título claro, descrição, slug e resumo-resposta;
+- estrutura H2/H3 organizada em perguntas reais;
+- respostas diretas, definições precisas e contexto suficiente para não induzir erro;
+- links internos para conceitos e artigos relacionados;
+- referências primárias e datas de publicação/atualização;
+- sugestão de dados estruturados compatíveis com o conteúdo real.
+
+Não usar repetição artificial de palavras-chave, FAQs fabricadas, páginas quase duplicadas ou afirmações de autoridade não comprovadas. GEO significa tornar o conteúdo claro, citável, rastreável e contextualizado para mecanismos de busca e sistemas de resposta; não prometer posicionamento.
+
+### 5. Artigo principal
+
+O artigo é o registro aprofundado e canônico da pauta. Deve conter:
+1. resposta curta à pergunta central no início;
+2. contexto e definição dos conceitos;
+3. o que a pesquisa investigou;
+4. resultados e limites da evidência;
+5. implicações práticas proporcionais ao estudo;
+6. o que não se pode concluir;
+7. referências verificáveis;
+8. autoria, datas e estado editorial.
+
+Para pautas de tendência, distinguir claramente a alegação viral da evidência disponível. A tendência pode ser o gancho; a pesquisa é a base da explicação.
+
+### 6. Adaptação por formato
+
+Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o artigo principal quando pertinente.
+
+| Formato | Função | Adaptação |
+| --- | --- | --- |
+| Artigo do site | Referência aprofundada e busca orgânica | Contexto, evidências, limitações, referências e SEO |
+| YouTube (vídeo) | Explicar uma ideia com narrativa | Roteiro autoral, exemplos cuidadosos, fontes na descrição |
+| Shorts | Descoberta e uma ideia memorável | Uma pergunta, uma explicação e uma ressalva essencial; chamada para aprofundar |
+| Podcast/Audio Overview | Formato futuro, fora do primeiro ciclo | Só retomar depois de validar o fluxo de vídeo no YouTube |
+| Slides/carrossel | Síntese visual | Uma ideia por quadro, linguagem acessível e referências finais |
+
+Não copiar o artigo integralmente para voz ou vídeo. Não criar volume repetitivo de vídeos com a mesma estrutura superficial. Não omitir ressalvas essenciais ao encurtar o conteúdo.
+
+### 7. Uso do NotebookLM e ferramentas externas
+
+NotebookLM será a ferramenta inicial de produção audiovisual, usando como fonte um artigo público já publicado no 2ex-lab e, quando necessário, as fontes científicas primárias relacionadas. O primeiro formato será Video Overview para YouTube; áudio/podcast e slides ficam para uma etapa posterior. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis.
+
+- Importar a URL de um artigo específico do site como fonte; a página inicial não substitui a seleção do artigo.
+- Não presumir que o NotebookLM sincronize automaticamente todos os artigos do site. A importação por URL é uma etapa manual até existir uma integração oficial, gratuita e validada.
+- Gerar o Video Overview em português, com estilo explicativo e identidade visual do 2ex-lab, quando essas opções estiverem disponíveis.
+- Não presumir disponibilidade, limites ou exportação ilimitada.
+- Não inserir dados pessoais ou materiais sob restrição de uso.
+- Conferir nomes, números, citações, pronúncia e afirmações geradas.
+- Revisar a mídia antes de publicar; a geração não substitui aprovação humana.
+- Não depender de integração não oficial, extensão ou API paga.
+- A API de notebooks, quando disponível, não deve ser tratada como API de geração de podcasts/vídeos.
+
+Se uma ferramenta gratuita exigir cartão, créditos pagos, assinatura ou apresentar risco de cobrança automática, não usar.
+
+### 8. Afiliados e monetização
+
+A análise comercial acontece somente depois de definido o conteúdo informativo. Perguntar: existe uma ferramenta, livro ou recurso diretamente útil para a necessidade discutida?
+
+Recomendar somente quando:
+- houver pertinência editorial demonstrável;
+- a finalidade, público, limitações e custos forem explicados;
+- privacidade, acessibilidade e adequação forem consideradas;
+- houver alternativa gratuita, de baixo custo ou não digital quando viável;
+- a comissão for identificada de forma clara junto à recomendação;
+- URL, justificativa, relação comercial e data de verificação forem registradas.
+
+Nunca sugerir compra como requisito para diagnóstico, tratamento, aprendizagem ou inclusão. Não prometer resultados clínicos ou educacionais. Não recomendar um produto apenas pela comissão. Se não houver opção realmente pertinente, não inserir afiliado.
+
+O apoio voluntário via Pix pode ser apresentado de forma discreta e independente do acesso ao conteúdo. A monetização não deve interferir no resultado científico.
+
+### 9. Revisão e aprovação humana
+
+Checklist obrigatório antes da publicação:
+- [ ] Fonte primária aberta e conferida.
+- [ ] Tipo de estudo e revisão por pares identificados corretamente.
+- [ ] Números, citações e conclusões conferidos na fonte.
+- [ ] Associação não foi descrita como causalidade.
+- [ ] Limitações e incertezas estão visíveis.
+- [ ] Não há diagnóstico individual nem generalização indevida.
+- [ ] SEO/GEO está natural e não distorce o conteúdo.
+- [ ] Links, datas, autoria e metadados estão corretos.
+- [ ] Recomendações comerciais, se houver, foram justificadas e identificadas.
+- [ ] Roteiros, áudio, vídeo e slides foram revisados separadamente.
+- [ ] Nome do revisor humano e data de revisão foram registrados.
+
+Apenas uma pessoa revisora humana identificada pode aprovar o artigo. A revisão assistida por IA não satisfaz esse requisito.
+
+### 10. Publicação e acompanhamento
+
+Publicar primeiro o artigo aprovado no site. Publicar os formatos complementares quando estiverem prontos, com ligação clara para a fonte aprofundada.
+
+Registrar data, URL, formato, estado e revisão. Acompanhar, quando houver dados disponíveis sem custo: impressões, cliques, consultas de busca, visualizações, retenção e cliques de afiliados. Usar esses dados para melhorar utilidade e clareza, não para pressionar conteúdo sensacionalista.
+
+## Estados editoriais recomendados
+
+- `discovered`: pauta registrada.
+- `metadata-checked`: metadados e fonte conferidos.
+- `synthesis-draft`: dossiê e síntese em preparação.
+- `in-review`: aguardando revisão humana.
+- `approved`: revisão humana concluída e documentada.
+- `published`: artigo publicado.
+- `correction-needed`: requer correção ou atualização.
+
+Os estados existentes no schema de conteúdo devem continuar sendo a referência para artigos. Roteiros e peças derivadas podem permanecer como materiais de trabalho até existir um fluxo técnico específico.
+
+## Pacote mínimo de entrega por pauta
+
+Cada pauta aprovada para produção deve gerar um único pacote de trabalho contendo:
+1. dossiê científico;
+2. decisão editorial e público;
+3. palavra-chave principal e termos long-tail;
+4. título, descrição, slug e estrutura do artigo;
+5. artigo em rascunho com referências;
+6. roteiros/adaptações dos formatos escolhidos;
+7. decisão fundamentada sobre afiliados (incluindo “nenhum produto recomendado” quando for o caso);
+8. checklist de revisão humana;
+9. links de publicação após aprovação.
+
+## Regra de economia de tempo
+
+O responsável pelo projeto deve concentrar sua participação em decisões de alto valor: selecionar/validar a pauta, revisar o pacote final e aprovar publicação. Não exigir produção manual de cada formato quando uma adaptação editorial puder ser preparada em conjunto. Não criar tarefas diárias nem obrigações de publicação frequente.
+
+## Calendário inicial de publicação e engajamento
+
+A frequência deve ser regular e sustentável, sem transformar o projeto em uma obrigação diária. Começar com um ciclo experimental de quatro semanas, priorizando a conclusão de um primeiro vídeo principal no YouTube. Só depois de validar qualidade e esforço, derivar Shorts:
+
+| Canal/formato | Frequência inicial | Papel |
+| --- | --- | --- |
+| YouTube Shorts | 2 por semana | Descoberta, alcance e entrada de novos públicos |
+| YouTube — episódio principal | 1 a cada 15 dias | Aprofundamento e construção de audiência |
+| Site — artigo científico | Até 1 por semana, somente com pauta validada | Referência aprofundada, SEO e GEO |
+
+### Reaproveitamento sem duplicação mecânica
+
+- Um episódio principal pode originar dois ou três Shorts com perguntas e conclusões distintas.
+- O vídeo completo permanece no YouTube; o artigo do site aprofunda fontes, método, limites e referências.
+- Cada Short precisa entregar uma ideia completa, não apenas funcionar como anúncio do episódio.
+- Não publicar artigo só para cumprir calendário quando não houver evidência ou pauta suficientemente relevante.
+
+### Revisão após quatro semanas
+
+Avaliar:
+- visualizações e retenção dos Shorts;
+- impressões, taxa de cliques e tempo de exibição dos episódios no YouTube;
+- tráfego orgânico e consultas de busca dos artigos;
+- tempo real de produção e esforço necessário para manter o ritmo.
+
+Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qualidade ou continuidade. Se houver capacidade e sinais positivos, ajustar gradualmente. Não tratar frequência isolada como garantia de alcance ou monetização.
+
+### Etapa futura: podcast e Spotify
+
+A distribuição em áudio e o Spotify ficam explicitamente fora do primeiro ciclo. Só retomar depois que o fluxo artigo → Video Overview → YouTube estiver validado, publicado e sustentável. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
