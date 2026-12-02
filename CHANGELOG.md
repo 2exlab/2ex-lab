@@ -1,5 +1,10 @@
 # CHANGELOG — Operação do projeto
 
+## 2026-12-02 — Privacidade do contato institucional
+- Removido o endereço de e-mail pessoal da página Sobre; o único contato público exibido é 2exlab.br@gmail.com.
+- Alteração isolada em `src/pages/sobre/index.astro`; apresentação editorial, Pix e demais conteúdos preservados.
+- Implementação em branch `fix/email-contato-publico`, aguardando validação automatizada e revisão antes da integração.
+
 Este arquivo registra mudanças relevantes de processo, arquitetura e documentação. Mudanças de código do site devem continuar seguindo o histórico de commits.
 
 ## 2026-12-02 — Sistema operacional de agentes integrado
