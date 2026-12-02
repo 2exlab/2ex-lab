@@ -20,7 +20,7 @@
 - [x] Conferir o payload Pix copiado e validar o checksum CRC16.
 - [x] Registrar resultados e limites em docs/ux-audit-2026-12-02.md.
 - [ ] Teste físico final: navegação em celular/desktop e leitura do QR SVG com aplicativo bancário (sem pagamento).
-- [ ] Decisão do editor sobre manter ou retirar o e-mail pessoal da página Sobre.
+- [x] Remover o e-mail pessoal da página Sobre após autorização expressa do editor; manter apenas o contato institucional 2exlab.br@gmail.com.
 
 ### P1 — Integridade editorial e científica
 - [x] Confirmar metadados de revisão humana nos dez artigos publicados.
