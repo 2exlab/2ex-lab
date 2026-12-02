@@ -4,42 +4,53 @@
 
 ## Próximas ações
 
-### P0 — Validar e integrar o sistema de instruções
-- [ ] Revisar MASTER_PROMPT.md e AGENTS.md.
-- [ ] Confirmar que os arquivos estão presentes na branch de trabalho.
-- [ ] Abrir PR para revisão e integração à branch principal.
-- [ ] Após integração, confirmar links e disponibilidade no GitHub.
+### P0 — Sistema de instruções e continuidade
+- [x] Criar MASTER_PROMPT.md e AGENTS.md.
+- [x] Criar PROJECT_CONTEXT.md, DECISIONS.md, TASKS.md e CHANGELOG.md.
+- [x] Abrir PR, validar e integrar à branch principal.
+- [x] Confirmar os seis arquivos na branch main.
+- [x] Confirmar build e deploy de GitHub Pages no commit de integração.
 
-### P1 — Retomar a auditoria do produto
-- [ ] Inspecionar a versão atual do site e o estado da branch principal.
-- [ ] Verificar UX em celular e desktop, incluindo cabeçalho, largura de leitura, links e navegação.
-- [ ] Verificar controles globais de acessibilidade (contraste/tema e tamanho de texto).
-- [ ] Revisar artigos publicados, categorias, tags, busca e páginas institucionais.
-- [ ] Confirmar SEO técnico, dados estruturados, sitemap e indexação.
-- [ ] Registrar achados com severidade, evidência, correção e link de inspeção.
+### P1 — Auditoria UX, acessibilidade e produto
+- [x] Inspecionar layout compartilhado, homepage, páginas editoriais, navegação e workflows.
+- [x] Conferir responsividade declarada e pontos de quebra no código.
+- [x] Calcular contraste das paletas claro, preto e sépia; todos os pares de texto excedem WCAG AA.
+- [x] Conferir controles globais, estados ARIA, foco visível, skip link e redução de movimento no código.
+- [x] Conferir links, busca, categorias, tags, arquivo e páginas institucionais por inspeção do repositório.
+- [x] Conferir o payload Pix copiado e validar o checksum CRC16.
+- [x] Registrar resultados e limites em docs/ux-audit-2026-12-02.md.
+- [ ] Teste físico final: navegação em celular/desktop e leitura do QR SVG com aplicativo bancário (sem pagamento).
+- [ ] Decisão do editor sobre manter ou retirar o e-mail pessoal da página Sobre.
 
-### P1 — Integridade editorial
-- [ ] Verificar a presença e qualidade das referências científicas nos artigos.
-- [ ] Confirmar que conteúdos preparados por automação passam por revisão humana.
-- [ ] Diferenciar notícias/tendências de evidência científica consolidada.
+### P1 — Integridade editorial e científica
+- [x] Confirmar metadados de revisão humana nos dez artigos publicados.
+- [x] Conferir existência, título, DOI e tipo editorial das fontes centrais e referências bibliográficas listadas no relatório da auditoria.
+- [x] Confirmar a distinção editorial entre artigos revisados por pares, estudos originais, revisões, meta-análises e tendências.
+- [x] Confirmar que a pauta derivada de tendência registra fonte e data e não é tratada como evidência científica.
+- [ ] Fazer auditoria frase a frase quando cada artigo for atualizado ou republicado; metadados corretos não substituem essa leitura.
+
+### P1 — SEO e indexação
+- [x] Confirmar no código canonical, metadados sociais, robots, sitemap e RSS.
+- [x] Conferir a lógica de inclusão de artigos publicados e URLs canônicas no sitemap.
+- [ ] Consultar cobertura/indexação no Google Search Console e Bing Webmaster Tools.
 
 ### P2 — Automação e distribuição
-- [ ] Mapear workflows atuais e seus gatilhos, permissões, limites e riscos.
+- [ ] Mapear workflows, gatilhos, permissões, limites e riscos de custo.
 - [ ] Verificar descoberta de literatura aberta e limites das fontes utilizadas.
-- [ ] Definir pipeline de preparação de conteúdo sem publicação automática não aprovada.
-- [ ] Avaliar reaproveitamento editorial para YouTube/NotebookLM sem criar dependências pagas.
+- [x] Definir pipeline de preparação sem publicação científica automática não aprovada.
+- [x] Definir reaproveitamento para YouTube/NotebookLM sem dependências pagas.
 
 ### P2 — Sustentabilidade
-- [ ] Verificar estado real do apoio via Pix e sua experiência em dispositivos móveis.
-- [ ] Manter monetização discreta, transparente e subordinada à missão científica.
+- [x] Conferir payload Pix e checksum do código apresentado na página.
+- [ ] Testar leitura óptica do QR em aparelho físico; não realizar pagamento de teste.
+- [x] Manter monetização discreta, voluntária e subordinada à independência editorial.
 
 ## Bloqueios e dependências
-
 - Qualquer mudança com custo depende de autorização expressa.
 - Publicação de conteúdo científico depende de revisão e aprovação humana.
-- Deploy em produção depende de autorização/escopo de publicação claramente estabelecido.
-- Recursos históricos (player de áudio e QR Code Pix) precisam de inspeção do estado atual antes de qualquer ação.
+- Alterações de produção devem ocorrer por PR e testes automatizados; não exigir preview público.
+- Decisões sobre exposição de dados pessoais exigem aprovação do editor.
+- Testes reais em dispositivos devem ser distinguidos de inspeção estática do código.
 
 ## Atualização
-
 Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, registre o resultado e o link/commit correspondente. Mantenha este quadro curto, sem duplicar o histórico detalhado do CHANGELOG.md.
