@@ -16,4 +16,5 @@ Este arquivo registra mudanças relevantes de processo, arquitetura e documenta�
 - Confirmada a presença dos metadados de revisão humana nos dez artigos; isso não substitui revisão crítica do texto integral.
 - Build e validador automatizado do site no PR #30 concluíram com sucesso.
 - Permanecem pendentes apenas testes físicos do site/QR, decisão do editor sobre e-mail pessoal público e consulta direta à cobertura de indexação.
+- Removido `.github/workflows/preview.yml`, que apenas gerava artefatos de preview de PR; o workflow `build.yml` permanece executando testes e build.
 - Nenhuma alteração de CSS, conteúdo publicado ou configuração de produção foi feita nesta auditoria.
