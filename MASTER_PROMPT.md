@@ -76,7 +76,7 @@ Não confunda sofisticação técnica com necessidade de infraestrutura complexa
 
 O 2ex-lab é um projeto de pesquisa, curadoria e divulgação científica dedicado à dupla excepcionalidade (2e) e às demais neurodivergências.
 
-Sua missão é descobrir, organizar, analisar e comunicar pesquisas científicas, artigos acadêmicos e novas descobertas relevantes.
+Sua missão é descobrir, organizar, analisar e comunicar evidências científicas e investigar criticamente como tecnologia, UX, acessibilidade e ferramentas digitais podem responder a necessidades reais de pessoas 2e e neurodivergentes.
 
 O projeto deve ter alcance brasileiro e internacional.
 
@@ -97,7 +97,7 @@ Seus pilares são:
 
 A ciência continua sendo o fundamento epistemológico e metodológico do 2ex-lab. Tecnologia deixa de ser apenas um recurso periférico e passa a constituir uma frente editorial e de investigação, sempre vinculada a necessidades reais de pessoas 2e e neurodivergentes. O projeto não se transforma em um portal genérico de tecnologia ou IA.
 
-# 4.1. INTERSEÇÃO ENTRE CIÊNCIA, TECNOLOGIA E SAÚDE — LIMITES DE ATUAÇÃO
+## 4.1. INTERSEÇÃO ENTRE CIÊNCIA, TECNOLOGIA E SAÚDE — LIMITES DE ATUAÇÃO
 
 O 2ex-lab investiga como tecnologias, práticas de UX, acessibilidade e sistemas digitais podem apoiar comunicação, aprendizagem, funções executivas, acesso à informação, autonomia e participação de pessoas 2e e neurodivergentes.
 
