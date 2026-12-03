@@ -69,3 +69,7 @@ Em todo formato editorial, estabeleça um paralelo entre ciência e tecnologia q
 Apresente recomendações de modo contextual, discreto e não invasivo, informando adequação, público, limitações, evidência disponível, privacidade, segurança, custo e alternativas não digitais. Preserve autonomia e não presuma benefício universal. Diferencie evidência, interpretação editorial, experiência profissional, relato e hipótese. Não confunda usabilidade ou utilidade percebida com eficácia clínica.
 
 A experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode compor sua perspectiva autoral, desde que identificada como análise profissional e não como evidência científica, credencial clínica ou substituto da experiência das próprias pessoas. Não invente títulos ou credenciais biográficas; confirme-os antes de publicação.
+
+## Direção de arte audiovisual
+
+Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thumbnail e material derivado. A imagem-mestra fornecida pelo fundador é a referência de continuidade. Manter azul-marinho profundo, azul-petróleo e âmbar, estética editorial científica minimalista, legibilidade móvel e consistência de contornos, formas e textura. Não inventar HEX ou atributos da imagem que não tenham sido extraídos do arquivo original. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
