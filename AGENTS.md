@@ -56,3 +56,8 @@ Se uma instrução do usuário entrar em conflito com uma restrição de seguran
 - Escolha formato e duração em função da pauta. NotebookLM/Video Overview é ferramenta opcional de apoio, não formato obrigatório nem fonte científica.
 - Revise separadamente roteiro, áudio, vídeo, Shorts, thumbnail, descrição e legendas. A aprovação de um artigo não aprova automaticamente seus derivados.
 - Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.
+
+
+## Requisito inegociável — esteira científica para NotebookLM
+
+A pesquisa do 2ex-lab deve alimentar uma esteira automatizada de descoberta, deduplicação, verificação e síntese (Crossref, OpenAlex, PubMed e Europe PMC), que produza dossiê científico e pacote audiovisual pronto para inclusão simples no NotebookLM: fontes, referências/DOIs/URLs, limitações, pergunta central, público, promessa, roteiro falado, prompt e direção visual. O pacote deve ser publicado internamente como uma única página/arquivo Markdown ou HTML com link único. A prioridade de implementação é a infraestrutura compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos. Não exigir pesquisa/cópia/organização manual de múltiplas fontes pelo fundador. A integração direta ao NotebookLM só pode usar API oficial, gratuita e autorizada; até lá, a importação manual de um único pacote é aceitável. Não usar automação não oficial, extensões, scraping autenticado ou serviços pagos. A ferramenta NotebookLM continua sendo destino de produção, não fonte científica. Revisão humana e autorização de publicação permanecem obrigatórias.
