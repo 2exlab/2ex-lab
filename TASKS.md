@@ -94,3 +94,10 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Revisar roteiro, peça audiovisual, legendas, thumbnail e descrição; registrar revisão humana.
 - [ ] Obter autorização explícita do fundador antes de publicar ou agendar o episódio no YouTube.
 - [ ] Avaliar esforço, qualidade e dados disponíveis após o primeiro episódio antes de derivar Shorts ou iniciar podcast/Spotify.
+
+### P0 — Aplicação editorial do princípio ciência ↔ tecnologia (D-012)
+
+- [x] Registrar como diretriz permanente o paralelo entre ciência e tecnologia quando pertinente, com recomendações não invasivas e centradas nas pessoas.
+- [x] Delimitar a perspectiva profissional do fundador em UX, gestão de sistemas e tecnologia, separando-a de evidência científica e autoridade clínica.
+- [ ] Aplicar a diretriz ao próximo ciclo editorial (artigos e audiovisual), com revisão de evidências, limitações, acessibilidade, privacidade, custos e alternativas não digitais.
+- [ ] Revisar páginas institucionais e modelos editoriais para incorporar a perspectiva profissional apenas onde agregue valor, sem alterar conteúdo público sem revisão e autorização.
