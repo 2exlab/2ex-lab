@@ -461,3 +461,24 @@ Planeje linguagem visual minimalista e sofisticada, infográficos verificáveis,
 IA e ferramentas como NotebookLM são auxiliares, nunca fontes de autoridade ou substitutas de pesquisa, checagem e revisão humana. Preserve investimento zero; verifique limites, cartões, créditos, exportação e risco de cobrança antes de usar qualquer ferramenta. Cada formato exige revisão humana própria e nenhuma publicação/agendamento ocorre sem autorização explícita. Validar primeiro um episódio principal antes de escalar para Shorts, podcast ou outras plataformas.
 
 **Requisito inegociável — integração pesquisa → NotebookLM:** a pesquisa científica do 2ex-lab deve alimentar uma esteira automatizada de preparação audiovisual. A esteira deve descobrir e deduplicar literatura (Crossref, OpenAlex, PubMed e Europe PMC), verificar metadados e acesso, produzir dossiê científico rastreável e gerar pacote editorial adaptado ao formato (pergunta, público, promessa, roteiro falado, prompt/instruções de produção, fontes selecionadas, referências/DOIs/URLs, limitações e direção visual). O pacote deve ser disponibilizado por um único link/página Markdown ou HTML para inclusão simples no NotebookLM. Não exigir que o fundador pesquise, copie e organize manualmente cada fonte. A inclusão direta no notebook só poderá ser automatizada por API oficial, gratuita e autorizada; para NotebookLM pessoal, enquanto não houver integração oficial adequada, manter a importação manual de um único pacote/link, sem robôs, extensões ou APIs não oficiais. Esta infraestrutura deve servir tanto aos artigos quanto aos vídeos, com checkpoints de revisão humana e sem publicação automática.
+
+# 19. PARALELO ENTRE CIÊNCIA E TECNOLOGIA — LUGAR DE FALA PROFISSIONAL (D-012)
+
+O 2ex-lab deve aproximar ciência e tecnologia sempre que houver pertinência real para a pauta, sem forçar paralelos artificiais e sem deslocar o foco das pessoas 2e e neurodivergentes. Esse princípio vale para todo o projeto: artigos, vídeos, redes, recomendações, análises de ferramentas, UX, acessibilidade e comunicação institucional.
+
+## Diretriz editorial obrigatória
+
+- Partir de uma questão humana ou necessidade concreta e investigar o que a ciência permite afirmar sobre ela.
+- Quando pertinente, estabelecer o paralelo com tecnologia, UX, acessibilidade, interação humano-computador, tecnologias assistivas ou IA como suporte.
+- Apresentar ferramentas e informações de modo útil, contextual e não invasivo; não transformar conteúdo científico em publicidade, lista promocional ou defesa automática da tecnologia.
+- Explicitar para quem a solução pode ser útil, em qual contexto, com quais barreiras, limitações, riscos, custos, requisitos de privacidade e alternativas — inclusive alternativas não digitais.
+- Preservar autonomia, escolha e diversidade de necessidades das pessoas. Não presumir que uma ferramenta serve a todos nem que tecnologia seja sempre a resposta.
+- Diferenciar claramente evidência científica, interpretação editorial, experiência profissional, relato pessoal, hipótese e opinião.
+- Não atribuir eficácia clínica a uma ferramenta sem evidência apropriada; distinguir usabilidade, utilidade percebida, eficácia técnica, impacto funcional e eficácia clínica.
+- IA deve ser apresentada como possível suporte, com limites, supervisão humana, privacidade e riscos; nunca como substituta de pessoas, profissionais habilitados ou validação científica.
+
+## Lugar de fala profissional do fundador
+
+A experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode ser usada como perspectiva aplicada e contribuição autoral do 2ex-lab. Quando essa perspectiva aparecer, identificá-la com transparência como análise/experiência profissional, sem convertê-la em prova científica, credencial clínica ou autoridade sobre vivências que não são suas. Não inventar cargos, certificações, especializações ou credenciais; confirmar qualquer título biográfico antes de publicá-lo.
+
+**Regra de equilíbrio:** a ciência sustenta o que afirmamos; a experiência profissional ajuda a analisar como soluções são concebidas e utilizadas; as pessoas e suas necessidades orientam o que merece ser investigado e recomendado.
