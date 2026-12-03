@@ -8,8 +8,8 @@
 - [x] Aprovação do fundador para ampliar o posicionamento à interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana.
 - [x] Atualizar protocolo mestre, contexto, instruções de agentes e políticas editoriais em PR isolado (#34).
 - [x] Revisão técnica interna: conferir escopo, limites clínicos, histórico decisório, arquivos alterados e relação com `main`.
-- [ ] Revisão humana do fundador e autorização explícita para integrar o PR #34.
-- [ ] Após integração autorizada, avaliar separadamente se categorias, navegação, páginas institucionais e pauta de conteúdo precisam de adaptação; nenhuma alteração pública está autorizada por esta decisão documental.
+- [x] Revisão humana do fundador e autorização explícita para integrar o PR #34; integração concluída em 2026-12-03 (commit `896ebdcc800c0245274510f23d5e6104d01c04f3`).
+- [ ] Avaliar separadamente se categorias, navegação, páginas institucionais e pauta de conteúdo precisam de adaptação; nenhuma alteração pública adicional está autorizada por esta decisão documental.
 
 ### P0 — Sistema de instruções e continuidade
 - [x] Criar MASTER_PROMPT.md e AGENTS.md.
@@ -71,5 +71,5 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Gerar e validar package-lock.json genuíno antes de habilitar Dependabot npm, npm ci ou npm audit no CI.
 - [ ] Avaliar CodeQL sem duplicar eventual configuração padrão habilitada pelo GitHub.
 - [ ] Revisar permissões e referências das Actions em todos os workflows.
-- [ ] Validar configuração e integração por PR antes de qualquer merge.
+- [x] Validar configuração por PR: build do PR #36 concluído com sucesso (workflow #294); integração ainda depende da validação final.
 - [ ] Reavaliar antispam e verificação de arquivos caso o site passe a aceitar dados ou uploads de visitantes.
