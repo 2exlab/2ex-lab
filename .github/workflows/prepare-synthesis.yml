@@ -2,6 +2,11 @@ name: Prepare evidence dossiers
 
 on:
   workflow_dispatch:
+    inputs:
+      dois:
+        description: "Opcional: DOIs separados por vírgula para incluir sem editar o inbox"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -18,6 +23,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build review dossiers
+        env:
+          SELECT_DOIS: ${{ inputs.dois }}
         run: python scripts/prepare_synthesis.py
       - name: Open editorial review pull request
         uses: peter-evans/create-pull-request@v7
