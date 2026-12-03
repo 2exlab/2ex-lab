@@ -4,6 +4,21 @@
 
 2ex-lab helps readers discover and understand scientific research. It does not replace peer review, clinical advice, or the judgment of qualified specialists.
 
+## Editorial scope: science, technology, health, and neurodiversity
+
+2ex-lab investigates the intersection of science, technology, health, accessibility, and human experience, focused on twice-exceptionality (2e) and neurodivergence. Scientific evidence remains the foundation for factual and health-related claims. Technology, UX, accessibility, human-computer interaction, assistive technologies, and contextual AI are explicit editorial and research areas.
+
+The project may assess usability, accessibility, user needs, technical performance, privacy, security, cost, risks, and functional outcomes. It is not a clinical service: it does not diagnose, individually assess, prescribe, treat, or replace qualified professionals. It must not claim clinical efficacy without appropriate evidence for the relevant population and outcome.
+
+Always distinguish:
+- Perceived usefulness or user satisfaction.
+- Usability and accessibility.
+- Technical efficacy or system performance.
+- Functional impact in real contexts.
+- Clinical efficacy and health outcomes.
+
+A positive result in one category does not establish another. Testimonials and trends can inform research questions but are not substitutes for scientific evidence. Technology assessments should describe intended users, context, limitations, privacy and security implications, total cost, and non-digital or lower-tech alternatives where relevant.
+
 ## Source hierarchy
 
 Prefer sources in this order, according to the claim being made:
