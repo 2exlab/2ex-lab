@@ -51,6 +51,15 @@ Este arquivo registra decisões duradouras e sua justificativa. Não substitui a
 - **Princípio orientador:** “A ciência fundamenta. A tecnologia possibilita. A experiência humana orienta.”
 - **Consequência:** atualizar MASTER_PROMPT, AGENTS, PROJECT_CONTEXT e políticas editoriais; não alterar automaticamente categorias, identidade visual, artigos ou páginas públicas nesta etapa.
 
+### D-011 — Esteira científica integrada ao NotebookLM
+- **Estado:** aprovada pelo fundador em 2026-12-03; requisito operacional inegociável, com implementação técnica pendente.
+- **Decisão:** conectar o fluxo de descoberta e curadoria científica do 2ex-lab à preparação de conteúdo para NotebookLM por meio de uma esteira automatizada. A esteira deve descobrir literatura em Crossref, OpenAlex, PubMed e Europe PMC; selecionar e deduplicar resultados; verificar metadados, fontes e acesso aberto; gerar dossiê científico rastreável; e preparar roteiro, prompt, fontes, referências, limitações e direção visual adaptados ao formato audiovisual.
+- **Entrega ao NotebookLM:** disponibilizar um pacote por episódio em uma única página/link Markdown ou HTML para reduzir a inclusão a uma única ação manual quando a conta pessoal não oferecer API oficial adequada. Não presumir sincronização automática do site nem exigir que o fundador copie e organize fontes individualmente.
+- **Integração:** somente API oficial, gratuita e autorizada poderá automatizar a inclusão direta no NotebookLM. Não usar robôs, extensões, APIs não oficiais ou serviços pagos.
+- **Prioridade técnica:** construir primeiro a esteira compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos; em seguida, o adaptador/pacote NotebookLM.
+- **Limites:** NotebookLM é ferramenta de produção, não fonte de autoridade científica. Checagem das fontes, revisão humana de cada formato e autorização explícita antes de publicar continuam obrigatórias. Investimento financeiro permanece R$ 0.
+- **Referências:** `docs/editorial-multiformat-pipeline.md`, `docs/audiovisual-editorial.md` e tarefas P0 em `TASKS.md`.
+
 ## Como registrar novas decisões
 
 Adicione identificador sequencial, data, estado (proposta, aprovada, substituída), decisão, justificativa, consequências e links para alterações relacionadas. Não reescreva silenciosamente decisões históricas; registre quando forem substituídas.
