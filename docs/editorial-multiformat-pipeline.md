@@ -216,3 +216,19 @@ Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qu
 ### Etapa futura: podcast e Spotify
 
 A distribuição em áudio e o Spotify ficam explicitamente fora do primeiro ciclo. Só retomar depois que o fluxo artigo → Video Overview → YouTube estiver validado, publicado e sustentável. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
+
+## Princípio transversal — ciência em diálogo com tecnologia (D-012)
+
+Em qualquer formato, pergunte se existe uma conexão pertinente entre a evidência científica e uma possibilidade tecnológica que ajude a responder a uma necessidade real. Se não houver conexão relevante, não a invente. Quando houver, contextualize UX, acessibilidade, tecnologias assistivas, ferramentas digitais ou IA como suporte possível — nunca como solução universal ou promoção.
+
+Toda análise ou recomendação deve:
+- identificar a necessidade e o público/contexto a que se refere;
+- dizer o que a evidência demonstra e o que ainda não demonstra;
+- distinguir usabilidade, utilidade percebida, eficácia técnica, impacto funcional e eficácia clínica;
+- informar limitações, riscos, privacidade, segurança, custo total e alternativas não digitais;
+- preservar autonomia, escolha e participação das pessoas;
+- separar explicitamente evidência, interpretação editorial, experiência profissional, relato, hipótese e opinião.
+
+A experiência do fundador em UX, gestão de sistemas e tecnologia pode enriquecer a análise de concepção, usabilidade, acessibilidade e adoção de soluções. Identificá-la como perspectiva profissional aplicada, sem apresentá-la como evidência científica ou autoridade clínica. Não inventar credenciais. A IA pode apoiar pesquisa, organização, comunicação e acessibilidade, com transparência e supervisão humana.
+
+O tom deve ser útil e não invasivo: indicar recursos quando forem pertinentes, explicar para quem podem servir e permitir que a pessoa decida, sem pressão comercial ou promessa exagerada.
