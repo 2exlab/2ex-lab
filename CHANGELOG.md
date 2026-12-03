@@ -51,3 +51,10 @@
 - Build e validador automatizado do site no PR #30 concluíram com sucesso.
 - Removido `.github/workflows/preview.yml`, que apenas gerava artefatos de preview de PR; o workflow `build.yml` permanece executando testes e build.
 - Nenhuma alteração de CSS, conteúdo publicado ou configuração de produção foi feita nesta auditoria.
+
+## 2026-12-03 — Diretriz permanente ciência ↔ tecnologia e perspectiva profissional (D-012)
+
+- O fundador definiu como inegociável estabelecer paralelos entre ciência e tecnologia em todo o 2ex-lab quando pertinentes, com foco em acessibilidade, UX, tecnologias assistivas, ferramentas digitais e IA como suporte.
+- Recomendações devem ser contextuais, discretas e não invasivas; explicitar evidências, limites, riscos, privacidade, custo e alternativas não digitais.
+- A experiência profissional do fundador em UX, gestão de sistemas e tecnologia poderá aparecer como perspectiva aplicada, claramente distinta de evidência científica e autoridade clínica.
+- Registrada em MASTER_PROMPT, AGENTS, PROJECT_CONTEXT, DECISIONS, TASKS e fluxo editorial. Nenhuma publicação ou alteração pública foi autorizada por esta decisão.
