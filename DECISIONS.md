@@ -95,3 +95,11 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Lugar de fala profissional:** a experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode contribuir como perspectiva autoral aplicada, identificada com transparência e sem ser apresentada como evidência científica, credencial clínica ou representação universal das vivências neurodivergentes. Não inventar títulos ou credenciais biográficas; confirmar qualquer descrição pública.
 - **Princípio:** a ciência sustenta as afirmações; a experiência profissional ajuda a analisar soluções; as pessoas e suas necessidades orientam a aplicação.
 - **Abrangência:** artigos, vídeos, redes, análises de ferramentas, UX, acessibilidade, recomendações e comunicação institucional.
+
+### D-013 — Direção de arte audiovisual consistente
+- **Estado:** aprovada pelo fundador para registro operacional em 2026-12-03.
+- **Decisão:** adotar uma direção de arte única e consistente para imagens, cenas, thumbnails e materiais audiovisuais do 2ex-lab, tomando a imagem de referência enviada pelo fundador como matriz visual.
+- **Baseline confirmado:** estética editorial científica moderna, minimalista e sofisticada; azul-marinho profundo, azul-petróleo e âmbar; tipografia legível, composição arejada, infográficos verificáveis e tom acolhedor/adulto.
+- **Fidelidade:** detalhes técnicos da referência (HEX, traços, geometria, textura, proporções e tipografia) só serão fixados após inspeção do arquivo original; não inventar nem afirmar correspondência exata sem essa inspeção.
+- **Consequências:** usar um bloco-base de prompt e regras de continuidade em todos os quadros; evitar B-roll genérico, clichês sobre neurodivergência e mistura de estilos; manter acessibilidade e revisão humana.
+- **Referência:** seção 13 de docs/audiovisual-editorial.md e docs/video-ep01-production.md.
