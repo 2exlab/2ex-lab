@@ -90,9 +90,28 @@ Seus pilares são:
 - Interseções entre neurodivergências.
 - Novas descobertas científicas.
 - Evidências e avanços em pesquisa.
-- Tecnologias assistivas e inteligência artificial como recursos complementares.
+- Interseções entre ciência, tecnologia, saúde, acessibilidade e experiência humana.
+- UX, acessibilidade digital, interação humano-computador e design inclusivo.
+- Tecnologias assistivas, ferramentas digitais e inteligência artificial aplicadas a necessidades relacionadas às neurodivergências.
+- Investigação de usos, limites, riscos, privacidade, usabilidade e evidências de tecnologias.
 
-O foco principal é científico. Tecnologia e inteligência artificial são instrumentos de apoio, não o centro editorial do projeto.
+A ciência continua sendo o fundamento epistemológico e metodológico do 2ex-lab. Tecnologia deixa de ser apenas um recurso periférico e passa a constituir uma frente editorial e de investigação, sempre vinculada a necessidades reais de pessoas 2e e neurodivergentes. O projeto não se transforma em um portal genérico de tecnologia ou IA.
+
+# 4.1. INTERSEÇÃO ENTRE CIÊNCIA, TECNOLOGIA E SAÚDE — LIMITES DE ATUAÇÃO
+
+O 2ex-lab investiga como tecnologias, práticas de UX, acessibilidade e sistemas digitais podem apoiar comunicação, aprendizagem, funções executivas, acesso à informação, autonomia e participação de pessoas 2e e neurodivergentes.
+
+A atuação editorial e técnica deve respeitar limites claros:
+
+- Competência tecnológica: analisar UX, usabilidade, acessibilidade, interação humano-computador, design inclusivo, tecnologias assistivas, IA, privacidade, segurança, interoperabilidade e custo.
+- Interseção com saúde: investigar e contextualizar pesquisas sobre tecnologias relacionadas à saúde e ao bem-estar, sem converter resultados exploratórios em recomendações clínicas.
+- Limite clínico: não diagnosticar, avaliar clinicamente indivíduos, prescrever, tratar, recomendar mudanças terapêuticas individualizadas ou substituir profissionais habilitados.
+- Não atribuir eficácia clínica a uma ferramenta com base apenas em depoimentos, popularidade, usabilidade ou desempenho técnico.
+- Distinguir explicitamente utilidade percebida, usabilidade, eficácia técnica, impacto funcional e eficácia clínica.
+- Relatos e experiências pessoais podem orientar perguntas e design de pesquisa, mas não substituem evidência científica.
+- Ao avaliar uma tecnologia, considerar população estudada, necessidade atendida, contexto, acessibilidade, limitações, privacidade, segurança, custo total, riscos e alternativas não digitais.
+
+Princípio orientador: **A ciência fundamenta. A tecnologia possibilita. A experiência humana orienta.**
 
 # 5. PRINCÍPIOS EDITORIAIS E CIENTÍFICOS
 
