@@ -1,3 +1,10 @@
+## 2026-12-03 — Auditoria da automação científica e correções A–C (D-011)
+- Consolidado o estado da esteira existente: descoberta primária via OpenAlex, enriquecimento/corroboração via Crossref, seleção editorial e geração de dossiês; não foram duplicados componentes.
+- Correções A–C integradas pelo PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`): isolamento de falhas OpenAlex por tópico, correção do User-Agent para o repositório oficial e seleção opcional de estudos por DOI no workflow manual.
+- O build da main (#310) e o deploy do GitHub Pages (#90) associados ao commit de integração concluíram com sucesso. Isso valida o pipeline de build/deploy, não uma execução real de descoberta com APIs externas.
+- A auditoria de 03/12 foi baseada no snapshot do repositório e em testes locais simulados/estáticos; não incluiu instalação de dependências, build local nem consulta real às APIs. A cobertura PubMed/Europe PMC e o pacote único por episódio permanecem pendentes; a política sobre inclusão de abstracts/textos integrais requer decisão do fundador.
+- Nenhum conteúdo científico foi publicado. Achados adicionais da auditoria permanecem fora do escopo e não foram alterados.
+
 ## 2026-12-03 — Pacote de produção NotebookLM do Episódio 01
 - Criado docs/notebooklm-ep01-source-pack.md com quatro revisões científicas, limites de evidência, síntese, roteiro falado inicial, direção de arte e prompt de Video Overview.
 - Os percentuais 60% e 7% foram enquadrados como proporções de estudos na revisão de Maki et al. (2026), não como prevalência de pessoas 2e.
