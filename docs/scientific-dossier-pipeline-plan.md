@@ -144,3 +144,5 @@ Esta recomendação não altera a decisão editorial: a escolha final do fundado
 
 ---
 **Próximo portão:** revisão do fundador da proposta e decisão sobre política de abstracts/textos integrais. Até esse portão, não implementar ingestão de texto protegido, não alterar produção e não publicar conteúdo.
+
+**Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
