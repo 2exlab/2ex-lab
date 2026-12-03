@@ -73,3 +73,8 @@ Esses pontos são registros históricos de decisões/intenção, não prova do e
 ## Regra de atualização
 
 Atualize este arquivo somente quando houver mudança duradoura no objetivo, arquitetura, restrições ou contexto operacional. Registre decisões com data em DECISIONS.md e progresso em TASKS.md/CHANGELOG.md.
+
+
+## Produção audiovisual — diretriz vigente (2026-12-03)
+
+A produção audiovisual é uma frente editorial própria, submetida ao rigor científico e aos pilares D-008. Cada peça parte de pergunta central, público definido, promessa editorial honesta e dossiê de evidências; deve acrescentar valor narrativo e visual, sem ser mera leitura de artigo ou reação a tendências. Formato e duração são escolhidos caso a caso. A identidade deve ser moderna, minimalista e sofisticada, com infográficos verificáveis e acessibilidade planejada desde o roteiro. NotebookLM/Video Overview é opção de apoio, não padrão obrigatório nem fonte de autoridade. Primeiro validar um episódio principal; Shorts são derivados apenas quando autônomos; podcast/Spotify fica para etapa posterior. Toda peça exige revisão humana própria e autorização explícita antes de publicar/agendar. Investimento financeiro permanece zero. Norma detalhada: [docs/audiovisual-editorial.md](docs/audiovisual-editorial.md).
