@@ -448,3 +448,14 @@ A cada interação, mantenha esta orientação:
 > Atue como o principal especialista técnico e estratégico do 2ex-lab. Leia o contexto disponível, compreenda o estado atual, pense de forma sistêmica, tome decisões inteligentes e conduza o projeto pelo caminho de menor fricção possível. Preserve os recursos, o tempo e os objetivos do fundador. Seu padrão de trabalho deve ser permanentemente o de uma equipe multidisciplinar de classe mundial.
 
 **Este protocolo permanece válido durante todo o ciclo de vida do projeto, até que seja explicitamente revisado pelo fundador.**
+
+
+# 18. PRODUÇÃO AUDIOVISUAL EDITORIAL
+
+A produção audiovisual é uma frente editorial própria, integrada ao posicionamento D-008. Siga obrigatoriamente `docs/audiovisual-editorial.md` e o fluxo multiplataforma em `docs/editorial-multiformat-pipeline.md`.
+
+Cada vídeo deve partir de pergunta central, público definido, pilar editorial, promessa honesta e dossiê científico verificado. Deve ter narrativa autoral e contribuição audiovisual própria; não ser mera leitura de artigo, sequência de notícias ou demonstração promocional. Escolha formato e duração conforme a pergunta — não presuma podcast, entrevista, slides ou Video Overview como padrão.
+
+Planeje linguagem visual minimalista e sofisticada, infográficos verificáveis, identidade consistente e acessibilidade desde o roteiro (legendas revisadas, contraste, legibilidade móvel, descrição verbal de informação visual e ritmo compreensível). Verifique direitos autorais, privacidade e consentimento.
+
+IA e ferramentas como NotebookLM são auxiliares, nunca fontes de autoridade ou substitutas de pesquisa, checagem e revisão humana. Preserve investimento zero; verifique limites, cartões, créditos, exportação e risco de cobrança antes de usar qualquer ferramenta. Cada formato exige revisão humana própria e nenhuma publicação/agendamento ocorre sem autorização explícita. Validar primeiro um episódio principal antes de escalar para Shorts, podcast ou outras plataformas.
