@@ -101,3 +101,14 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Delimitar a perspectiva profissional do fundador em UX, gestão de sistemas e tecnologia, separando-a de evidência científica e autoridade clínica.
 - [ ] Aplicar a diretriz ao próximo ciclo editorial (artigos e audiovisual), com revisão de evidências, limitações, acessibilidade, privacidade, custos e alternativas não digitais.
 - [ ] Revisar páginas institucionais e modelos editoriais para incorporar a perspectiva profissional apenas onde agregue valor, sem alterar conteúdo público sem revisão e autorização.
+
+### P1 — Episódio 01 audiovisual: direção de arte e correção final
+
+- [x] Definir a direção de arte-base: azul-marinho profundo, azul-petróleo, âmbar; estética editorial científica minimalista e sofisticada; continuidade visual baseada na imagem-mestra do fundador.
+- [x] Registrar regras de consistência visual e acessibilidade em docs/audiovisual-editorial.md.
+- [x] Registrar o estado de continuidade conhecido da versão de trabalho (2min19s, 1920×1080, narração em português; registro histórico, artefato não revalidado neste ambiente) em docs/video-ep01-production.md.
+- [ ] Reinspecionar o arquivo MP4 atual e substituir o B-roll inadequado no trecho aproximado 01:01–01:13 por diagrama conceitual fiel ao tema 2e.
+- [ ] Confirmar diretamente nas fontes a atribuição e o contexto dos percentuais mencionados (incluindo 60% e 7%) e sincronizar fala, imagem e legenda.
+- [ ] Extrair códigos HEX e características exatas de traço, geometria, textura e tipografia da imagem-mestra quando o arquivo estiver disponível no pacote de produção.
+- [ ] Revisar novamente vídeo completo, áudio, legendas, créditos, descrição e thumbnail; registrar revisão humana.
+- [ ] Obter aprovação explícita do fundador antes de publicar/agendar no YouTube.
