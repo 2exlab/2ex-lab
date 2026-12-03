@@ -1,19 +1,20 @@
 # CHANGELOG — Operação do projeto
 
 ## 2026-12-03 — Posicionamento editorial ampliado (D-008)
-- O fundador aprovou ampliar o posicionamento para a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, mantendo 2e e neurodivergências como foco.
+- O fundador aprovou e revisou a ampliação do posicionamento para a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, mantendo 2e e neurodivergências como foco.
 - Ciência permanece como fundamento metodológico; tecnologia, UX e acessibilidade passam a ser frentes editoriais e de investigação.
 - Limites clínicos explícitos: sem diagnóstico, avaliação clínica individual, prescrição ou tratamento; não declarar eficácia clínica sem evidência apropriada.
-- Implementação documental isolada no PR #34, branch `docs/editorial-positioning-2026-12-03`.
-- Revisão técnica interna realizada; missão e hierarquia do protocolo mestre refinadas para consistência.
-- Revisão humana do fundador e autorização para integração permanecem pendentes. Nenhuma alteração do site, artigo, categoria ou publicação em produção está incluída nesta etapa.
+- Implementação documental em PR #34, branch `docs/editorial-positioning-2026-12-03`, integrada à `main` em 2026-12-03 pelo squash commit `896ebdcc800c0245274510f23d5e6104d01c04f3`.
+- Revisão técnica interna e build de PR #34 concluídos com sucesso (workflow #291).
+- Nenhuma alteração de código do site, artigo, categoria, página pública ou conteúdo editorial publicado foi incluída nesta integração.
+- Build de `main` após a integração iniciado no workflow #292; resultado ainda pendente no momento deste registro.
 
 ## 2026-12-02 — Privacidade do contato institucional
 - Removido o endereço de e-mail pessoal da página Sobre; o único contato público exibido é 2exlab.br@gmail.com.
 - Alteração isolada em `src/pages/sobre/index.astro`; apresentação editorial, Pix e demais conteúdos preservados.
 - Implementação em branch `fix/email-contato-publico`, aguardando validação automatizada e revisão antes da integração.
 
-Este arquivo registra mudanças relevantes de processo, arquitetura e documentação. Mudanças de código do site devem continuar seguindo o histórico de commits.
+Este arquivo registra mudanças relevantes de processo, arquitetura e conteúdo. Mudanças de código do site devem continuar seguindo o histórico de commits.
 
 ## 2026-12-02 — Sistema operacional de agentes integrado
 - Criados MASTER_PROMPT.md e AGENTS.md.
