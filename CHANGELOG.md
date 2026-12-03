@@ -1,3 +1,9 @@
+## 2026-12-03 — Proposta técnica para evolução da esteira científica (D-011)
+- Preparada proposta documental em `docs/scientific-dossier-pipeline-plan.md`, baseada na inspeção dos adaptadores OpenAlex/Crossref, do workflow de descoberta e do gerador atual de dossiês.
+- Define fases para normalização/proveniência, integração complementar de PubMed e Europe PMC, deduplicação, dossiê enriquecido e pacote editorial único por pauta/episódio.
+- Registra a divergência sobre abstracts/textos integrais e recomenda, provisoriamente, metadados, links e licenças verificadas sem copiar conteúdo até decisão explícita do fundador.
+- PR #44 aberto para revisão. Proposta não altera código, workflows, conteúdo público ou política editorial; implementação permanece pendente.
+
 ## 2026-12-03 — Auditoria da automação científica e correções A–C (D-011)
 - Consolidado o estado da esteira existente: descoberta primária via OpenAlex, enriquecimento/corroboração via Crossref, seleção editorial e geração de dossiês; não foram duplicados componentes.
 - Correções A–C integradas pelo PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`): isolamento de falhas OpenAlex por tópico, correção do User-Agent para o repositório oficial e seleção opcional de estudos por DOI no workflow manual.
