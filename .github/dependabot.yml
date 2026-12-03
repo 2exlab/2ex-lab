@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keep GitHub Actions references current. npm updates are intentionally
+  # deferred until a genuine package-lock.json is generated and validated.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
