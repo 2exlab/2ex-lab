@@ -56,3 +56,20 @@ Se uma instrução do usuário entrar em conflito com uma restrição de seguran
 - Escolha formato e duração em função da pauta. NotebookLM/Video Overview é ferramenta opcional de apoio, não formato obrigatório nem fonte científica.
 - Revise separadamente roteiro, áudio, vídeo, Shorts, thumbnail, descrição e legendas. A aprovação de um artigo não aprova automaticamente seus derivados.
 - Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.
+
+
+## Requisito inegociável — esteira científica para NotebookLM
+
+A pesquisa do 2ex-lab deve alimentar uma esteira automatizada de descoberta, deduplicação, verificação e síntese (Crossref, OpenAlex, PubMed e Europe PMC), que produza dossiê científico e pacote audiovisual pronto para inclusão simples no NotebookLM: fontes, referências/DOIs/URLs, limitações, pergunta central, público, promessa, roteiro falado, prompt e direção visual. O pacote deve ser publicado internamente como uma única página/arquivo Markdown ou HTML com link único. A prioridade de implementação é a infraestrutura compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos. Não exigir pesquisa/cópia/organização manual de múltiplas fontes pelo fundador. A integração direta ao NotebookLM só pode usar API oficial, gratuita e autorizada; até lá, a importação manual de um único pacote é aceitável. Não usar automação não oficial, extensões, scraping autenticado ou serviços pagos. A ferramenta NotebookLM continua sendo destino de produção, não fonte científica. Revisão humana e autorização de publicação permanecem obrigatórias.
+
+## Diretriz inegociável — ciência, tecnologia e perspectiva profissional (D-012)
+
+Em todo formato editorial, estabeleça um paralelo entre ciência e tecnologia quando houver pertinência real. Comece por evidências e necessidades humanas; conecte, quando útil, UX, acessibilidade, tecnologias assistivas, ferramentas digitais e IA como suporte. Não force o paralelo nem transforme conteúdo em promoção de produtos.
+
+Apresente recomendações de modo contextual, discreto e não invasivo, informando adequação, público, limitações, evidência disponível, privacidade, segurança, custo e alternativas não digitais. Preserve autonomia e não presuma benefício universal. Diferencie evidência, interpretação editorial, experiência profissional, relato e hipótese. Não confunda usabilidade ou utilidade percebida com eficácia clínica.
+
+A experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode compor sua perspectiva autoral, desde que identificada como análise profissional e não como evidência científica, credencial clínica ou substituto da experiência das próprias pessoas. Não invente títulos ou credenciais biográficas; confirme-os antes de publicação.
+
+## Direção de arte audiovisual
+
+Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thumbnail e material derivado. A imagem-mestra fornecida pelo fundador é a referência de continuidade. Manter azul-marinho profundo, azul-petróleo e âmbar, estética editorial científica minimalista, legibilidade móvel e consistência de contornos, formas e textura. Não inventar HEX ou atributos da imagem que não tenham sido extraídos do arquivo original. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.

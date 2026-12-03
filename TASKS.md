@@ -4,6 +4,16 @@
 
 ## Próximas ações
 
+### P0 — Esteira científica integrada ao NotebookLM (D-011)
+- [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
+- [ ] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes.
+- [ ] Projetar/implementar a geração automatizada de dossiês científicos rastreáveis e pacotes editoriais por episódio.
+- [ ] Gerar página/arquivo Markdown ou HTML por episódio, com um único link e todas as fontes, DOIs, URLs, resumos, textos integrais OA disponíveis, limitações, roteiro e instruções de produção.
+- [ ] Validar a inclusão de um único pacote no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
+- [ ] Garantir que o mesmo dossiê alimente artigo e vídeo, sem pesquisa manual repetida e sem exigir que o fundador organize várias fontes.
+- [ ] Manter revisão humana e autorização explícita antes de qualquer publicação.
+
+
 ### P0 — Posicionamento editorial D-008
 - [x] Aprovação do fundador para ampliar o posicionamento à interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana.
 - [x] Atualizar protocolo mestre, contexto, instruções de agentes e políticas editoriais em PR isolado (#34).
@@ -84,3 +94,28 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Revisar roteiro, peça audiovisual, legendas, thumbnail e descrição; registrar revisão humana.
 - [ ] Obter autorização explícita do fundador antes de publicar ou agendar o episódio no YouTube.
 - [ ] Avaliar esforço, qualidade e dados disponíveis após o primeiro episódio antes de derivar Shorts ou iniciar podcast/Spotify.
+
+### P0 — Aplicação editorial do princípio ciência ↔ tecnologia (D-012)
+
+- [x] Registrar como diretriz permanente o paralelo entre ciência e tecnologia quando pertinente, com recomendações não invasivas e centradas nas pessoas.
+- [x] Delimitar a perspectiva profissional do fundador em UX, gestão de sistemas e tecnologia, separando-a de evidência científica e autoridade clínica.
+- [ ] Aplicar a diretriz ao próximo ciclo editorial (artigos e audiovisual), com revisão de evidências, limitações, acessibilidade, privacidade, custos e alternativas não digitais.
+- [ ] Revisar páginas institucionais e modelos editoriais para incorporar a perspectiva profissional apenas onde agregue valor, sem alterar conteúdo público sem revisão e autorização.
+
+### P1 — Episódio 01 audiovisual: direção de arte e correção final
+
+- [x] Definir a direção de arte-base: azul-marinho profundo, azul-petróleo, âmbar; estética editorial científica minimalista e sofisticada; continuidade visual baseada na imagem-mestra do fundador.
+- [x] Registrar regras de consistência visual e acessibilidade em docs/audiovisual-editorial.md.
+- [x] Registrar o estado de continuidade conhecido da versão de trabalho (2min19s, 1920×1080, narração em português; registro histórico, artefato não revalidado neste ambiente) em docs/video-ep01-production.md.
+- [ ] Reinspecionar o arquivo MP4 atual e substituir o B-roll inadequado no trecho aproximado 01:01–01:13 por diagrama conceitual fiel ao tema 2e.
+- [x] Confirmar a fonte e o contexto dos percentuais 60% e 7%: Maki et al. (2026), proporção de estudos revisados, não prevalência populacional. Sincronização final de fala/imagem/legenda permanece pendente.
+- [ ] Extrair códigos HEX e características exatas de traço, geometria, textura e tipografia da imagem-mestra quando o arquivo estiver disponível no pacote de produção.
+- [ ] Revisar novamente vídeo completo, áudio, legendas, créditos, descrição e thumbnail; registrar revisão humana.
+- [ ] Obter aprovação explícita do fundador antes de publicar/agendar no YouTube.
+
+### P1 — NotebookLM: Episódio 01
+- [x] Consolidar em um único pacote Markdown a pauta, dossiê de evidências, roteiro falado inicial, direção de arte e prompt do Video Overview: docs/notebooklm-ep01-source-pack.md.
+- [x] Incluir quatro revisões científicas com DOI/URLs e limites de generalização; contextualizar os percentuais 60% e 7% como proporções de estudos da revisão de Maki et al. (2026).
+- [ ] Fundador importar as quatro fontes científicas e o pacote editorial no notebook 2ex-lab | Produção YouTube.
+- [ ] Gerar Video Overview no NotebookLM e trazer o resultado para revisão de conteúdo, imagens, áudio e legendas.
+- [ ] Corrigir discrepâncias e obter aprovação explícita antes de qualquer publicação.

@@ -51,6 +51,15 @@ Este arquivo registra decisões duradouras e sua justificativa. Não substitui a
 - **Princípio orientador:** “A ciência fundamenta. A tecnologia possibilita. A experiência humana orienta.”
 - **Consequência:** atualizar MASTER_PROMPT, AGENTS, PROJECT_CONTEXT e políticas editoriais; não alterar automaticamente categorias, identidade visual, artigos ou páginas públicas nesta etapa.
 
+### D-011 — Esteira científica integrada ao NotebookLM
+- **Estado:** aprovada pelo fundador em 2026-12-03; requisito operacional inegociável, com implementação técnica pendente.
+- **Decisão:** conectar o fluxo de descoberta e curadoria científica do 2ex-lab à preparação de conteúdo para NotebookLM por meio de uma esteira automatizada. A esteira deve descobrir literatura em Crossref, OpenAlex, PubMed e Europe PMC; selecionar e deduplicar resultados; verificar metadados, fontes e acesso aberto; gerar dossiê científico rastreável; e preparar roteiro, prompt, fontes, referências, limitações e direção visual adaptados ao formato audiovisual.
+- **Entrega ao NotebookLM:** disponibilizar um pacote por episódio em uma única página/link Markdown ou HTML para reduzir a inclusão a uma única ação manual quando a conta pessoal não oferecer API oficial adequada. Não presumir sincronização automática do site nem exigir que o fundador copie e organize fontes individualmente.
+- **Integração:** somente API oficial, gratuita e autorizada poderá automatizar a inclusão direta no NotebookLM. Não usar robôs, extensões, APIs não oficiais ou serviços pagos.
+- **Prioridade técnica:** construir primeiro a esteira compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos; em seguida, o adaptador/pacote NotebookLM.
+- **Limites:** NotebookLM é ferramenta de produção, não fonte de autoridade científica. Checagem das fontes, revisão humana de cada formato e autorização explícita antes de publicar continuam obrigatórias. Investimento financeiro permanece R$ 0.
+- **Referências:** `docs/editorial-multiformat-pipeline.md`, `docs/audiovisual-editorial.md` e tarefas P0 em `TASKS.md`.
+
 ## Como registrar novas decisões
 
 Adicione identificador sequencial, data, estado (proposta, aprovada, substituída), decisão, justificativa, consequências e links para alterações relacionadas. Não reescreva silenciosamente decisões históricas; registre quando forem substituídas.
@@ -75,3 +84,22 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Revisão/publicação:** cada peça (roteiro, áudio, vídeo, Short, thumbnail, descrição e legendas) exige revisão humana apropriada. Nenhuma publicação ou programação sem autorização explícita do fundador.
 - **Sequenciamento:** validar um episódio principal antes de escalar Shorts, podcast/Spotify ou novas plataformas. A pauta do primeiro episódio será escolhida após triagem e pesquisa, não presumida a partir de listas históricas.
 - **Referência normativa:** `docs/audiovisual-editorial.md` e `docs/editorial-multiformat-pipeline.md`.
+
+### D-012 — Paralelo permanente entre ciência e tecnologia e perspectiva profissional do fundador
+
+- **Data:** 2026-12-03.
+- **Estado:** aprovada pelo fundador; registrada nesta branch/PR para revisão humana antes da integração.
+- **Decisão:** em todo o projeto 2ex-lab, estabelecer um paralelo entre ciência e tecnologia sempre que houver pertinência real para a pauta e para necessidades humanas. A conexão não deve ser forçada nem deslocar o foco de 2e e demais neurodivergências.
+- **Aplicação:** usar UX, acessibilidade, interação humano-computador, tecnologias assistivas, ferramentas digitais e IA como suporte possível, sempre com análise contextual, não invasiva e orientada à autonomia das pessoas.
+- **Rigor:** separar evidência científica, interpretação editorial, experiência profissional, relatos, hipóteses e opinião. Avaliar adequação, população/contexto, limitações, privacidade, segurança, custos e alternativas não digitais. Não inferir eficácia clínica a partir de usabilidade, popularidade ou utilidade percebida.
+- **Lugar de fala profissional:** a experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode contribuir como perspectiva autoral aplicada, identificada com transparência e sem ser apresentada como evidência científica, credencial clínica ou representação universal das vivências neurodivergentes. Não inventar títulos ou credenciais biográficas; confirmar qualquer descrição pública.
+- **Princípio:** a ciência sustenta as afirmações; a experiência profissional ajuda a analisar soluções; as pessoas e suas necessidades orientam a aplicação.
+- **Abrangência:** artigos, vídeos, redes, análises de ferramentas, UX, acessibilidade, recomendações e comunicação institucional.
+
+### D-013 — Direção de arte audiovisual consistente
+- **Estado:** aprovada pelo fundador para registro operacional em 2026-12-03.
+- **Decisão:** adotar uma direção de arte única e consistente para imagens, cenas, thumbnails e materiais audiovisuais do 2ex-lab, tomando a imagem de referência enviada pelo fundador como matriz visual.
+- **Baseline confirmado:** estética editorial científica moderna, minimalista e sofisticada; azul-marinho profundo, azul-petróleo e âmbar; tipografia legível, composição arejada, infográficos verificáveis e tom acolhedor/adulto.
+- **Fidelidade:** detalhes técnicos da referência (HEX, traços, geometria, textura, proporções e tipografia) só serão fixados após inspeção do arquivo original; não inventar nem afirmar correspondência exata sem essa inspeção.
+- **Consequências:** usar um bloco-base de prompt e regras de continuidade em todos os quadros; evitar B-roll genérico, clichês sobre neurodivergência e mistura de estilos; manter acessibilidade e revisão humana.
+- **Referência:** seção 13 de docs/audiovisual-editorial.md e docs/video-ep01-production.md.

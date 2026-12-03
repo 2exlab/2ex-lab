@@ -78,3 +78,18 @@ Atualize este arquivo somente quando houver mudança duradoura no objetivo, arqu
 ## Produção audiovisual — diretriz vigente (2026-12-03)
 
 A produção audiovisual é uma frente editorial própria, submetida ao rigor científico e aos pilares D-008. Cada peça parte de pergunta central, público definido, promessa editorial honesta e dossiê de evidências; deve acrescentar valor narrativo e visual, sem ser mera leitura de artigo ou reação a tendências. Formato e duração são escolhidos caso a caso. A identidade deve ser moderna, minimalista e sofisticada, com infográficos verificáveis e acessibilidade planejada desde o roteiro. NotebookLM/Video Overview é opção de apoio, não padrão obrigatório nem fonte de autoridade. Primeiro validar um episódio principal; Shorts são derivados apenas quando autônomos; podcast/Spotify fica para etapa posterior. Toda peça exige revisão humana própria e autorização explícita antes de publicar/agendar. Investimento financeiro permanece zero. Norma detalhada: [docs/audiovisual-editorial.md](docs/audiovisual-editorial.md).
+
+
+## Requisito operacional vigente — pesquisa integrada ao NotebookLM (D-011)
+
+O 2ex-lab deve construir uma esteira automatizada de descoberta (Crossref, OpenAlex, PubMed, Europe PMC), seleção/deduplicação, verificação e geração de dossiês científicos. Para audiovisual, a mesma esteira deve produzir um pacote editorial por episódio — fontes, DOI/URLs, resumos, textos integrais OA disponíveis, limitações, pergunta central, público, promessa, roteiro, prompt e direção visual — em uma única página/link para inclusão simples no NotebookLM. A prioridade é construir primeiro a infraestrutura compartilhada de pesquisa e dossiês, reutilizável por artigos e vídeos. A inclusão direta no NotebookLM só pode usar API oficial, gratuita e autorizada; até lá, usar importação manual de um único pacote. Não exigir organização manual de múltiplas fontes pelo fundador. Sem custo, integrações não oficiais ou publicação automática; revisão humana e autorização explícita permanecem obrigatórias.
+
+## Princípio editorial permanente — paralelo ciência e tecnologia (D-012)
+
+Em todo o 2ex-lab, estabelecer um paralelo entre ciência e tecnologia sempre que for pertinente à pauta e às necessidades das pessoas — sem forçar conexões artificiais. A ciência e as evidências sustentam as afirmações; UX, acessibilidade, tecnologias assistivas, ferramentas digitais e IA entram como possibilidades de aplicação e suporte. Recomendações devem ser contextuais, discretas e não invasivas, com limites, riscos, privacidade, custos e alternativas não digitais explicitados. Não presumir benefício universal nem atribuir eficácia clínica sem evidência apropriada.
+
+A experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode ser apresentada como perspectiva profissional aplicada, claramente separada de evidência científica e de autoridade clínica. Não inventar credenciais nem falar em nome das pessoas neurodivergentes; a experiência humana deve orientar as perguntas e a avaliação.
+
+## Direção de arte audiovisual — baseline confirmado (2026-12-03)
+
+A identidade visual dos vídeos deve manter continuidade a partir da imagem-mestra enviada pelo fundador: estética editorial científica moderna, minimalista e sofisticada; paleta azul-marinho profundo, azul-petróleo e âmbar; tipografia limpa; composição arejada; infográficos verificáveis; tom acolhedor e adulto. A gramática exata de contornos, formas, textura, proporções e códigos HEX depende da inspeção do arquivo original e não deve ser inventada. Norma: seção 13 de docs/audiovisual-editorial.md.

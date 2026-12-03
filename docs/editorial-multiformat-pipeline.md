@@ -92,21 +92,31 @@ Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o arti
 
 Não copiar o artigo integralmente para voz ou vídeo. Não criar volume repetitivo de vídeos com a mesma estrutura superficial. Não omitir ressalvas essenciais ao encurtar o conteúdo.
 
-### 7. Uso do NotebookLM e ferramentas externas
+### 7. Esteira científica integrada ao NotebookLM — requisito inegociável (D-011)
 
-NotebookLM pode ser avaliado como ferramenta inicial de apoio à produção audiovisual, usando um artigo público já publicado e, quando necessário, fontes científicas primárias relacionadas. Video Overview é uma possibilidade a testar, não o formato obrigatório: a escolha deve decorrer da pergunta, do público e do valor audiovisual pretendido. Áudio/podcast e distribuição no Spotify permanecem para etapa posterior, após validar um episódio principal no YouTube. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis. Aplicar a diretriz completa em [docs/audiovisual-editorial.md](audiovisual-editorial.md).
+O NotebookLM é o destino de produção audiovisual, mas o trabalho de pesquisa, seleção, verificação, síntese e adaptação deve ser preparado pelo próprio pipeline do 2ex-lab. Não reduzir esta etapa a colar um prompt e pesquisar fontes manualmente.
 
-- Importar a URL de um artigo específico do site como fonte; a página inicial não substitui a seleção do artigo.
-- Não presumir que o NotebookLM sincronize automaticamente todos os artigos do site. A importação por URL é uma etapa manual até existir uma integração oficial, gratuita e validada.
-- Gerar o Video Overview em português, com estilo explicativo e identidade visual do 2ex-lab, quando essas opções estiverem disponíveis.
-- Não presumir disponibilidade, limites ou exportação ilimitada.
-- Não inserir dados pessoais ou materiais sob restrição de uso.
-- Conferir nomes, números, citações, pronúncia e afirmações geradas.
-- Revisar a mídia antes de publicar; a geração não substitui aprovação humana.
-- Não depender de integração não oficial, extensão ou API paga.
-- A API de notebooks, quando disponível, não deve ser tratada como API de geração de podcasts/vídeos.
+#### Fluxo obrigatório
 
-Se uma ferramenta gratuita exigir cartão, créditos pagos, assinatura ou apresentar risco de cobrança automática, não usar.
+1. **Descoberta:** consultar Crossref, OpenAlex, PubMed e Europe PMC, respeitando disponibilidade, limites e condições de uso.
+2. **Seleção e deduplicação:** agrupar registros equivalentes por DOI, PMID, PMCID, título normalizado e outros identificadores; priorizar relevância, qualidade metodológica, atualidade e acesso verificável.
+3. **Verificação:** confirmar título, autores, periódico, data, DOI/URL, tipo de publicação, estado de revisão por pares, população, método, resultados, limitações, financiamento/conflitos e disponibilidade de texto integral. Não inferir dados ausentes.
+4. **Dossiê científico:** organizar pergunta, método, população, resultados, limitações, o que se pode e não se pode concluir, referências completas e links persistentes. Distinguir evidência, interpretação e lacunas.
+5. **Adaptação audiovisual:** gerar público, promessa editorial, pergunta central, arco narrativo, roteiro falado autoral, instruções/prompt para NotebookLM, direção visual/storyboard, termos a pronunciar, dados que exigem visualização e ressalvas essenciais.
+6. **Pacote de episódio:** gerar uma única página ou arquivo Markdown/HTML com fontes selecionadas, resumos, DOI/URLs, textos integrais de acesso aberto quando legalmente disponíveis, dossiê, roteiro, prompt e direção visual. O pacote deve possuir um único link para reduzir a inclusão no NotebookLM a uma ação simples.
+7. **NotebookLM:** adicionar o pacote/link como fonte e produzir o Video Overview ou outro formato adequado, quando disponível. Não presumir que o NotebookLM sincronize o site ou aceite importação em lote.
+8. **Revisão:** verificar separadamente fidelidade científica, roteiro, narração, imagens, legendas, acessibilidade e metadados. Nenhuma publicação sem aprovação humana explícita.
+
+#### Arquitetura e limites de integração
+
+- Prioridade de implementação: esteira compartilhada de descoberta, deduplicação, verificação e geração de dossiês, reutilizável por artigos e vídeos; depois, adaptador de pacote por episódio para NotebookLM.
+- Componentes propostos a consolidar com o que já existe: `research-discovery`, `evidence-curation`, `video-dossier` e `github-actions`. Inspecionar a automação existente antes de criar componentes duplicados.
+- A saída deve ser versionável e rastreável no GitHub, com fontes, datas de consulta, estado editorial e histórico de revisão.
+- Para NotebookLM pessoal, a entrega por um único link/página é o caminho operacional previsto enquanto não houver API oficial adequada. A inclusão direta só pode ser automatizada por API oficial, gratuita e autorizada.
+- Não usar robôs de navegador, extensões, scraping autenticado, endpoints privados ou APIs não oficiais. Não depender de serviços pagos, cartões, billing ou créditos que violem a política de custo zero.
+- Não exigir que o fundador pesquise, copie, deduplique e organize manualmente cada fonte. Sua intervenção deve se concentrar na validação editorial e na revisão final.
+- NotebookLM é ferramenta de síntese/produção; nunca substitui as fontes científicas originais nem a verificação humana.
+- A esteira prepara materiais; não aprova nem publica artigos ou vídeos automaticamente.
 
 ### 8. Afiliados e monetização
 
@@ -206,3 +216,19 @@ Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qu
 ### Etapa futura: podcast e Spotify
 
 A distribuição em áudio e o Spotify ficam explicitamente fora do primeiro ciclo. Só retomar depois que o fluxo artigo → Video Overview → YouTube estiver validado, publicado e sustentável. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
+
+## Princípio transversal — ciência em diálogo com tecnologia (D-012)
+
+Em qualquer formato, pergunte se existe uma conexão pertinente entre a evidência científica e uma possibilidade tecnológica que ajude a responder a uma necessidade real. Se não houver conexão relevante, não a invente. Quando houver, contextualize UX, acessibilidade, tecnologias assistivas, ferramentas digitais ou IA como suporte possível — nunca como solução universal ou promoção.
+
+Toda análise ou recomendação deve:
+- identificar a necessidade e o público/contexto a que se refere;
+- dizer o que a evidência demonstra e o que ainda não demonstra;
+- distinguir usabilidade, utilidade percebida, eficácia técnica, impacto funcional e eficácia clínica;
+- informar limitações, riscos, privacidade, segurança, custo total e alternativas não digitais;
+- preservar autonomia, escolha e participação das pessoas;
+- separar explicitamente evidência, interpretação editorial, experiência profissional, relato, hipótese e opinião.
+
+A experiência do fundador em UX, gestão de sistemas e tecnologia pode enriquecer a análise de concepção, usabilidade, acessibilidade e adoção de soluções. Identificá-la como perspectiva profissional aplicada, sem apresentá-la como evidência científica ou autoridade clínica. Não inventar credenciais. A IA pode apoiar pesquisa, organização, comunicação e acessibilidade, com transparência e supervisão humana.
+
+O tom deve ser útil e não invasivo: indicar recursos quando forem pertinentes, explicar para quem podem servir e permitir que a pessoa decida, sem pressão comercial ou promessa exagerada.

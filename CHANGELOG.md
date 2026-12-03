@@ -1,3 +1,22 @@
+## 2026-12-03 — Pacote de produção NotebookLM do Episódio 01
+- Criado docs/notebooklm-ep01-source-pack.md com quatro revisões científicas, limites de evidência, síntese, roteiro falado inicial, direção de arte e prompt de Video Overview.
+- Os percentuais 60% e 7% foram enquadrados como proporções de estudos na revisão de Maki et al. (2026), não como prevalência de pessoas 2e.
+- O pacote é material de preparação; a importação no NotebookLM, geração, revisão humana e aprovação de publicação permanecem pendentes.
+- Nenhum vídeo foi gerado ou publicado nesta etapa.
+
+## 2026-12-03 — Direção de arte e continuidade do Episódio 01 (D-013)
+- Registrada a imagem-mestra enviada pelo fundador como referência de continuidade visual para audiovisual do 2ex-lab.
+- Formalizado baseline: azul-marinho profundo, azul-petróleo e âmbar; estética editorial científica minimalista e sofisticada; tipografia legível, composição arejada e infográficos verificáveis.
+- Acrescentadas regras para manter consistência de contornos, formas, textura, proporções, tom e acessibilidade entre cenas.
+- Criado pacote de produção do Episódio 01 com o estado conhecido da versão de trabalho e a correção pendente de B-roll no trecho aproximado 01:01–01:13.
+- Não foram alterados arquivos públicos do site, não foi feita publicação e não foi agendado conteúdo.
+
+## 2026-12-03 — Requisito inegociável: esteira científica → NotebookLM (D-011)
+- O fundador reafirmou o fluxo previamente acordado: descoberta em Crossref/OpenAlex/PubMed/Europe PMC, seleção/deduplicação, dossiê científico, roteiro/prompt/fontes/direção visual e pacote de link único para NotebookLM.
+- A prioridade é implementar primeiro a esteira compartilhada de descoberta científica e geração de dossiês, reutilizável em artigos e vídeos.
+- A inclusão direta no NotebookLM só poderá usar API oficial, gratuita e autorizada; até lá, um único pacote/link para importação manual é o limite operacional aceitável para a conta pessoal.
+- Requisito de menor fricção para o fundador; sem serviços pagos, integrações não oficiais ou publicação automática. Revisão humana e autorização de publicação permanecem obrigatórias.
+
 ## 2026-12-03 — Diretriz editorial audiovisual (D-010)
 - Registrada a produção audiovisual como frente editorial própria, integrada ao posicionamento D-008.
 - Criado `docs/audiovisual-editorial.md` com critérios de pauta, pesquisa, narrativa, linguagem visual, acessibilidade, ferramentas, custo zero, revisão humana e distribuição.
@@ -45,3 +64,10 @@
 - Build e validador automatizado do site no PR #30 concluíram com sucesso.
 - Removido `.github/workflows/preview.yml`, que apenas gerava artefatos de preview de PR; o workflow `build.yml` permanece executando testes e build.
 - Nenhuma alteração de CSS, conteúdo publicado ou configuração de produção foi feita nesta auditoria.
+
+## 2026-12-03 — Diretriz permanente ciência ↔ tecnologia e perspectiva profissional (D-012)
+
+- O fundador definiu como inegociável estabelecer paralelos entre ciência e tecnologia em todo o 2ex-lab quando pertinentes, com foco em acessibilidade, UX, tecnologias assistivas, ferramentas digitais e IA como suporte.
+- Recomendações devem ser contextuais, discretas e não invasivas; explicitar evidências, limites, riscos, privacidade, custo e alternativas não digitais.
+- A experiência profissional do fundador em UX, gestão de sistemas e tecnologia poderá aparecer como perspectiva aplicada, claramente distinta de evidência científica e autoridade clínica.
+- Registrada em MASTER_PROMPT, AGENTS, PROJECT_CONTEXT, DECISIONS, TASKS e fluxo editorial. Nenhuma publicação ou alteração pública foi autorizada por esta decisão.
