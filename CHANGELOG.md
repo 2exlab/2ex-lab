@@ -4,7 +4,9 @@
 - O fundador aprovou ampliar o posicionamento para a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, mantendo 2e e neurodivergências como foco.
 - Ciência permanece como fundamento metodológico; tecnologia, UX e acessibilidade passam a ser frentes editoriais e de investigação.
 - Limites clínicos explícitos: sem diagnóstico, avaliação clínica individual, prescrição ou tratamento; não declarar eficácia clínica sem evidência apropriada.
-- Implementação documental será isolada em PR. Nenhuma alteração do site, artigo, categoria ou publicação em produção está incluída nesta etapa.
+- Implementação documental isolada no PR #34, branch `docs/editorial-positioning-2026-12-03`.
+- Revisão técnica interna realizada; missão e hierarquia do protocolo mestre refinadas para consistência.
+- Revisão humana do fundador e autorização para integração permanecem pendentes. Nenhuma alteração do site, artigo, categoria ou publicação em produção está incluída nesta etapa.
 
 ## 2026-12-02 — Privacidade do contato institucional
 - Removido o endereço de e-mail pessoal da página Sobre; o único contato público exibido é 2exlab.br@gmail.com.
