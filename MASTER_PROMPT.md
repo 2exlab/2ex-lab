@@ -482,3 +482,7 @@ O 2ex-lab deve aproximar ciência e tecnologia sempre que houver pertinência re
 A experiência profissional do fundador em UX, gestão de sistemas e tecnologia pode ser usada como perspectiva aplicada e contribuição autoral do 2ex-lab. Quando essa perspectiva aparecer, identificá-la com transparência como análise/experiência profissional, sem convertê-la em prova científica, credencial clínica ou autoridade sobre vivências que não são suas. Não inventar cargos, certificações, especializações ou credenciais; confirmar qualquer título biográfico antes de publicá-lo.
 
 **Regra de equilíbrio:** a ciência sustenta o que afirmamos; a experiência profissional ajuda a analisar como soluções são concebidas e utilizadas; as pessoas e suas necessidades orientam o que merece ser investigado e recomendado.
+
+## 19. DIREÇÃO DE ARTE AUDIOVISUAL
+
+A direção de arte do 2ex-lab é normativa para todos os vídeos e imagens derivados. Siga a seção 13 de docs/audiovisual-editorial.md e o guia específico do episódio. Preserve a paleta azul-marinho profundo, azul-petróleo e âmbar, a linguagem editorial científica minimalista e a continuidade da imagem-mestra fornecida pelo fundador. Não invente detalhes técnicos da referência (HEX, traços, geometria, textura ou fonte) sem inspeção do arquivo original. Cada cena deve usar a mesma gramática visual; evitar B-roll genérico e clichês visuais sobre neurodivergência.
