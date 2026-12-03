@@ -4,6 +4,13 @@
 
 ## Próximas ações
 
+### P0 — Posicionamento editorial D-008
+- [x] Aprovação do fundador para ampliar o posicionamento à interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana.
+- [x] Atualizar protocolo mestre, contexto, instruções de agentes e políticas editoriais em PR isolado (#34).
+- [x] Revisão técnica interna: conferir escopo, limites clínicos, histórico decisório, arquivos alterados e relação com `main`.
+- [ ] Revisão humana do fundador e autorização explícita para integrar o PR #34.
+- [ ] Após integração autorizada, avaliar separadamente se categorias, navegação, páginas institucionais e pauta de conteúdo precisam de adaptação; nenhuma alteração pública está autorizada por esta decisão documental.
+
 ### P0 — Sistema de instruções e continuidade
 - [x] Criar MASTER_PROMPT.md e AGENTS.md.
 - [x] Criar PROJECT_CONTEXT.md, DECISIONS.md, TASKS.md e CHANGELOG.md.

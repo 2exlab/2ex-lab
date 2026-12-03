@@ -9,18 +9,24 @@
 - Branch principal verificada na criação desta documentação: `main`.
 - Site público informado pelo projeto: https://2exlab.github.io/
 - Idioma editorial principal: português brasileiro, com alcance e referências internacionais.
-- Missão: pesquisa, curadoria e divulgação científica sobre dupla excepcionalidade (2e), altas habilidades/superdotação e demais neurodivergências.
+- Missão: investigar e comunicar a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, com foco em dupla excepcionalidade (2e), altas habilidades/superdotação e demais neurodivergências.
 
-## Escopo editorial
+## Escopo editorial vigente — ciência, tecnologia e neurodiversidade
 
-O foco central é a literatura científica e as descobertas relevantes sobre:
-- Dupla excepcionalidade e interseções entre altas habilidades e neurodivergências.
-- Altas habilidades e superdotação.
-- Autismo, TDAH, dislexia e outras neurodivergências.
-- Cognição, funções executivas, processamento sensorial e neurociência.
-- Identificação, avaliação, educação, inclusão, saúde mental e vida adulta.
+O 2ex-lab investiga a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, com foco em dupla excepcionalidade (2e), altas habilidades/superdotação e demais neurodivergências.
 
-Tecnologias assistivas e IA são temas de apoio quando ajudam acessibilidade, aprendizagem, comunicação, autonomia, participação ou bem-estar; não substituem o foco científico.
+A cobertura inclui:
+- Evidências científicas, descobertas, cognição, funções executivas, processamento sensorial e neurociência.
+- UX, acessibilidade digital, interação humano-computador e design inclusivo.
+- Tecnologias assistivas, ferramentas digitais e IA aplicadas a necessidades relacionadas a comunicação, aprendizagem, organização, acesso à informação, autonomia e participação.
+- Pesquisa e avaliação crítica de tecnologias: usabilidade, adequação ao público, acessibilidade, eficácia técnica, impacto funcional, privacidade, segurança, custos, riscos e alternativas.
+- Contextos de educação, trabalho, vida adulta, inclusão e saúde, sem assumir atribuições clínicas.
+
+**Princípio editorial:** a ciência é o fundamento; tecnologia e UX são frentes de investigação e aplicação; a experiência humana orienta as perguntas e a avaliação.
+
+### Limites de atuação
+
+O projeto não é serviço clínico e não diagnostica, avalia clinicamente indivíduos, prescreve ou trata. Não substitui profissionais habilitados. Não declara eficácia clínica sem evidência adequada e específica. Distingue utilidade percebida, usabilidade, eficácia técnica, impacto funcional e eficácia clínica. Depoimentos e tendências podem orientar perguntas, mas não substituem evidências científicas.
 
 ## Arquitetura conhecida
 

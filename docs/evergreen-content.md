@@ -28,6 +28,19 @@ Sugerir uma ferramenta somente quando ela resolver uma necessidade descrita no t
 
 Não presumir que uma tecnologia sirva a todas as pessoas autistas, com TDAH, dislexia ou 2e. Usar linguagem condicional e centrada na pessoa: “pode ajudar algumas pessoas”, não “é ideal para todos”.
 
+## Avaliação de tecnologias e limites entre tecnologia e saúde
+
+Ao abordar uma ferramenta, aplicativo, dispositivo assistivo ou sistema de IA:
+
+- Começar por uma necessidade concreta e pelo contexto de uso, não pela novidade da ferramenta.
+- Identificar público estudado, cenário, acessibilidade, idioma, compatibilidade e barreiras de uso.
+- Separar satisfação/benefício percebido, usabilidade, desempenho técnico, impacto funcional e eficácia clínica.
+- Só atribuir efeitos clínicos quando houver estudos adequados, com população, comparador, desfecho e limitações explicitados.
+- Não transformar um estudo de usabilidade, um depoimento ou uma demonstração técnica em prova de benefício clínico.
+- Avaliar privacidade, segurança, dados coletados, riscos, custo total, dependência de internet e alternativas não digitais.
+- Não diagnosticar, prescrever, tratar ou oferecer avaliação clínica individual; orientar o leitor a profissionais habilitados quando a questão exigir cuidado clínico.
+- Considerar pessoas neurodivergentes como participantes e fontes de conhecimento sobre experiência, sem tratar relatos individuais como generalização populacional.
+
 ## SEO e GEO
 
 - Uma intenção de busca principal por artigo; subtópicos em linguagem natural.

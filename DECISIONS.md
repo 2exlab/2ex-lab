@@ -15,9 +15,11 @@ Este arquivo registra decisões duradouras e sua justificativa. Não substitui a
 - **Justificativa:** preservar rigor científico, responsabilidade editorial e confiança.
 - **Referência:** README.md e políticas editoriais.
 
-### D-003 — Ciência como eixo editorial
-- **Decisão:** priorizar pesquisas, artigos acadêmicos e descobertas sobre 2e e neurodivergências. IA e tecnologias assistivas entram como suporte contextual.
-- **Justificativa:** manter identidade e autoridade temática do 2ex-lab.
+### D-003 — Ciência como eixo editorial (substituída)
+- **Estado:** substituída pela D-008 em 2026-12-03.
+- **Decisão histórica:** priorizar pesquisas, artigos acadêmicos e descobertas sobre 2e e neurodivergências; IA e tecnologias assistivas entram como suporte contextual.
+- **Justificativa histórica:** manter identidade e autoridade temática do 2ex-lab.
+- **Nota:** a ciência permanece como fundamento metodológico na D-008, mas tecnologia, UX e acessibilidade passam a ser frentes editoriais explícitas.
 
 ### D-004 — Arquitetura simples e estática
 - **Decisão:** preservar a arquitetura documentada baseada em Astro, Markdown/MDX, GitHub Pages e GitHub Actions, salvo necessidade técnica demonstrável.
@@ -38,6 +40,16 @@ Este arquivo registra decisões duradouras e sua justificativa. Não substitui a
 - **Decisão:** manter um protocolo mestre e arquivos de contexto, decisões, tarefas e alterações no repositório.
 - **Justificativa:** facilitar continuidade entre sessões e ferramentas, reduzir repetição e preservar decisões.
 - **Implementação inicial:** branch `chore/agent-operating-system`; integrar à branch principal somente após revisão/validação.
+
+### D-008 — Ciência, tecnologia e neurodiversidade: posicionamento editorial ampliado
+- **Estado:** aprovada pelo fundador em 2026-12-03; implementação documental proposta em PR, ainda sujeita à revisão e integração.
+- **Decisão:** posicionar o 2ex-lab na interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, mantendo 2e e demais neurodivergências como foco temático.
+- **Fundamento:** a ciência e a qualidade das evidências continuam sendo a base de toda afirmação; tecnologia, UX, acessibilidade e interação humano-computador são frentes de investigação e aplicação, não apenas temas periféricos.
+- **Frentes:** pesquisa científica; UX e design inclusivo; tecnologias assistivas e ferramentas digitais; IA aplicada de forma contextual; investigação de usabilidade, acessibilidade, privacidade, segurança, custo, eficácia técnica e impacto funcional.
+- **Limites:** o projeto não diagnostica, avalia clinicamente indivíduos, prescreve ou trata, nem substitui profissionais habilitados. Não afirma eficácia clínica sem evidência apropriada. Deve distinguir utilidade percebida, usabilidade, eficácia técnica, impacto funcional e eficácia clínica.
+- **Experiência humana:** relatos e participação de pessoas neurodivergentes ajudam a formular perguntas e avaliar contexto, mas não substituem evidências científicas.
+- **Princípio orientador:** “A ciência fundamenta. A tecnologia possibilita. A experiência humana orienta.”
+- **Consequência:** atualizar MASTER_PROMPT, AGENTS, PROJECT_CONTEXT e políticas editoriais; não alterar automaticamente categorias, identidade visual, artigos ou páginas públicas nesta etapa.
 
 ## Como registrar novas decisões
 
