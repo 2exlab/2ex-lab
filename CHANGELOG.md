@@ -1,3 +1,9 @@
+## 2026-12-03 — Pacote de produção NotebookLM do Episódio 01
+- Criado docs/notebooklm-ep01-source-pack.md com quatro revisões científicas, limites de evidência, síntese, roteiro falado inicial, direção de arte e prompt de Video Overview.
+- Os percentuais 60% e 7% foram enquadrados como proporções de estudos na revisão de Maki et al. (2026), não como prevalência de pessoas 2e.
+- O pacote é material de preparação; a importação no NotebookLM, geração, revisão humana e aprovação de publicação permanecem pendentes.
+- Nenhum vídeo foi gerado ou publicado nesta etapa.
+
 ## 2026-12-03 — Direção de arte e continuidade do Episódio 01 (D-013)
 - Registrada a imagem-mestra enviada pelo fundador como referência de continuidade visual para audiovisual do 2ex-lab.
 - Formalizado baseline: azul-marinho profundo, azul-petróleo e âmbar; estética editorial científica minimalista e sofisticada; tipografia legível, composição arejada e infográficos verificáveis.
