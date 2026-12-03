@@ -17,7 +17,7 @@ Registro de continuidade recuperado das conversas de 2026-12-03 (não equivale a
 - Uma versão foi descrita como MP4, 1920×1080, 16:9, com duração aproximada de 2min19s.
 - Narração em português brasileiro, voz identificada no fluxo como Roberta.
 - Uma revisão anterior encontrou B-roll inadequado relacionado a adoção no intervalo aproximado 01:01–01:13; a segunda versão ainda apresentava o problema nesse trecho.
-- A revisão também exigiu contextualizar corretamente os percentuais mencionados (60% e 7%), sem apresentar números isolados ou generalizações.
+- Os percentuais 60% e 7% foram conferidos na revisão sistemática de Maki et al. (2026): 60% dos estudos incluídos discutiram o efeito de mascaramento, mas apenas 7% descreveram como seus procedimentos de identificação consideraram esse efeito. São proporções de estudos revisados, não prevalência de pessoas 2e. DOI: https://doi.org/10.1177/01623532261459140.
 - O fundador autorizou análise e renderização, mas publicação exige aprovação final explícita.
 
 **Limitação atual:** o arquivo MP4 e a imagem-mestra não estão anexados a este ambiente de trabalho. Portanto, não declarar a versão como corrigida, não alegar inspeção do vídeo e não afirmar extração precisa da referência visual.
@@ -51,3 +51,21 @@ Antes da renderização final, abrir a fonte primária associada a cada percentu
 ## Próxima ação segura
 
 Recuperar o MP4 de trabalho e a imagem-mestra no mesmo pacote de produção; corrigir apenas o trecho identificado e executar uma revisão integral, sem criar preview público ou publicar.
+
+## Dossiê de evidências — referências centrais verificadas
+
+1. **Maki, K. E., Dougé, M., DaVia Rubenstein, L., Ridgley, L. M., & DeShon, L. (2026).** Seeing Both Sides: A Systematic Review of Identification Methods for Twice-Exceptional Learners. Journal for the Education of the Gifted, 49(3), 246–273. DOI: https://doi.org/10.1177/01623532261459140. Resultado utilizável: 60% dos estudos discutiram mascaramento; 7% descreveram como os procedimentos de identificação o consideraram. Não converter esses percentuais em prevalência populacional.
+2. **Rizzo, L., Pinnelli, S., & Minnaert, A. (2025).** Twice-exceptional students: a systematic review to outline the distinctive characteristics through a multidimensional lens. Frontiers in Education, 10, 1696805. DOI: https://doi.org/10.3389/feduc.2025.1696805. A revisão incluiu 19 estudos empíricos publicados entre 2013 e janeiro de 2025; os autores destacam heterogeneidade e limitações da base empírica.
+3. **Ozturk, B., & Tan, S. (2025; edição 2026).** Identifying Twice-Exceptional Students: A Systematic Research Review. Journal of Advanced Academics, 37(2), 393–420. DOI: https://doi.org/10.1177/1932202X251387416. Revisão de 22 estudos sobre práticas de identificação; nenhum critério isolado é suficiente.
+4. **Kranz, A. E., Serry, T. A., & Snow, P. C. (2024).** Twice-exceptionality unmasked: A systematic narrative review of the literature on identifying dyslexia in the gifted child. Dyslexia, 30(1), e1763. DOI: https://doi.org/10.1002/dys.1763. Usar somente para discutir o recorte específico de altas habilidades com dislexia e compensação/mascaramento; não generalizar automaticamente para todos os perfis 2e.
+
+### Formulação segura para a narração dos percentuais
+
+“Em uma revisão sistemática sobre identificação de estudantes com dupla excepcionalidade, 60% dos estudos discutiam o mascaramento. Mas apenas 7% explicavam como seus próprios procedimentos de identificação levavam esse efeito em conta. Esses números descrevem os estudos analisados — não a proporção de pessoas 2e na população.”
+
+### Distinções conceituais obrigatórias
+
+- **Mascaramento:** uma dimensão pode tornar a outra menos visível no processo de observação ou identificação.
+- **Compensação:** recursos ou pontos fortes podem ajudar a contornar algumas dificuldades em determinadas tarefas ou contextos; isso não significa que a dificuldade desapareceu.
+- **Identificação tardia:** resultado possível de múltiplos fatores e barreiras; não é sinônimo automático de mascaramento.
+
