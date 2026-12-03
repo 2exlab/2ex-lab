@@ -7,6 +7,7 @@ scientific findings, infer results, or reproduce copyrighted abstracts/full text
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -127,7 +128,19 @@ def main() -> None:
         raise SystemExit("Discovery inbox not found. Run the literature discovery workflow first.")
     payload = json.loads(INBOX.read_text(encoding="utf-8"))
     records = payload.get("records", [])
-    selected = [r for r in records if r.get("editorial_status") == SELECTED_STATUS]
+    # Optional: DOIs passed by the workflow input, so the editor need not edit the inbox JSON.
+    requested = {
+        item.strip().lower().removeprefix("https://doi.org/")
+        for item in os.environ.get("SELECT_DOIS", "").split(",")
+        if item.strip()
+    }
+    known = {(r.get("doi") or "").lower() for r in records}
+    for missing in sorted(requested - known):
+        print(f"Warning: DOI not found in discovery inbox: {missing}")
+    selected = [
+        r for r in records
+        if r.get("editorial_status") == SELECTED_STATUS or (r.get("doi") or "").lower() in requested
+    ]
     if not selected:
         raise SystemExit(
             "No records selected. In data/discovery/inbox.json, change editorial_status "
