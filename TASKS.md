@@ -112,3 +112,10 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Extrair códigos HEX e características exatas de traço, geometria, textura e tipografia da imagem-mestra quando o arquivo estiver disponível no pacote de produção.
 - [ ] Revisar novamente vídeo completo, áudio, legendas, créditos, descrição e thumbnail; registrar revisão humana.
 - [ ] Obter aprovação explícita do fundador antes de publicar/agendar no YouTube.
+
+### P1 — NotebookLM: Episódio 01
+- [x] Consolidar em um único pacote Markdown a pauta, dossiê de evidências, roteiro falado inicial, direção de arte e prompt do Video Overview: docs/notebooklm-ep01-source-pack.md.
+- [x] Incluir quatro revisões científicas com DOI/URLs e limites de generalização; contextualizar os percentuais 60% e 7% como proporções de estudos da revisão de Maki et al. (2026).
+- [ ] Fundador importar as quatro fontes científicas e o pacote editorial no notebook 2ex-lab | Produção YouTube.
+- [ ] Gerar Video Overview no NotebookLM e trazer o resultado para revisão de conteúdo, imagens, áudio e legendas.
+- [ ] Corrigir discrepâncias e obter aprovação explícita antes de qualquer publicação.
