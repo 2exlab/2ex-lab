@@ -19,7 +19,7 @@ def get_json(url: str) -> dict:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2ex-lab)",
+            "User-Agent": "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2exlab.github.io)",
             "Accept": "application/json"
         }
     )
@@ -177,6 +177,7 @@ def main() -> None:
                 by_key[key] = record
 
     added = 0
+    openalex_errors = []
     for topic in config["topics"]:
         params = {
             "search": topic["query"],
@@ -186,7 +187,13 @@ def main() -> None:
             "select": "id,doi,title,publication_date,type,authorships,primary_location,best_oa_location,open_access,cited_by_count,is_retracted"
         }
         url = API + "?" + urllib.parse.urlencode(params)
-        payload = get_json(url)
+        try:
+            payload = get_json(url)
+        except Exception as error:
+            # Isolate failures per topic so one bad response does not discard the whole run.
+            openalex_errors.append(f"OpenAlex {topic['id']}: {error}")
+            print(f"OpenAlex lookup failed for {topic['id']}: {error}")
+            continue
         for work in payload.get("results", []):
             record = normalize(work, topic)
             # Defensive validation in addition to the API date filter.
@@ -215,6 +222,9 @@ def main() -> None:
                 by_key[record["openalex_id"]] = record
             added += 1
         time.sleep(0.15)
+
+    if openalex_errors and len(openalex_errors) == len(config["topics"]):
+        raise SystemExit("OpenAlex failed for every topic; inbox left unchanged.")
 
     crossref_matched_dois: set[str] = set()
     crossref_unmatched_ignored = 0
@@ -272,7 +282,7 @@ def main() -> None:
         "records_added_crossref": 0,
         "records_enriched_crossref": len(crossref_matched_dois),
         "crossref_unmatched_ignored": crossref_unmatched_ignored,
-        "source_warnings": crossref_errors,
+        "source_warnings": openalex_errors + crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }
