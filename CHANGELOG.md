@@ -1,3 +1,11 @@
+## 2026-12-03 — Baseline de segurança do repositório (D-009)
+- Preparada branch `security/github-native-baseline-2026-12-03` a partir de `main`.
+- Adicionados SECURITY.md e configuração semanal do Dependabot para GitHub Actions (limite de três PRs abertos).
+- Dependabot npm, `npm audit` e `npm ci` permanecem adiados: a `main` não contém package-lock.json; não será criado lockfile artificial.
+- Nenhuma configuração da conta GitHub foi alterada pelo agente; estado de recursos globais e do repositório permanece pendente de confirmação.
+- Nenhuma alteração no site, deploy, hospedagem ou serviço externo foi realizada nesta etapa.
+- PR e validação automatizada ainda pendentes.
+
 # CHANGELOG — Operação do projeto
 
 ## 2026-12-03 — Posicionamento editorial ampliado (D-008)
