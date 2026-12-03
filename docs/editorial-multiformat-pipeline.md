@@ -80,7 +80,7 @@ Para pautas de tendência, distinguir claramente a alegação viral da evidênci
 
 ### 6. Adaptação por formato
 
-Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o artigo principal quando pertinente.
+Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o artigo principal quando pertinente. Para audiovisual, aplicar integralmente os critérios de pergunta central, público, narrativa autoral, linguagem visual, acessibilidade e revisão em [docs/audiovisual-editorial.md](audiovisual-editorial.md).
 
 | Formato | Função | Adaptação |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Não copiar o artigo integralmente para voz ou vídeo. Não criar volume repetit
 
 ### 7. Uso do NotebookLM e ferramentas externas
 
-NotebookLM será a ferramenta inicial de produção audiovisual, usando como fonte um artigo público já publicado no 2ex-lab e, quando necessário, as fontes científicas primárias relacionadas. O primeiro formato será Video Overview para YouTube; áudio/podcast e slides ficam para uma etapa posterior. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis.
+NotebookLM pode ser avaliado como ferramenta inicial de apoio à produção audiovisual, usando um artigo público já publicado e, quando necessário, fontes científicas primárias relacionadas. Video Overview é uma possibilidade a testar, não o formato obrigatório: a escolha deve decorrer da pergunta, do público e do valor audiovisual pretendido. Áudio/podcast e distribuição no Spotify permanecem para etapa posterior, após validar um episódio principal no YouTube. O pacote de fontes deve priorizar artigos originais, revisões e materiais institucionais confiáveis. Aplicar a diretriz completa em [docs/audiovisual-editorial.md](audiovisual-editorial.md).
 
 - Importar a URL de um artigo específico do site como fonte; a página inicial não substitui a seleção do artigo.
 - Não presumir que o NotebookLM sincronize automaticamente todos os artigos do site. A importação por URL é uma etapa manual até existir uma integração oficial, gratuita e validada.
