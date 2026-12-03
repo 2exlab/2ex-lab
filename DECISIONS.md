@@ -42,7 +42,7 @@ Este arquivo registra decisões duradouras e sua justificativa. Não substitui a
 - **Implementação inicial:** branch `chore/agent-operating-system`; integrar à branch principal somente após revisão/validação.
 
 ### D-008 — Ciência, tecnologia e neurodiversidade: posicionamento editorial ampliado
-- **Estado:** aprovada pelo fundador em 2026-12-03; implementação documental proposta em PR, ainda sujeita à revisão e integração.
+- **Estado:** aprovada pelo fundador e integrada à `main` em 2026-12-03 pelo PR #34 (squash commit `896ebdcc800c0245274510f23d5e6104d01c04f3`). Build do PR #34 e build/deploy da `main` concluíram com sucesso.
 - **Decisão:** posicionar o 2ex-lab na interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, mantendo 2e e demais neurodivergências como foco temático.
 - **Fundamento:** a ciência e a qualidade das evidências continuam sendo a base de toda afirmação; tecnologia, UX, acessibilidade e interação humano-computador são frentes de investigação e aplicação, não apenas temas periféricos.
 - **Frentes:** pesquisa científica; UX e design inclusivo; tecnologias assistivas e ferramentas digitais; IA aplicada de forma contextual; investigação de usabilidade, acessibilidade, privacidade, segurança, custo, eficácia técnica e impacto funcional.
