@@ -9,7 +9,7 @@
 - Branch principal verificada na criação desta documentação: `main`.
 - Site público informado pelo projeto: https://2exlab.github.io/
 - Idioma editorial principal: português brasileiro, com alcance e referências internacionais.
-- Missão: pesquisa, curadoria e divulgação científica sobre dupla excepcionalidade (2e), altas habilidades/superdotação e demais neurodivergências.
+- Missão: investigar e comunicar a interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana, com foco em dupla excepcionalidade (2e), altas habilidades/superdotação e demais neurodivergências.
 
 ## Escopo editorial vigente — ciência, tecnologia e neurodiversidade
 
