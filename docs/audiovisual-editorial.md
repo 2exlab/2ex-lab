@@ -1,0 +1,141 @@
+# Diretriz editorial audiovisual — 2ex-lab
+
+## 1. Papel da produção audiovisual
+
+A produção audiovisual é uma frente editorial própria do 2ex-lab, integrada ao mesmo compromisso científico, mas não reduzida à leitura em voz alta, à apresentação de artigos ou à divulgação promocional do site.
+
+Cada vídeo deve oferecer uma experiência de compreensão que justifique o formato audiovisual: uma pergunta relevante, uma narrativa clara, exemplos cuidadosamente contextualizados e uma contribuição própria para o público. O vídeo deve manter ligação rastreável com as fontes e, quando existir, com o artigo aprofundado do site.
+
+A produção deve refletir o posicionamento D-008:
+
+> A ciência fundamenta. A tecnologia possibilita. A experiência humana orienta.
+
+## 2. Enquadramento editorial
+
+Cada produção deve:
+- Vincular-se explicitamente a um dos pilares editoriais vigentes: ciência e neurodiversidade; UX, acessibilidade e design inclusivo; tecnologia aplicada à neurodivergência; pesquisa, experimentação e inovação.
+- Partir de uma pergunta central que importe a pessoas 2e/neurodivergentes, familiares, educadores, pesquisadores ou profissionais interessados, definindo claramente o público prioritário.
+- Explicitar a promessa editorial: o que a pessoa compreenderá ao final e o que o vídeo não pretende responder.
+- Distinguir evidência científica, interpretação editorial, experiência pessoal, hipótese e tendência.
+- Evitar transformar o canal em sequência de resumos de artigos, notícias virais ou demonstrações de ferramentas.
+- Não escolher pautas apenas por potencial de alcance. Tendências são sinais de descoberta, nunca evidência.
+
+## 3. Pesquisa e integridade científica
+
+Antes do roteiro:
+1. Formular a pergunta e justificar sua relevância para o escopo 2ex-lab.
+2. Localizar fontes primárias e fontes de síntese confiáveis adequadas à pergunta.
+3. Registrar referências completas, DOI/URL, datas, tipo de estudo, população, método e limitações relevantes.
+4. Verificar afirmações, números, citações, nomes e contexto diretamente nas fontes.
+5. Separar o que a pesquisa demonstra, o que sugere, o que permanece incerto e o que não permite concluir.
+6. Identificar conflitos de interesse e financiamento quando informados.
+7. Preparar um dossiê de evidências antes de escrever a narrativa.
+
+A força da linguagem deve ser proporcional à força da evidência. Não transformar associação em causalidade, resultados preliminares em consenso ou desempenho técnico/usabilidade em eficácia clínica. Aplicam-se integralmente os limites clínicos da D-008 e a política em `docs/editorial-policy.md`.
+
+## 4. Arquitetura narrativa
+
+Todo vídeo principal deve ter, no mínimo:
+- **Pergunta central:** uma questão específica, não um tema amplo sem recorte.
+- **Gancho honesto:** apresentar a tensão, dúvida ou relevância sem clickbait nem exagero.
+- **Contexto:** definir termos e explicar por que a pergunta importa.
+- **Desenvolvimento:** organizar ideias em progressão lógica, com transições compreensíveis.
+- **Evidência:** apresentar achados, método e limites sem sobrecarregar a audiência com jargão.
+- **Implicações:** explicar o que muda na compreensão do tema e para quem isso pode ser relevante, sem prescrever condutas clínicas.
+- **Ressalvas:** tornar visíveis incertezas, limites e questões ainda abertas.
+- **Fechamento:** responder à pergunta inicial, sintetizar a contribuição e indicar fontes ou aprofundamento.
+
+O roteiro deve ser autoral e adequado à linguagem falada. Não copiar o artigo integralmente, não preencher duração artificialmente e não usar diálogos sintéticos que atribuam opiniões ou experiências inexistentes a pessoas reais.
+
+## 5. Linguagem visual e identidade
+
+Adotar linguagem visual moderna, minimalista, sofisticada e coerente com a identidade do 2ex-lab. A forma deve servir à compreensão, não competir com ela.
+
+Priorizar:
+- Diagramas, esquemas, linhas do tempo, comparações e infográficos quando ajudarem a explicar relações ou dados.
+- Uma ideia principal por cena ou unidade visual.
+- Tipografia legível, contraste suficiente, hierarquia consistente e composição limpa.
+- Gráficos com fonte, unidade, população, período e contexto identificáveis.
+- Imagens ilustrativas claramente distintas de imagens documentais ou evidências.
+- Consistência de títulos, cores, tipografia, assinatura e créditos entre episódios.
+
+Não inventar dados, gráficos, imagens de estudos ou citações. Não usar imagens decorativas que reforcem estereótipos sobre neurodivergência. Respeitar direitos autorais, licenças, privacidade e consentimento. Evitar estímulos visuais excessivos, cortes gratuitos, flashes e animações que prejudiquem conforto ou compreensão.
+
+## 6. Experiência audiovisual e formato
+
+O formato deve ser escolhido em função da pergunta, da audiência, da evidência e do valor explicativo. Não presumir que todo conteúdo deva ser podcast, conversa, apresentação de slides ou Video Overview.
+
+Avaliar, sem compromisso prévio:
+- vídeo narrado com infográficos;
+- explicação visual com apresentador ou voz;
+- conversa/entrevista, quando houver participantes reais e contribuição substantiva;
+- demonstração de tecnologia, quando o uso real for relevante e verificável;
+- Video Overview ou outros recursos assistidos por IA, como rascunho ou alternativa de produção, nunca como autoridade editorial.
+
+Não fixar duração por hábito. Usar apenas o tempo necessário para responder bem à pergunta. Um formato mais curto só é adequado se preservar contexto e ressalvas essenciais. Shorts devem tratar uma ideia completa, não funcionar apenas como teaser.
+
+## 7. Acessibilidade audiovisual
+
+Acessibilidade é requisito de produção, não acabamento opcional. Verificar:
+- legendas revisadas, sincronizadas e fiéis ao conteúdo;
+- identificação de falantes quando necessário;
+- texto em tela legível em dispositivos móveis e com tempo suficiente de leitura;
+- contraste e tamanho tipográfico adequados;
+- descrição verbal de informação visual essencial, para que a mensagem não dependa apenas da imagem;
+- ritmo de fala compreensível e pausas entre ideias;
+- ausência de flashes e movimentos desnecessários;
+- transcrição ou resumo textual acessível quando viável;
+- links e referências organizados na descrição.
+
+Não confiar cegamente em legendas automáticas, transcrições ou narração geradas por IA. Revisar nomes próprios, termos científicos, siglas, números e pontuação.
+
+## 8. Ferramentas, IA e custo
+
+- Preservar investimento financeiro zero e priorizar ferramentas gratuitas já disponíveis.
+- Antes de usar qualquer ferramenta, verificar limites gratuitos, exigência de cartão, créditos, condições de exportação, privacidade e risco de cobrança.
+- Não ativar assinaturas, APIs pagas, serviços externos ou integrações não oficiais sem autorização expressa.
+- IA pode auxiliar pesquisa, organização, storyboard, roteiro, imagens de apoio e edição; toda saída deve ser verificada.
+- Não inserir dados pessoais, material confidencial ou conteúdo sem direito de uso em ferramentas externas.
+- NotebookLM pode ser avaliado como ferramenta de apoio, mas Video Overview/Audio Overview não é formato obrigatório nem substitui roteiro, verificação das fontes e revisão humana.
+- Não assumir sincronização automática do site nem disponibilidade permanente de funcionalidades de ferramentas externas.
+
+## 9. Revisão humana e autorização de publicação
+
+Todo roteiro, narração, vídeo, Short, thumbnail e descrição deve passar por revisão humana antes de publicação. A revisão deve conferir separadamente:
+- fidelidade científica e correspondência entre fala, imagem e fonte;
+- clareza narrativa, precisão terminológica e ausência de extrapolações;
+- direitos de uso, privacidade, consentimento e créditos;
+- legendas, contraste, legibilidade e acessibilidade;
+- título, thumbnail e descrição sem clickbait ou promessa indevida;
+- links, referências, avisos e relação com o artigo do site.
+
+Registrar pessoa revisora, data e estado da peça. A aprovação de um artigo não aprova automaticamente o vídeo derivado: cada formato precisa de revisão própria. Nenhuma plataforma deve receber publicação ou agendamento sem autorização explícita do fundador.
+
+## 10. Distribuição e avaliação
+
+O YouTube é o canal prioritário do primeiro ciclo audiovisual. A distribuição deve ser sustentável e subordinada à qualidade, não a uma meta rígida de frequência.
+
+- Começar por um episódio principal bem pesquisado, roteirizado, acessível e revisado.
+- Derivar Shorts somente quando houver ideias autônomas que mantenham contexto e ressalvas.
+- Conectar vídeo, artigo e fontes de forma transparente, sem duplicação mecânica.
+- Adiar podcast/Spotify e novas plataformas até validar qualidade, esforço e sustentabilidade do fluxo principal.
+- Não criar contas, feeds, integrações ou previews públicos sem necessidade e autorização.
+
+Avaliar em conjunto: valor científico, valor audiovisual e valor humano. Quando houver dados gratuitos disponíveis, observar retenção, compreensão inferida por feedback, perguntas recorrentes, cliques para fontes e esforço real de produção. Visualizações isoladas não comprovam qualidade, utilidade ou impacto. Ajustar a frequência para baixo se houver sobrecarga ou queda de rigor.
+
+## 11. Portão mínimo de produção
+
+Antes de iniciar a geração/edição, o pacote deve conter:
+- pergunta central, público, pilar editorial e promessa;
+- dossiê científico verificado;
+- estrutura narrativa e roteiro;
+- plano visual/storyboard com fontes dos dados e imagens;
+- decisão justificada de formato e ferramenta;
+- plano de legendas e acessibilidade;
+- checklist de revisão humana.
+
+Antes de publicar, exigir revisão da peça final, metadados e autorização explícita. Se qualquer etapa essencial falhar, corrigir, adiar ou não publicar.
+
+## 12. Primeiro ciclo
+
+O primeiro ciclo deve validar um único episódio principal do início ao fim antes de ampliar a frequência ou derivar formatos. A pauta do Episódio 01 não está automaticamente definida por listas históricas: deve ser escolhida após triagem editorial e pesquisa atualizada. O processo começa pelo dossiê e pela pergunta central, não pela geração automática de áudio ou vídeo.
