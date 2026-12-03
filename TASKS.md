@@ -6,7 +6,7 @@
 
 ### P0 — Esteira científica integrada ao NotebookLM (D-011)
 - [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
-- [ ] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes.
+- [x] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes — auditoria de 03/12/2026 consolidada; correções A–C integradas no PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`). Limites e lacunas remanescentes registrados no CHANGELOG.
 - [ ] Projetar/implementar a geração automatizada de dossiês científicos rastreáveis e pacotes editoriais por episódio.
 - [ ] Gerar página/arquivo Markdown ou HTML por episódio, com um único link e todas as fontes, DOIs, URLs, resumos, textos integrais OA disponíveis, limitações, roteiro e instruções de produção.
 - [ ] Validar a inclusão de um único pacote no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
