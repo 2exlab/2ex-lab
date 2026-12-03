@@ -61,3 +61,15 @@
 
 ## Atualização
 Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, registre o resultado e o link/commit correspondente. Mantenha este quadro curto, sem duplicar o histórico detalhado do CHANGELOG.md.
+
+
+### P1 — Segurança e integridade da cadeia de desenvolvimento
+- [ ] Confirmar na conta e no repositório o estado de Dependency graph, Dependabot alerts, Dependabot security updates, secret scanning, push protection e CodeQL; a tela global compartilhada não comprova o estado do repositório.
+- [x] Confirmar ausência de SECURITY.md, dependabot.yml e package-lock.json na main.
+- [x] Preparar SECURITY.md com canal privado institucional e escopo proporcional à arquitetura estática.
+- [x] Configurar Dependabot semanal para GitHub Actions, com limite de três PRs abertos.
+- [ ] Gerar e validar package-lock.json genuíno antes de habilitar Dependabot npm, npm ci ou npm audit no CI.
+- [ ] Avaliar CodeQL sem duplicar eventual configuração padrão habilitada pelo GitHub.
+- [ ] Revisar permissões e referências das Actions em todos os workflows.
+- [ ] Validar configuração e integração por PR antes de qualquer merge.
+- [ ] Reavaliar antispam e verificação de arquivos caso o site passe a aceitar dados ou uploads de visitantes.
