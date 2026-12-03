@@ -4,6 +4,16 @@
 
 ## Próximas ações
 
+### P0 — Esteira científica integrada ao NotebookLM (D-011)
+- [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
+- [ ] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes.
+- [ ] Projetar/implementar a geração automatizada de dossiês científicos rastreáveis e pacotes editoriais por episódio.
+- [ ] Gerar página/arquivo Markdown ou HTML por episódio, com um único link e todas as fontes, DOIs, URLs, resumos, textos integrais OA disponíveis, limitações, roteiro e instruções de produção.
+- [ ] Validar a inclusão de um único pacote no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
+- [ ] Garantir que o mesmo dossiê alimente artigo e vídeo, sem pesquisa manual repetida e sem exigir que o fundador organize várias fontes.
+- [ ] Manter revisão humana e autorização explícita antes de qualquer publicação.
+
+
 ### P0 — Posicionamento editorial D-008
 - [x] Aprovação do fundador para ampliar o posicionamento à interseção entre ciência, tecnologia, saúde, acessibilidade e experiência humana.
 - [x] Atualizar protocolo mestre, contexto, instruções de agentes e políticas editoriais em PR isolado (#34).
