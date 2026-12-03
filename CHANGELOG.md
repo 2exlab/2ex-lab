@@ -1,3 +1,10 @@
+## 2026-12-03 — Direção de arte e continuidade do Episódio 01 (D-013)
+- Registrada a imagem-mestra enviada pelo fundador como referência de continuidade visual para audiovisual do 2ex-lab.
+- Formalizado baseline: azul-marinho profundo, azul-petróleo e âmbar; estética editorial científica minimalista e sofisticada; tipografia legível, composição arejada e infográficos verificáveis.
+- Acrescentadas regras para manter consistência de contornos, formas, textura, proporções, tom e acessibilidade entre cenas.
+- Criado pacote de produção do Episódio 01 com o estado conhecido da versão de trabalho e a correção pendente de B-roll no trecho aproximado 01:01–01:13.
+- Não foram alterados arquivos públicos do site, não foi feita publicação e não foi agendado conteúdo.
+
 ## 2026-12-03 — Requisito inegociável: esteira científica → NotebookLM (D-011)
 - O fundador reafirmou o fluxo previamente acordado: descoberta em Crossref/OpenAlex/PubMed/Europe PMC, seleção/deduplicação, dossiê científico, roteiro/prompt/fontes/direção visual e pacote de link único para NotebookLM.
 - A prioridade é implementar primeiro a esteira compartilhada de descoberta científica e geração de dossiês, reutilizável em artigos e vídeos.
