@@ -47,3 +47,12 @@ Este arquivo é o ponto de entrada operacional para agentes de IA e ferramentas 
 Ao concluir uma sessão, atualize TASKS.md e CHANGELOG.md se houver mudança relevante. Registre decisões duradouras em DECISIONS.md. Não duplique documentação nem marque como concluído algo que não foi verificado.
 
 Se uma instrução do usuário entrar em conflito com uma restrição de segurança, custo, privacidade ou integridade científica, explique o conflito e proponha a alternativa segura de menor fricção.
+
+## Produção audiovisual
+
+- Siga `docs/audiovisual-editorial.md` e `docs/editorial-multiformat-pipeline.md` para pautas, pesquisa, roteiro, linguagem visual, acessibilidade, ferramentas e distribuição audiovisual.
+- Trate vídeo como formato editorial com pergunta central, público, promessa, narrativa autoral e valor próprio; não como leitura de artigo nem adaptação mecânica de tendências.
+- Pesquise e verifique fontes antes de roteirizar ou gerar mídia. Diferencie evidência, interpretação, hipótese, experiência e tendência.
+- Escolha formato e duração em função da pauta. NotebookLM/Video Overview é ferramenta opcional de apoio, não formato obrigatório nem fonte científica.
+- Revise separadamente roteiro, áudio, vídeo, Shorts, thumbnail, descrição e legendas. A aprovação de um artigo não aprova automaticamente seus derivados.
+- Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.

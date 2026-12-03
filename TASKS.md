@@ -73,3 +73,14 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Revisar permissões e referências das Actions em todos os workflows.
 - [x] Validar configuração por PR: build do PR #36 concluído com sucesso (workflow #294); integração ainda depende da validação final.
 - [ ] Reavaliar antispam e verificação de arquivos caso o site passe a aceitar dados ou uploads de visitantes.
+
+
+### P2 — Diretriz e primeiro ciclo audiovisual (D-010)
+- [x] Registrar diretriz audiovisual integrada à D-008, com pesquisa, narrativa, linguagem visual, acessibilidade, ferramentas e revisão humana.
+- [ ] Escolher a pauta do Episódio 01 após triagem editorial e pesquisa científica atualizada.
+- [ ] Montar dossiê de evidências e definir pergunta central, público, promessa e arco narrativo.
+- [ ] Preparar roteiro autoral e plano visual/storyboard com fontes verificáveis.
+- [ ] Escolher formato e ferramenta após avaliar adequação, custo zero, privacidade e exportação; não presumir Video Overview como padrão.
+- [ ] Revisar roteiro, peça audiovisual, legendas, thumbnail e descrição; registrar revisão humana.
+- [ ] Obter autorização explícita do fundador antes de publicar ou agendar o episódio no YouTube.
+- [ ] Avaliar esforço, qualidade e dados disponíveis após o primeiro episódio antes de derivar Shorts ou iniciar podcast/Spotify.

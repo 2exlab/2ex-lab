@@ -1,3 +1,11 @@
+## 2026-12-03 — Diretriz editorial audiovisual (D-010)
+- Registrada a produção audiovisual como frente editorial própria, integrada ao posicionamento D-008.
+- Criado `docs/audiovisual-editorial.md` com critérios de pauta, pesquisa, narrativa, linguagem visual, acessibilidade, ferramentas, custo zero, revisão humana e distribuição.
+- Alinhados MASTER_PROMPT, AGENTS, PROJECT_CONTEXT, DECISIONS, TASKS e o fluxo editorial multiplataforma.
+- Formato e duração deixam de ser presumidos: NotebookLM/Video Overview é opção auxiliar, não padrão obrigatório.
+- Primeiro ciclo valida um episódio principal antes de ampliar para Shorts, podcast/Spotify ou outras plataformas. Nenhuma publicação sem autorização explícita.
+- Alterações documentais propostas em branch isolada; integração depende de revisão e validação.
+
 # CHANGELOG — Operação do projeto
 
 ## 2026-12-03 — Baseline de segurança do repositório (D-009)
