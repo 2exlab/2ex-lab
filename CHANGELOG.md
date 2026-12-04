@@ -1,3 +1,12 @@
+## 2026-12-04 — Primeira pauta 2e preparada para revisão (Fase E parcial)
+- Selecionado o estudo de Lesecq et al. (2026), DOI 10.1002/dys.70050, diretamente relacionado à identificação de transtornos específicos de aprendizagem em crianças com altas habilidades e dupla excepcionalidade.
+- Como a primeira publicação online ocorreu em 15/10/2026, fora da janela automatizada de 30 dias, foi incluído um backfill editorial manual de metadados no inbox (PR #53), com DOI/PMID/PMCID, links e proveniência.
+- Preparados dossiê metadata-only, pacote compartilhado artigo/vídeo e rascunho preliminar não publicável enquanto a leitura integral e avaliação crítica estiverem pendentes.
+- D-014 preservada: nenhum abstract/resumo ou texto integral foi copiado; acesso aberto não foi confundido com licença, que permanece não verificada.
+- Status de retratação, métodos, amostra, resultados, limitações, financiamento, conflitos e conclusão científica permanecem pendentes de verificação na publicação original.
+- Nenhuma página pública foi alterada; nenhum conteúdo foi publicado ou agendado. PR #53 está em draft e usa a branch de inbox do PR #52 como base.
+- A execução do workflow de Actions ainda não foi disparada pela integração; a preparação dos arquivos foi feita diretamente seguindo o contrato documentado dos geradores. Fase E permanece parcial.
+
 ## 2026-12-04 — Fases C/D: dossiês enriquecidos e pacote editorial integrado
 - Integradas pelo PR #50 (squash commit `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`) sobre a `main`, após aprovação dos testes científicos e do build do site.
 - Dossiês agora apresentam identificadores DOI/PMID/PMCID/OpenAlex, bases de origem, proveniência, estado de acesso/licença e conflitos bibliográficos; campos de leitura, métodos, resultados e limitações continuam reservados à consulta da publicação original.
