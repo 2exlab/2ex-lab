@@ -203,7 +203,7 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
   .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 25px; font-weight: 700; letter-spacing: .08em; }}
   .eyebrow span {{ padding: 0 10px; }}
   h1 {{ margin: 0; max-width: 100%; font-size: 76px; line-height: 1.05; letter-spacing: -.045em; font-weight: 700; overflow-wrap: anywhere; }}
-  .caption {{ margin: 78px 0 0; max-width: 100%; color: var(--ink-muted); font-size: 29px; line-height: 1.42; font-weight: 400; }}
+  .caption {{ margin: 78px 0 0; max-width: 100%; color: var(--ink); font-size: 29px; line-height: 1.42; font-weight: 400; }}
   .signature {{ position: absolute; left: 11%; right: 11%; bottom: 7%; margin: 0; color: var(--brand-accent); font-size: 19px; font-weight: 700; letter-spacing: .07em; }}
 </style>
 </head>
