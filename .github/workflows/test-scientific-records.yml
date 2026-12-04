@@ -1,0 +1,31 @@
+name: Scientific metadata contract tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/research_records.py"
+      - "tests/test_research_records.py"
+      - ".github/workflows/test-scientific-records.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/research_records.py"
+      - "tests/test_research_records.py"
+      - ".github/workflows/test-scientific-records.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline contract tests
+        run: python -m unittest discover -s tests -v
