@@ -17,8 +17,14 @@
 - [x] Implementar seleção editorial por DOI exato ou status humano `selected-for-synthesis`, sem seleção parcial quando houver DOI inválido/ausente.
 - [x] Enriquecer dossiês com DOI/PMID/PMCID/OpenAlex, proveniência, links, acesso/licença verificada e conflitos bibliográficos; preservar arquivos já editados e manter leitura, resultados e limitações como tarefas humanas.
 - [x] Implementar gerador de pacote editorial Markdown compartilhado por pauta, com metadados, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas distintas para artigo e vídeo; sem abstracts/textos integrais de terceiros (PR #50, integrado em 2026-12-04).
-- [ ] Executar a primeira geração de pacote com uma seleção real após o próximo inbox de descoberta e conferir links, proveniência e preservação de conteúdo protegido.
-- [ ] Validar a importação manual de um pacote real no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
+- [x] Executar descoberta real controlada: inbox de 229 registros (OpenAlex 142, PubMed 54, Europe PMC 65 retornados; sem warnings), run [#47248641894](https://github.com/2exlab/2exlab.github.io/actions/runs/47248641894). A pesquisa Lesecq (2026) ficou fora da janela de 30 dias e entrou por backfill editorial manual no PR #53; não foi apresentada como descoberta automática.
+- [x] Selecionar editorialmente a pesquisa Lesecq et al. (2026), DOI 10.1002/dys.70050, e revisar a amostra/dossiê e o pacote audiovisual.
+- [x] Executar o ponto de entrada real do gerador com os metadados selecionados de Lesecq; validar DOI/PMID/PMCID, proveniência, links, licença não verificada, conflito entre datas, ausência de conteúdo protegido e portões de publicação. Teste de integração aprovado na suíte de 39 testes e build do PR #60: [execução #47259879103](https://github.com/2exlab/2exlab.github.io/actions/runs/47259879103).
+- [x] Corrigir o gerador para preservar conflitos bibliográficos no pacote; o conflito entre publicação online (2026-10-15) e fascículo (2026-11) não pode desaparecer.
+- [x] Implementar o sincronizador local para a API oficial Gemini Notebook: envia apenas o pacote autoral e o artigo próprio do 2ex-lab; dry-run por padrão; sem token em GitHub Actions; D-014 preservada (PR #60).
+- [ ] Configurar OAuth local com uma conta Google pessoal e executar a primeira sincronização até as duas fontes ficarem ACTIVE. Parar se o Google Cloud solicitar cartão ou faturamento.
+- [ ] Gerar Video Overview pela interface do Gemini Notebook (a API ainda não gera artefatos) e revisar conteúdo, áudio, imagens e legendas.
+- [ ] Fazer revisão humana final do vídeo, thumbnail e descrição; obter autorização específica antes de publicar/agendar no YouTube.
 - [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
 - [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.
 

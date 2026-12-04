@@ -1,7 +1,7 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
-**Estado:** Fases A–D implementadas e integradas à `main` pelo PR #50; Fase E de validação operacional pendente. Não autoriza publicação de conteúdo científico.  
-**Baseline verificada:** `main` após integração das Fases C/D pelo PR #50: `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`.
+**Estado:** Fases A–D integradas; Fase E validada até geração de pacote e implementação da ingestão oficial no Gemini Notebook. Autenticação e primeira sincronização pessoal ainda pendentes. Não autoriza publicação de conteúdo científico ou audiovisual.  
+**Baseline verificada:** `main` após PR #60: `264cd019dafdbb97464d9ba6f1638c9140feca27`.
 
 ## 1. Objetivo
 
@@ -117,11 +117,15 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Incluir fontes, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas separadas para artigo e vídeo.
 - [x] Preservar D-014 e os portões independentes de revisão humana; não criar página pública, publicar ou agendar.
 
-**Fase E — validação operacional (parcialmente concluída)**
-- [x] Testes offline e build completo aprovados no PR #50.
-- [ ] Executar descoberta real controlada e selecionar uma pequena amostra por decisão editorial humana.
-- [ ] Gerar um pacote real e conferir links, proveniência, licenças e ausência de conteúdo protegido.
-- [ ] Revisar humanamente uma amostra de dossiês e o pacote; registrar qualidade, limites, custos (R$ 0), erros e esforço real antes de ampliar a agenda automática.
+**Fase E — validação operacional (pacote validado; ingestão pessoal pendente)**
+- [x] Executar descoberta real controlada: inbox de 229 registros, sem warnings, em [run #47248641894](https://github.com/2exlab/2exlab.github.io/actions/runs/47248641894). O estudo Lesecq (2026) ficou fora da janela de 30 dias e foi adicionado por backfill editorial manual no PR #53; não atribuir essa pauta à descoberta automática.
+- [x] Selecionar editorialmente uma amostra real: Lesecq et al. (2026), DOI 10.1002/dys.70050; metadados selecionados, dossiê e limites revisados.
+- [x] Executar o ponto de entrada real de `scripts/build_editorial_package.py` com os metadados selecionados; verificar DOI/PMID/PMCID, proveniência, links, licença não verificada, conflito de datas e ausência de conteúdo protegido.
+- [x] Corrigir o gerador para preservar conflitos bibliográficos em vez de omiti-los; a diferença entre publicação online (2026-10-15) e fascículo (2026-11) permanece visível.
+- [x] Integrar suíte offline ao build; 39 testes aprovados, incluindo geração real com fixture derivada do registro selecionado, em [execução #47259879103](https://github.com/2exlab/2exlab.github.io/actions/runs/47259879103).
+- [x] Revisar o pacote audiovisual e integrar o sincronizador oficial Gemini Notebook, com dry-run por padrão, OAuth local e D-014; PR #60.
+- [ ] Executar OAuth com conta Google pessoal e sincronizar o pacote autoral + artigo 2ex-lab até estado `ACTIVE`. Se for solicitado cartão/faturamento, interromper.
+- [ ] Gerar Video Overview na interface (não há endpoint de geração na API atual), revisar e registrar a saída.
 
 ## 6. Critérios de aceite
 
@@ -154,6 +158,6 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** Fase E — executar descoberta controlada, selecionar fontes editorialmente, gerar um pacote real, conferir links/proveniência e realizar revisão humana de uma amostra. O inbox ainda não está versionado na `main`; nenhuma pauta foi selecionada nesta implementação. A conclusão técnica das Fases A–D não autoriza publicação automática.
+**Próximo portão:** concluir a autenticação pessoal e a primeira sincronização Gemini Notebook. O inbox completo de descoberta continua em PR #52 (não integrado); a seleção Lesecq foi backfill manual em PR #53. A integração técnica não autoriza ingestão de fontes de terceiros, publicação automática ou publicação de vídeo.
 
 **Controle de revisão:** arquitetura/D-014 no PR #44; Fase A no PR #46; Fase B no PR #49; Fases C/D no PR #50.

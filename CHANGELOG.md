@@ -1,3 +1,13 @@
+## 2026-12-04 — Pacote audiovisual do estudo Lesecq e integração oficial com Gemini Notebook
+- PR #55 integrado (`d7655b6`): pacote interno de pré-produção para o artigo já publicado sobre Lesecq et al. (2026), com roteiro falado, dossiê autoral, storyboard, direção visual D-013, SEO/GEO, descrição, tags, thumbnail e checklist de acessibilidade.
+- PR #56 integrado (`d82f4ea`): gerador de pacotes passou a incluir estruturas próprias de YouTube (SEO/GEO, thumbnail, NotebookLM, direção visual e acessibilidade).
+- PR #58 integrado (`5d2e2b6`): o gerador preserva conflitos bibliográficos; CI passou a executar toda a suíte offline. O teste de integração chama o ponto de entrada real do gerador com os metadados selecionados de Lesecq e confirma proveniência, links, licença não verificada, datas conflitantes e ausência de conteúdo protegido.
+- PR #60 integrado (`264cd01`): sincronizador local para a API oficial Gemini Notebook, em Public Preview. Envia somente o pacote autoral e o artigo autoral do 2ex-lab; não ingere páginas Wiley/PubMed/PMC como fontes, preservando D-014.
+- Validação no PR #60: 39 testes offline aprovados; `py_compile`, Astro/TypeScript, build e validação de páginas/links internos aprovados em [execução #47259879103](https://github.com/2exlab/2exlab.github.io/actions/runs/47259879103).
+- A API Gemini Notebook é gratuita durante a Public Preview, mas exige conta Google pessoal, projeto Cloud e OAuth. A API ainda não gera Video Overview; essa etapa continua na interface.
+- Estado: pacote de pré-produção pronto e integração de ingestão implementada; a primeira autenticação e sincronização no notebook pessoal ainda dependem do responsável. Nenhum vídeo foi gerado, publicado ou agendado. Sem custos, sem Vercel, sem tokens no GitHub Actions.
+- PRs #57 e #59 foram encerrados como duplicados dos PRs consolidados #58 e #60.
+
 ## 2026-12-04 — Fases C/D: dossiês enriquecidos e pacote editorial integrado
 - Integradas pelo PR #50 (squash commit `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`) sobre a `main`, após aprovação dos testes científicos e do build do site.
 - Dossiês agora apresentam identificadores DOI/PMID/PMCID/OpenAlex, bases de origem, proveniência, estado de acesso/licença e conflitos bibliográficos; campos de leitura, métodos, resultados e limitações continuam reservados à consulta da publicação original.
