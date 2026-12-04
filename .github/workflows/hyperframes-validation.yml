@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/build_hyperframes_short.py"
+      - "scripts/render_hyperframes_short.sh"
       - "tests/test_hyperframes_short.py"
       - "docs/shorts/**"
       - "docs/brand-guidelines.md"
@@ -24,6 +25,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check local runner shell syntax
+        run: bash -n scripts/render_hyperframes_short.sh
 
       - name: Set up Python
         uses: actions/setup-python@v5
