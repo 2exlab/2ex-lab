@@ -1,3 +1,11 @@
+## 2026-12-04 — Fase A da integração científica implementada em branch isolada
+- Criado `scripts/research_records.py`: normalização de DOI/PMID/PMCID/OpenAlex ID, proveniência, fontes, estado de acesso/licença e deduplicação conservadora.
+- A normalização remove campos de abstracts/resumos e texto integral recursivamente; flags de acesso aberto não inferem licença.
+- Deduplicação usa identificadores como chaves prioritárias; fallback por título/ano exige sobreposição de autores e não pode contradizer identificadores existentes.
+- Estado editorial humano, notas e proveniência são preservados; conflitos bibliográficos são registrados em vez de sobrescritos silenciosamente.
+- Criados 10 testes offline e workflow CI dedicado, sem dependências externas ou consultas a APIs.
+- Próximo passo: aguardar CI do PR e revisar o resultado. Ainda não integrado aos adaptadores existentes nem publicado.
+
 ## 2026-12-03 — Aprovação da política conservadora de conteúdo científico (D-014)
 - O fundador aprovou armazenar apenas metadados bibliográficos, identificadores, links e informações de acesso/licença quando verificadas.
 - Fica vedado copiar, armazenar ou republicar abstracts/resumos de terceiros e textos integrais; acesso aberto/gratuito não equivale a licença de reprodução.
