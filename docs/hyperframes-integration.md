@@ -37,13 +37,14 @@ O adaptador não sintetiza voz. Sem arquivo de narração, a saída é uma prév
 
 ## HyperFrames
 
-Requisitos do render local: Node.js 22+, FFmpeg e navegador headless compatível. O CLI oficial pode ser chamado sem dependência no Astro:
+Requisitos do render local: Node.js >=22.19.0, FFmpeg/FFprobe e Chrome fixado pelo CLI. O CLI oficial pode ser chamado sem dependência no Astro:
 
-- npx hyperframes doctor
-- npx hyperframes preview
-- npx hyperframes lint
-- npx hyperframes check
-- npx hyperframes snapshot --at 0,3,8
+- export HYPERFRAMES_NO_TELEMETRY=1
+- npx --yes hyperframes@0.10.15 browser ensure
+- npx --yes hyperframes@0.10.15 doctor --json
+- npx --yes hyperframes@0.10.15 lint
+- npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions
+- npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
 - npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
 
 A documentação oficial informa que o projeto pode ser composto por um index.html com uma composição HTML, que o CLI verifica com lint/check e que renderiza MP4 localmente. Consultar a versão instalada com npx hyperframes --help; não fixar comandos/flags sem validar a versão usada.
@@ -54,8 +55,9 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Fundo brand-light #EFCD92.
 - Texto principal e legendas: ink #1D2321. O token ink-muted #555F59 tem contraste aproximado de 4,36:1 sobre brand-light, abaixo de 4,5:1 para texto comum; por isso não é usado nas legendas desta composição. brand-accent #1B5E41 tem contraste aproximado de 5,07:1.
 - Acento brand-accent #1B5E41.
-- Inter 700/400; o projeto usa Inter com fallback local.
+- Inter 700/400; display 86 px (8% da largura do quadro), body 22 px (2,03%), conforme Brand Kit v2.
 - Sem B-roll, imagens externas, textura ou ornamentos.
+- Assinatura posicionada a 18% da borda inferior para respeitar a faixa de interface do Shorts.
 - Animação tipográfica curta e discreta, sem cortes rápidos.
 
 O HTML usa Inter 400/700 e GSAP fornecidos pelo runtime HyperFrames, sem chamadas a Google Fonts, jsDelivr ou outros CDNs. Isso reduz dependências externas e torna o render menos sensível à rede. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"], conforme o contrato oficial; divergências causam espera de 45 s por cena e quadros estáticos.
@@ -82,7 +84,7 @@ O diretório de saída é ignorado pelo Git e não integra o site Astro.
 
 ## Validação pendente
 
-A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. A validação autoritativa do HyperFrames ainda depende de executar doctor, lint, check, snapshot e render em uma máquina com Node.js/FFmpeg, seguida de inspeção em tela móvel. Não declarar o vídeo concluído antes disso.
+A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. O workflow de CI executa doctor, lint, check de contraste/layout/safe areas/transições, snapshot e render em runner efêmero, sem enviar artefatos. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. Não declarar o vídeo concluído antes disso.
 
 ## CI sem preview público
 
