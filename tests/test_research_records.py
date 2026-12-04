@@ -30,7 +30,7 @@ class ScientificRecordTests(unittest.TestCase):
     def test_strips_abstract_and_full_text_recursively(self):
         record = normalize_record({
             "title": "Study",
-            "abstract": "protected abstract",
+            "abstract": "protected abstract",\n            "abstracts": ["protected abstract variant"],
             "abstract_inverted_index": {"word": [1]},
             "nested": {"fullText": "protected body", "keep": "metadata"},
         })
