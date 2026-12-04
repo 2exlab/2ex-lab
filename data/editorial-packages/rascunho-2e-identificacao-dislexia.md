@@ -1,46 +1,56 @@
 ---
-title: "Dupla excepcionalidade e dificuldades de aprendizagem: uma pesquisa para acompanhar"
+title: "Quando altas habilidades podem dificultar a identificação de dificuldades de aprendizagem?"
 slug: "dupla-excepcionalidade-identificacao-dificuldades-aprendizagem"
-status: preliminary-editorial-draft-not-for-publication
+status: editorial-review-required-not-published
 source_doi: "10.1002/dys.70050"
 ---
 
-# Dupla excepcionalidade e dificuldades de aprendizagem: uma pesquisa para acompanhar
+# Quando altas habilidades podem dificultar a identificação de dificuldades de aprendizagem?
 
-**Nota editorial preliminar — 2ex-lab**
+**Uma pesquisa publicada em 2026 investiga como critérios padronizados podem deixar passar dificuldades de leitura e escrita em crianças com dupla excepcionalidade. Os resultados são relevantes, mas ainda precisam de replicação e não estabelecem novas regras diagnósticas.**
 
-Uma pesquisa publicada em 2026 no periódico *Dyslexia* coloca em foco uma questão importante para a dupla excepcionalidade: como identificar transtornos específicos de aprendizagem em crianças que também apresentam altas habilidades?
+Uma criança pode apresentar altas habilidades e, ao mesmo tempo, ter dificuldades específicas de aprendizagem. Essa combinação — uma das configurações da dupla excepcionalidade (2e) — coloca um desafio para a avaliação: um desempenho que parece adequado quando comparado à média pode esconder uma dificuldade relevante em relação ao potencial e ao perfil daquela criança.
 
-O estudo de Laurent Lesecq e colaboradores compara três grupos descritos no próprio título da publicação: crianças duas vezes excepcionais, crianças com altas habilidades sem transtorno específico de aprendizagem e crianças com transtorno específico de aprendizagem sem altas habilidades.
+Um estudo de Laurent Lesecq e colaboradores, publicado no periódico *Dyslexia*, investigou essa questão em crianças com altas habilidades e transtornos específicos de aprendizagem (SLD), com foco em leitura e expressão escrita.
 
-A escolha dessa comparação é relevante para o debate sobre 2e porque lembra que potencial elevado e dificuldades específicas podem coexistir. Uma avaliação que observe apenas o desempenho global corre o risco de não descrever adequadamente todas as dimensões de um perfil individual. Essa é a questão editorial que justifica acompanhar o estudo — não uma conclusão que este rascunho atribui aos autores.
+## O que os pesquisadores fizeram
 
-## O que sabemos nesta etapa
+O estudo comparou 301 crianças, distribuídas em três grupos: crianças com altas habilidades sem SLD, crianças com altas habilidades e SLD (grupo 2e) e crianças com SLD sem altas habilidades. Os pesquisadores analisaram resultados de avaliações cognitivas e de linguagem utilizadas na França. Também testaram, por meio de árvores de classificação e regressão (CART), se limiares diferentes dos convencionais poderiam distinguir melhor os grupos.
 
-- **Publicação:** *Dyslexia*, volume 32, número 4, artigo e70050.
-- **Primeira publicação online:** 15 de outubro de 2026, segundo a editora.
-- **Autores:** Laurent Lesecq e colaboradores.
-- **DOI:** [10.1002/dys.70050](https://doi.org/10.1002/dys.70050).
-- **Registros:** [Editora Wiley](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/42878111/) · [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13670182/).
+A pergunta não era simplesmente se as crianças 2e tinham dificuldades. Era se os pontos de corte usados para a população geral conseguiam identificá-las com sensibilidade suficiente, sem classificar incorretamente crianças com altas habilidades que não apresentavam SLD.
 
-## O que ainda não podemos concluir
+## O que apareceu nos resultados
 
-A leitura integral da publicação, a conferência dos métodos e a análise das tabelas e figuras ainda não foram concluídas nesta etapa. Por isso, este texto não apresenta resultados numéricos, não afirma que os critérios atuais sejam inadequados e não recomenda alterações em procedimentos de avaliação.
+No grupo 2e, o limiar convencional — desempenho abaixo do 7º percentil — identificou 60,9% dos participantes com dificuldade na precisão da leitura de texto e 77,8% na precisão ortográfica.
 
-Também falta verificar diretamente na fonte original as limitações declaradas pelos autores, a composição e o recrutamento da amostra, os instrumentos utilizados, o financiamento, os conflitos de interesse e eventuais correções editoriais.
+Quando os pesquisadores aplicaram limiares exploratórios calculados pelo método CART, a sensibilidade aumentou para 97,7% na leitura de texto e 96,3% na ortografia. Esses ganhos vieram acompanhados de especificidades diferentes: 69,0% para leitura de texto e 88,6% para ortografia no grupo de crianças com altas habilidades sem SLD.
 
-A existência de um estudo diretamente relacionado à 2e é um ponto de partida para investigação, não uma resposta definitiva. Antes de qualquer conclusão, será necessário confrontar o que a pesquisa efetivamente encontrou com outras evidências e avaliar até onde seus resultados podem ser generalizados.
+Esses indicadores precisam ser lidos em conjunto. Sensibilidade mais alta pode ajudar a reduzir casos não identificados, mas a especificidade mostra que o limiar também pode classificar incorretamente parte de quem não apresenta a condição estudada. Os percentuais descrevem o desempenho dos critérios nesta amostra; não representam a chance de uma criança individual ter dislexia ou outro transtorno.
 
-## Por que acompanhar esta pesquisa
+## Por que o resultado exige cautela
 
-A dupla excepcionalidade exige que altas habilidades e necessidades de apoio sejam consideradas em conjunto. O interesse desta publicação está em investigar a identificação de dificuldades de aprendizagem nesse contexto específico. A contribuição real do estudo — e seus limites — só poderá ser descrita depois da leitura e avaliação crítica completas.
+A pesquisa foi conduzida na França e utilizou baterias de avaliação em francês. Os grupos não foram recrutados da mesma maneira e nem todas as crianças fizeram exatamente os mesmos testes. A compreensão leitora não foi avaliada. Os próprios autores apontam que o acesso a avaliações psicométricas pode favorecer famílias com mais recursos, criando possível viés socioeconômico.
 
-**Estado editorial:** rascunho preliminar. Não publicar ainda. A conclusão científica, a revisão das fontes complementares e a aprovação editorial permanecem pendentes.
+Há outro limite importante para a discussão de 2e: o estudo se concentrou em altas habilidades combinadas com transtornos específicos de aprendizagem. Ele não permite generalizar os resultados para todas as pessoas 2e, nem para combinações com autismo, TDAH ou outras condições que não foram o foco da amostra.
+
+Os autores defendem que os resultados precisam ser replicados. Portanto, os limiares exploratórios não devem ser tratados como novos critérios diagnósticos ou aplicados diretamente no Brasil.
+
+## O que podemos concluir — e o que ainda falta
+
+A contribuição mais importante do estudo é mostrar que critérios padronizados para a população geral podem não capturar adequadamente as dificuldades de algumas crianças com altas habilidades. Isso reforça a importância de avaliações que considerem o perfil completo, sem reduzir a pessoa a um único escore.
+
+Mas ainda não sabemos se os limiares encontrados se repetem em outras amostras, em outros idiomas ou com instrumentos utilizados no Brasil. Também são necessárias pesquisas que examinem o impacto funcional das dificuldades e a relação entre resultados de testes e necessidades de apoio no cotidiano.
+
+A pesquisa oferece uma hipótese relevante para investigação, não uma fórmula pronta. Reconhecer a dupla excepcionalidade exige atenção simultânea às potencialidades e às dificuldades — e evidências mais amplas antes de transformar resultados promissores em prática consolidada.
+
+## Referência
+
+Lesecq, L. et al. (2026). *Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC). A Comparison of Three Groups: Twice-Exceptional (TE) Children, GC Without SLD and Non-GC With SLD*. **Dyslexia, 32**(4), e70050. [https://doi.org/10.1002/dys.70050](https://doi.org/10.1002/dys.70050)
+
+**Leitura complementar da fonte original:** [Wiley Online Library](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/42878111/)
 
 ---
 
-**Referência**
+**Estado editorial:** rascunho avançado para revisão humana. A interpretação científica foi preparada a partir da leitura da fonte original, mas ainda falta conferência independente, comparação com outras pesquisas, verificação final de licença e revisão editorial. Não publicar antes desses passos.
 
-Lesecq, L. et al. (2026). *Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC). A Comparison of Three Groups: Twice-Exceptional (TE) Children, GC Without SLD and Non-GC With SLD*. **Dyslexia, 32**(4), e70050. https://doi.org/10.1002/dys.70050
-
-*Nota de direitos: este rascunho utiliza redação original e metadados bibliográficos. Não reproduz abstract/resumo ou texto integral de terceiros. Licença de reutilização da publicação não verificada.*
+*Nota de direitos: texto autoral e paráfrase. Nenhum abstract/resumo, texto integral, figura ou tabela de terceiros foi reproduzido. A página indica acesso aberto, mas a licença específica de reutilização permanece não verificada.*
