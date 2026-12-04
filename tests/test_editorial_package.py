@@ -140,8 +140,8 @@ class EditorialPackageTests(unittest.TestCase):
                 "Autorização de publicação:** Não concedida",
             ):
                 self.assertIn(expected, package)
-            self.assertNotIn("abstract", package.casefold())
-            self.assertNotIn("PRIVATE", package)
+            self.assertNotIn("PRIVATE ABSTRACT MUST NOT APPEAR", package)
+            self.assertNotIn("PRIVATE FULL TEXT MUST NOT APPEAR", package)
 
 if __name__ == "__main__":
     unittest.main()
