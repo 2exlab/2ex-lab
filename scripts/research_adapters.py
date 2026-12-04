@@ -6,6 +6,7 @@ resultType=lite; PubMed uses ESearch + ESummary and never EFetch.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 import re
 import time
 import urllib.error
@@ -25,10 +26,13 @@ NCBI_TOOL = "2exlab"
 NCBI_EMAIL = "2exlab.br@gmail.com"
 USER_AGENT = "2ex-lab-literature-discovery/1.0 (https://github.com/2exlab/2exlab.github.io)"
 RETRYABLE_STATUS = {408, 425, 429, 500, 502, 503, 504}
+_RESPONSE_CACHE: dict[str, dict] = {}
 
 
 def _get_json(url: str, timeout: int = 30, attempts: int = 3) -> dict:
-    """Fetch JSON with bounded retries; callers throttle between requests."""
+    """Fetch JSON with bounded retries and a per-run URL cache."""
+    if url in _RESPONSE_CACHE:
+        return deepcopy(_RESPONSE_CACHE[url])
     request = urllib.request.Request(
         url,
         headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
@@ -39,6 +43,7 @@ def _get_json(url: str, timeout: int = 30, attempts: int = 3) -> dict:
                 payload = json.load(response)
                 if not isinstance(payload, dict):
                     raise ValueError("Provider returned a non-object JSON response.")
+                _RESPONSE_CACHE[url] = deepcopy(payload)
                 return payload
         except urllib.error.HTTPError as error:
             if error.code not in RETRYABLE_STATUS or attempt == attempts - 1:
