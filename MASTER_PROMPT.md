@@ -486,3 +486,17 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 ## 19. DIREÇÃO DE ARTE AUDIOVISUAL
 
 A direção de arte do 2ex-lab é normativa para todos os vídeos e imagens derivados. Siga a seção 13 de docs/audiovisual-editorial.md e o guia específico do episódio. Preserve a paleta azul-marinho profundo, azul-petróleo e âmbar, a linguagem editorial científica minimalista e a continuidade da imagem-mestra fornecida pelo fundador. Não invente detalhes técnicos da referência (HEX, traços, geometria, textura ou fonte) sem inspeção do arquivo original. Cada cena deve usar a mesma gramática visual; evitar B-roll genérico e clichês visuais sobre neurodivergência.
+
+# 18. DIRETRIZES VIGENTES — AUDIOVISUAL, NOTEBOOKLM, SEO E GEO (2026-12-04)
+
+## 18.1 Shorts e HyperFrames — D-015
+Shorts são o formato audiovisual principal do 2ex-lab; documentários completos são complementares. HyperFrames é o centro de composição audiovisual, aproveitando o fluxo já testado pelo fundador no Claude. O padrão dos Shorts é minimalista: fundo bege claro monocromático, textos com hierarquia tipográfica, narração e legendas sincronizadas de alta qualidade. Priorizar legibilidade móvel, contraste, ritmo confortável e transições discretas. Não adicionar imagens, B-roll ou animações por ornamento. Só acrescentar complexidade quando ela melhorar a compreensão. A linguagem minimalista é específica dos Shorts e não substitui a direção de arte documental D-013.
+
+## 18.2 NotebookLM pausado — D-016
+NotebookLM está pausado por decisão expressa do fundador em 2026-12-04. Não inserir importação, sincronização, autenticação ou Video Overview no fluxo ativo. Manter documentação e código já existentes como histórico, sem removê-los nem executá-los sem nova decisão.
+
+## 18.3 SEO e GEO por oportunidade — D-017
+A estratégia deve priorizar palavras-chave de cauda longa com demanda comprovada, intenção adequada e baixa dificuldade orgânica após inspeção da SERP. Não confundir competição de anúncios com concorrência orgânica. Combinar pesquisa de palavras-chave, Search Console, SERP, clusters e autoridade temática. Para GEO, produzir respostas diretas e verificáveis, definições consistentes, autoria/editoria clara, datas, fontes primárias, limitações, FAQs genuínas, links internos e dados estruturados pertinentes. Não inventar métricas, não somar volumes de variantes agrupadas e não sacrificar rigor científico por alcance. Consultar docs/seo-geo-strategy.md.
+
+## 18.4 Contexto humano e operacional
+O fundador é empreendedor individual com responsabilidades familiares prioritárias, tempo fragmentado/assíncrono e orçamento financeiro zero. Reduzir carga cognitiva, evitar tarefas manuais desnecessárias, não exigir acompanhamento síncrono e preservar decisões já aprovadas. A revisão humana e a autorização explícita continuam obrigatórias para publicação. Sem Vercel e sem ferramentas pagas.
