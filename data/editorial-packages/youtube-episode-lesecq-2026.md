@@ -163,20 +163,27 @@ No 2ex-lab, ciência vem antes da promessa. Acompanhe o artigo e consulte as fon
 
 ## 6. NotebookLM — fontes e instrução de produção
 
-### Fontes a adicionar manualmente
+### Fontes a adicionar ao Gemini Notebook
 
-1. [Publicação original — Wiley, Lesecq et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050)
-2. [Registro PubMed — Lesecq et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/42878111/)
-3. [Registro PubMed Central — Lesecq et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13670182/)
-4. [Revisão original — Kranz et al. (2024)](https://onlinelibrary.wiley.com/doi/full/10.1002/dys.1763)
-5. [Registro PubMed — Kranz et al. (2024)](https://pubmed.ncbi.nlm.nih.gov/38232949/)
-6. Este pacote Markdown como guia editorial.
+1. **Este pacote Markdown** como fonte de texto, usando a API oficial Gemini Notebook.
+2. **Artigo autoral do 2ex-lab** como fonte web: https://2exlab.github.io/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e/
 
-**Importante:** os registros PubMed/PMC são pontos de verificação bibliográfica e acesso; não contam como estudos independentes adicionais. A inclusão de fontes originais por URL é manual no NotebookLM pessoal. Não automatizar por extensão, robô de navegador, endpoint privado ou API não oficial.
+Os links Wiley, PubMed, PubMed Central e da revisão de 2024 abaixo permanecem como referências bibliográficas clicáveis neste pacote. **Não os adicione como fontes independentes no NotebookLM nesta versão.** A ingestão de páginas de terceiros pode armazenar abstracts ou textos integrais, contrariando a leitura conservadora da D-014. Não enviar PDFs, suplementos, figuras, tabelas ou conteúdo de terceiros.
+
+A API oficial permite criar notebooks e adicionar fontes, mas está em Public Preview e exige conta Google pessoal, projeto Cloud e OAuth. O sincronizador local está em `scripts/sync_notebooklm.py`; não executa em GitHub Actions e não armazena tokens. A API ainda não gera Video Overview; essa etapa é feita na interface, depois da ingestão.
+
+**Referências para consulta externa (não importar como fontes nesta etapa):**
+- [Publicação original — Wiley, Lesecq et al. (2026)](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050)
+- [Registro PubMed — Lesecq et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/42878111/)
+- [Registro PubMed Central — Lesecq et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13670182/)
+- [Revisão original — Kranz et al. (2024)](https://onlinelibrary.wiley.com/doi/full/10.1002/dys.1763)
+- [Registro PubMed — Kranz et al. (2024)](https://pubmed.ncbi.nlm.nih.gov/38232949/)
+
+Os registros PubMed/PMC são pontos de verificação bibliográfica e acesso; não contam como estudos independentes adicionais.
 
 ### Prompt mestre para NotebookLM
 
-Produza um rascunho de Video Overview em português brasileiro para o canal 2ex-lab, usando exclusivamente as fontes adicionadas e este pacote editorial. O episódio deve explicar a pergunta científica investigada por Lesecq et al. (2026), o desenho comparativo de três grupos, o uso de avaliações cognitivas/de linguagem e a análise exploratória CART, e então explicitar as divergências internas da publicação e os limites de generalização.
+Produza um rascunho de Video Overview em português brasileiro para o canal 2ex-lab, usando exclusivamente este pacote editorial e o artigo autoral do 2ex-lab adicionados ao notebook. Os links de Wiley, PubMed, PMC e Kranz são referências bibliográficas externas, não fontes ingeridas nesta etapa; não alegue ter consultado diretamente seu conteúdo durante a geração. O episódio deve explicar a pergunta científica investigada por Lesecq et al. (2026), o desenho comparativo de três grupos, o uso de avaliações cognitivas/de linguagem e a análise exploratória CART, e então explicitar as divergências internas da publicação e os limites de generalização.
 
 Não apresente percentuais de sensibilidade/especificidade nem pontos de corte nesta versão. Não tente resolver a divergência escolhendo valores. Diga que o suplemento ainda não foi analisado e que a questão permanece pendente. Não transforme resultados exploratórios em protocolo diagnóstico, não sugira diagnóstico individual e não generalize o recorte de altas habilidades + SLD para todas as pessoas 2e.
 
