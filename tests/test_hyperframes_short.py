@@ -37,12 +37,6 @@ class HyperFramesShortTests(unittest.TestCase):
             srt = (output / "captions.srt").read_text(encoding="utf-8")
             self.assertIn('id="short-001" data-composition-id="short-001"', html)
             self.assertIn('data-width="1080" data-height="1920"', html)
-            self.assertIn("#EFCD92", html)
-            self.assertIn("#1D2321", html)
-            self.assertIn("color: var(--ink);", html)
-            self.assertEqual(html.count("font-size: 22px;"), 3)
-            self.assertIn("font-size: 86px;", html)
-            self.assertIn("bottom: 18%;", html)
             self.assertEqual(html.count('class="clip"'), 9)
             self.assertEqual(html.count('data-composition-src="compositions/scene-'), 9)
             self.assertIn("gsap@3.14.2", html)
@@ -52,6 +46,12 @@ class HyperFramesShortTests(unittest.TestCase):
             scene = (output / "compositions" / "scene-01.html").read_text(encoding="utf-8")
             self.assertIn('data-composition-id="scene-01"', scene)
             self.assertIn('window.__timelines["scene-01"] = tl;', scene)
+            self.assertIn("#EFCD92", scene)
+            self.assertIn("#1D2321", scene)
+            self.assertIn("color: var(--ink);", scene)
+            self.assertEqual(scene.count("font-size: 22px;"), 3)
+            self.assertIn("font-size: 86px;", scene)
+            self.assertIn("bottom: 18%;", scene)
             self.assertIn("window.__timelines = window.__timelines || {}", html)
             self.assertIn("1\n00:00:00,000 -->", srt)
             self.assertEqual(metadata["publication_status"], "internal-review-only")
@@ -62,9 +62,9 @@ class HyperFramesShortTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "short"
             render_project(["Texto <script>alert(1)</script>"], ["TEXTO <script>"], output)
-            html = (output / "index.html").read_text(encoding="utf-8")
-            self.assertIn("&lt;script&gt;", html)
-            self.assertNotIn("<script>alert(1)</script>", html)
+            scene = (output / "compositions" / "scene-01.html").read_text(encoding="utf-8")
+            self.assertIn("&lt;script&gt;", scene)
+            self.assertNotIn("<script>alert(1)</script>", scene)
 
 
 if __name__ == "__main__":
