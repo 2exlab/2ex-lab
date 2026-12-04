@@ -167,6 +167,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Documentar fluxo local, requisitos, comandos e limites em docs/hyperframes-integration.md.
 - [x] Criar workflow .github/workflows/hyperframes-validation.yml: usa CLI 0.10.15, Node 22.23.4, FFmpeg e Chrome fixado; desativa telemetria, executa lint/check/snapshot/render em runner efêmero e apaga o MP4 sem publicar artefato.
 - [x] Confirmar HyperFrames validation #30: doctor, lint, check de layout/contraste/safe areas/transições, snapshots e render concluídos. MP4 silencioso de 53,2 s, 1080×1920, verificado e removido do runner; nenhum artefato publicado.
+- [x] Criar scripts/render_hyperframes_short.sh para executar geração, dependências, lint/check, snapshots e render em um único comando local, mantendo o MP4 apenas na pasta ignorada pelo Git; CI valida a sintaxe Bash.
 - [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática não substitui revisão humana.
 - [x] Confirmar Build site #416 e repetição #418: 43 testes offline, Astro diagnostics, build e links internos aprovados.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
