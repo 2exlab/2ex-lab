@@ -6,6 +6,7 @@ resultType=lite; PubMed uses ESearch + ESummary and never EFetch.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -92,6 +93,29 @@ def _pubmed_query(topic: dict, since: str, today: str) -> str:
     )
 
 
+def _pubmed_date(value: object) -> str | None:
+    """Convert common PubMed summary dates to sortable ISO year/month/day values."""
+    raw = _text(value)
+    if not raw:
+        return None
+    match = re.match(r"^(\\d{4})(?:\\s+([A-Za-z]{3}))?(?:\\s+(\\d{1,2}))?", raw)
+    if not match:
+        return raw
+    year, month_name, day_value = match.groups()
+    months = {
+        "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+        "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+    }
+    if not month_name or month_name.title() not in months:
+        return year
+    month = months[month_name.title()]
+    try:
+        day = int(day_value) if day_value else 1
+        return datetime(int(year), month, day, tzinfo=timezone.utc).date().isoformat()
+    except ValueError:
+        return f"{year}-{month:02d}-01"
+
+
 def _pubmed_record(summary: dict, topic: dict, query: str, retrieved_at: str) -> dict | None:
     pmid = _text(summary.get("uid"))
     title = _text(summary.get("title"))
@@ -125,7 +149,7 @@ def _pubmed_record(summary: dict, topic: dict, query: str, retrieved_at: str) ->
         "pmcid": pmcid,
         "title": title,
         "authors": authors,
-        "publication_date": _text(summary.get("pubdate")),
+        "publication_date": _pubmed_date(summary.get("pubdate")),
         "type": summary.get("pubtype") or [],
         "venue": _text(summary.get("fulljournalname") or summary.get("source")),
         "landing_page_url": retrieved_url,
