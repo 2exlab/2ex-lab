@@ -124,7 +124,7 @@ class EditorialPackageTests(unittest.TestCase):
                 "EDITORIAL_PROMISE": "Explicar desenho, contribuição e limites sem criar critérios diagnósticos",
                 "EDITORIAL_FORMATS": "vídeo",
             }
-            with patch.object(generator, "INBOX", inbox), patch.object(generator, "OUT", output), patch.dict(os.environ, env, clear=False):
+            with patch.object(generator, "ROOT", root), patch.object(generator, "INBOX", inbox), patch.object(generator, "OUT", output), patch.dict(os.environ, env, clear=False):
                 generator.main()
 
             generated = output / "lesecq-2026-real-run.md"
