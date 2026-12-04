@@ -137,6 +137,8 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
     output.mkdir(parents=True, exist_ok=True)
     assets = output / "assets"
     assets.mkdir(exist_ok=True)
+    compositions = output / "compositions"
+    compositions.mkdir(exist_ok=True)
     if voiceover and not voiceover.is_file():
         raise FileNotFoundError(f"Arquivo de narração não encontrado: {voiceover}")
     voice_duration = _probe_duration(voiceover) if voiceover else None
@@ -155,25 +157,48 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
             f'src="assets/{voiceover_name}"></audio>'
         )
 
-    scenes, captions, timeline_entries = [], [], []
+    hosts, captions = [], []
     for index, (spoken_line, display_line, timing) in enumerate(zip(spoken, visual, timings), start=1):
         start, duration = timing
         end = start + duration
         scene_id = f"scene-{index:02d}"
-        scenes.append(
-            f'''<section id="{scene_id}" class="clip scene" data-start="{start:.3f}" data-duration="{duration:.3f}" data-track-index="0">
-  <div class="copy">
-    <p class="eyebrow">2ex-lab <span>·</span> DUPLA EXCEPCIONALIDADE</p>
-    <h1>{html.escape(display_line)}</h1>
-    <p class="caption">{html.escape(spoken_line)}</p>
-  </div>
-  <p class="signature">CIÊNCIA · TECNOLOGIA · EXPERIÊNCIA HUMANA</p>
-</section>'''
+        hosts.append(
+            f'<div id="{scene_id}" class="clip" data-composition-id="{scene_id}" '
+            f'data-composition-src="compositions/{scene_id}.html" '
+            f'data-start="{start:.3f}" data-duration="{duration:.3f}" '
+            f'data-track-index="0" data-width="1080" data-height="1920"></div>'
         )
-        timeline_entries.append(
-            f'''tl.fromTo("#{scene_id} .copy", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {start:.3f});
-    tl.to("#{scene_id} .copy", {{ opacity: 0, y: -8, duration: 0.18, ease: "power1.in" }}, {max(start, end - 0.18):.3f});'''
-        )
+        scene_html = f'''<template>
+<style>
+  #root {{ position: absolute; inset: 0; background: var(--brand-light); }}
+  .scene {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 11%; background: var(--brand-light); color: var(--ink); }}
+  .copy {{ width: 100%; text-align: left; }}
+  .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .08em; }}
+  .eyebrow span {{ padding: 0 10px; }}
+  h1 {{ margin: 0; max-width: 100%; font-size: 86px; line-height: 1; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
+  .caption {{ margin: 70px 0 0; max-width: 100%; color: var(--ink); font-size: 22px; line-height: 1.75; font-weight: 400; }}
+  .signature {{ position: absolute; left: 11%; right: 11%; bottom: 18%; margin: 0; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
+</style>
+<div id="root" data-composition-id="{scene_id}" data-width="1080" data-height="1920">
+  <section class="scene">
+    <div id="{scene_id}-copy" class="copy">
+      <p class="eyebrow">2ex-lab <span>·</span> DUPLA EXCEPCIONALIDADE</p>
+      <h1>{html.escape(display_line)}</h1>
+      <p class="caption">{html.escape(spoken_line)}</p>
+    </div>
+    <p class="signature">CIÊNCIA · TECNOLOGIA · EXPERIÊNCIA HUMANA</p>
+  </section>
+</div>
+<script>
+  const tl = gsap.timeline({{ paused: true }});
+  tl.fromTo("#{scene_id}-copy", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, 0);
+  tl.to("#{scene_id}-copy", {{ opacity: 0, y: -8, duration: 0.18, ease: "power1.in" }}, {max(duration - 0.18, 0):.3f});
+  window.__timelines = window.__timelines || {{}};
+  window.__timelines["{scene_id}"] = tl;
+</script>
+</template>
+'''
+        (compositions / f"{scene_id}.html").write_text(scene_html, encoding="utf-8")
         captions.append(f"{index}\n{_srt_time(start)} --> {_srt_time(end)}\n{spoken_line}\n")
 
     html_doc = f'''<!doctype html>
@@ -182,6 +207,7 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2ex-lab · Short 001</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
   :root {{
     --brand-light: {COLORS['background']};
@@ -193,28 +219,16 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
   * {{ box-sizing: border-box; }}
   html, body {{ margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--brand-light); }}
   body {{ font-family: Inter, Arial, sans-serif; color: var(--ink); }}
-  #stage {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-light); }}
-  .scene {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 11%; background: var(--brand-light); }}
-  .copy {{ width: 100%; text-align: left; }}
-  .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .08em; }}
-  .eyebrow span {{ padding: 0 10px; }}
-  h1 {{ margin: 0; max-width: 100%; font-size: 86px; line-height: 1; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
-  .caption {{ margin: 70px 0 0; max-width: 100%; color: var(--ink); font-size: 22px; line-height: 1.75; font-weight: 400; }}
-  .signature {{ position: absolute; left: 11%; right: 11%; bottom: 18%; margin: 0; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
+  #short-001 {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-light); }}
 </style>
 </head>
 <body>
 <div id="short-001" data-composition-id="short-001" data-start="0" data-duration="{total_duration:.3f}" data-fps="30" data-width="1080" data-height="1920">
-{chr(10).join(scenes)}
+{chr(10).join(hosts)}
 {audio_markup}
 <script>
-(function () {{
-  const tl = gsap.timeline({{ paused: true }});
-  {chr(10).join(timeline_entries)}
   window.__timelines = window.__timelines || {{}};
-  window.__timelines["short-001"] = tl;
-  tl.seek(0);
-}})();
+  window.__timelines["short-001"] = gsap.timeline({{ paused: true }});
 </script>
 </div>
 </body>
@@ -248,7 +262,7 @@ export HYPERFRAMES_NO_TELEMETRY=1
 npx --yes hyperframes@0.10.15 browser ensure
 npx --yes hyperframes@0.10.15 doctor --json
 npx --yes hyperframes@0.10.15 lint
-npx --yes hyperframes@0.10.15 check --json
+npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions
 npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
 
 ## Renderizar um vídeo de revisão
@@ -261,11 +275,13 @@ O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente
 Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
 
 ## Tipografia
-Inter 400/700 e GSAP são fornecidos pelo runtime do HyperFrames; o projeto não depende de CDN, Google Fonts nem de scripts externos para renderizar. Para render totalmente offline e determinístico, os arquivos devem ser versionados localmente com suas licenças.
+Inter 400/700 e GSAP são fornecidos pelo runtime HyperFrames; o GSAP é carregado pela versão fixada 3.14.2 no CDN oficial de distribuição. Não há dependência externa para fontes.
+
+## Estrutura
+index.html monta a composição principal; compositions/ contém uma subcomposição HTML por tela. captions.srt e production.json acompanham o projeto.
 
 ## Validação automatizada
-
-O workflow .github/workflows/hyperframes-validation.yml executa browser ensure, doctor, lint, check, snapshot e render em runner efêmero. O MP4 é validado e apagado ao final; nenhum artefato é enviado ou disponibilizado como preview público. A telemetria fica desativada por HYPERFRAMES_NO_TELEMETRY=1.
+O workflow .github/workflows/hyperframes-validation.yml executa doctor, lint, check, snapshot e render em runner efêmero. O MP4 é validado e apagado ao final; nenhum artefato é enviado ou disponibilizado como preview público. A telemetria fica desativada por HYPERFRAMES_NO_TELEMETRY=1.
 
 ## Salvaguardas
 - Fonte editorial: {DEFAULT_SOURCE.name}.
@@ -276,7 +292,6 @@ O workflow .github/workflows/hyperframes-validation.yml executa browser ensure, 
 '''
     (output / "README.md").write_text(readme, encoding="utf-8")
     return metadata
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
