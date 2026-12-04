@@ -99,3 +99,12 @@
 - Recomendações devem ser contextuais, discretas e não invasivas; explicitar evidências, limites, riscos, privacidade, custo e alternativas não digitais.
 - A experiência profissional do fundador em UX, gestão de sistemas e tecnologia poderá aparecer como perspectiva aplicada, claramente distinta de evidência científica e autoridade clínica.
 - Registrada em MASTER_PROMPT, AGENTS, PROJECT_CONTEXT, DECISIONS, TASKS e fluxo editorial. Nenhuma publicação ou alteração pública foi autorizada por esta decisão.
+
+## 2026-12-04 — Fase A da esteira científica implementada e validada
+
+- Implementado `scripts/research_records.py`: normalização de DOI, PMID, PMCID e OpenAlex ID; deduplicação por identificadores; fallback cauteloso por título/ano com autores em comum e sem conflito de identificadores.
+- Remoção recursiva dos campos conhecidos de abstracts/resumos e texto integral; flags de Open Access não geram licença. Licença e URL só são mantidas quando a verificação é explicitamente verdadeira.
+- Preservação de estado editorial humano, notas, proveniência, fontes e conflitos bibliográficos; ordenação determinística de bases de dados.
+- Endurecidos formatos de entrada para identificadores, autores e tópicos; registrados conflitos entre licenças verificadas.
+- Suíte ampliada para 14 testes offline. GitHub Actions aprovou todos os 14 testes em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit de código testado `d132c36ddb2edc3f36c76af4b5d8cdba3471c4c0`.
+- PR #45 permanece aberto e baseado na branch documental do PR #44. Nenhuma integração à `main`, alteração no site, deploy, consulta externa ou publicação foi realizada. Próxima etapa: integrar PR #44, atualizar a base do PR #45 para `main` e revisar o diff final antes de integrar a Fase A.
