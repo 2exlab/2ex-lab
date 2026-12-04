@@ -1,0 +1,55 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.build_hyperframes_short import parse_short, render_project
+
+SOURCE = Path(__file__).parent.parent / "docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md"
+
+
+class HyperFramesShortTests(unittest.TestCase):
+    def setUp(self):
+        self.markdown = SOURCE.read_text(encoding="utf-8")
+        self.spoken, self.visual = parse_short(self.markdown)
+
+    def test_parses_matching_script_and_storyboard_units(self):
+        self.assertEqual(len(self.spoken), 9)
+        self.assertEqual(len(self.visual), 9)
+        self.assertIn("Altas habilidades", self.spoken[0])
+        self.assertIn("ALTAS HABILIDADES", self.visual[0])
+
+    def test_rejects_mismatched_script_and_storyboard(self):
+        altered = self.markdown.replace("| 9 | 2ex-lab", "| 10 | 2ex-lab")
+        altered = altered.replace(
+            "| 10 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura |",
+            "",
+        )
+        with self.assertRaisesRegex(ValueError, "mesma quantidade"):
+            parse_short(altered)
+
+    def test_generates_vertical_brand_kit_project_and_srt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "short"
+            metadata = render_project(self.spoken, self.visual, output)
+            html = (output / "index.html").read_text(encoding="utf-8")
+            srt = (output / "captions.srt").read_text(encoding="utf-8")
+            self.assertIn('data-width="1080" data-height="1920"', html)
+            self.assertIn("#EFCD92", html)
+            self.assertIn("#1D2321", html)
+            self.assertEqual(html.count('class="clip scene"'), 9)
+            self.assertIn("1\n00:00:00,000 -->", srt)
+            self.assertEqual(metadata["publication_status"], "internal-review-only")
+            self.assertFalse(metadata["publish_authorized"])
+            self.assertFalse(metadata["voiceover"]["included"])
+
+    def test_html_escapes_source_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "short"
+            render_project(["Texto <script>alert(1)</script>"], ["TEXTO <script>"], output)
+            html = (output / "index.html").read_text(encoding="utf-8")
+            self.assertIn("&lt;script&gt;", html)
+            self.assertNotIn("<script>alert(1)</script>", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
