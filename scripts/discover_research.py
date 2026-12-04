@@ -152,6 +152,11 @@ def discover_crossref(topic: dict, since: str, today: str, limit: int) -> list[d
         if (record := normalize_crossref(item, topic)) is not None
     ]
 
+def additional_providers_enabled(config: dict) -> bool:
+    """Require an explicit boolean opt-in before external providers are activated."""
+    return config.get("additional_providers_enabled") is True
+
+
 def main() -> None:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     lookback = int(config.get("lookback_days", 30))
@@ -237,44 +242,50 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
-    # PubMed and Europe PMC are complementary metadata discovery sources.
-    # Their adapters request only bibliographic summaries and normalize before storage.
-    for topic in config["topics"]:
-        try:
-            found = discover_pubmed(topic, since, today, limit)
-            pubmed_successful_queries += 1
-            pubmed_candidates.extend(found)
-            for record in found:
-                for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
-                    if key and key not in by_key:
-                        by_key[key] = record
-        except Exception as error:
-            pubmed_errors.append(f"PubMed {topic['id']}: {error}")
-            print(f"PubMed lookup failed for {topic['id']}: {error}")
-        # NCBI's public limit is three requests per second without an API key.
-        time.sleep(0.34)
-
-    for topic in config["topics"]:
-        try:
-            found = discover_europe_pmc(topic, since, today, limit)
-            europe_pmc_successful_queries += 1
-            europe_pmc_candidates.extend(found)
-            for record in found:
-                for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
-                    if key and key not in by_key:
-                        by_key[key] = record
-        except Exception as error:
-            europe_pmc_errors.append(f"Europe PMC {topic['id']}: {error}")
-            print(f"Europe PMC lookup failed for {topic['id']}: {error}")
-        finally:
-            time.sleep(0.25)
-
-    if (
-        len(openalex_errors) == len(config["topics"])
-        and pubmed_successful_queries == 0
-        and europe_pmc_successful_queries == 0
-    ):
-        raise SystemExit("All discovery providers failed; inbox left unchanged.")
+    enable_additional_providers = additional_providers_enabled(config)
+    if enable_additional_providers:
+        # PubMed and Europe PMC are complementary metadata discovery sources.
+        # Their adapters request only bibliographic summaries and normalize before storage.
+        for topic in config["topics"]:
+            try:
+                found = discover_pubmed(topic, since, today, limit)
+                pubmed_successful_queries += 1
+                pubmed_candidates.extend(found)
+                for record in found:
+                    for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
+                        if key and key not in by_key:
+                            by_key[key] = record
+            except Exception as error:
+                pubmed_errors.append(f"PubMed {topic['id']}: {error}")
+                print(f"PubMed lookup failed for {topic['id']}: {error}")
+            # NCBI's public limit is three requests per second without an API key.
+            time.sleep(0.34)
+    
+        for topic in config["topics"]:
+            try:
+                found = discover_europe_pmc(topic, since, today, limit)
+                europe_pmc_successful_queries += 1
+                europe_pmc_candidates.extend(found)
+                for record in found:
+                    for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
+                        if key and key not in by_key:
+                            by_key[key] = record
+            except Exception as error:
+                europe_pmc_errors.append(f"Europe PMC {topic['id']}: {error}")
+                print(f"Europe PMC lookup failed for {topic['id']}: {error}")
+            finally:
+                time.sleep(0.25)
+    
+        if (
+            len(openalex_errors) == len(config["topics"])
+            and pubmed_successful_queries == 0
+            and europe_pmc_successful_queries == 0
+        ):
+            raise SystemExit("All discovery providers failed; inbox left unchanged.")
+    
+    
+    else:
+        print("PubMed and Europe PMC are installed but remain disabled pending a live smoke test.")
 
     crossref_matched_dois: set[str] = set()
     crossref_unmatched_ignored = 0
@@ -321,10 +332,14 @@ def main() -> None:
         key=lambda item: (item.get("publication_date") or "", item.get("title") or ""),
         reverse=True
     )
+    source_description = "OpenAlex discovery with Crossref DOI enrichment"
+    if enable_additional_providers:
+        source_description = "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata"
+
     output = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata",
+        "source": source_description,
         "lookback_days": lookback,
         "records_total": len(records),
         "records_added_this_run": max(0, len(records) - existing_unique_count),
