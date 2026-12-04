@@ -168,6 +168,13 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
             f'data-start="{start:.3f}" data-duration="{duration:.3f}" '
             f'data-track-index="0" data-width="1080" data-height="1920"></div>'
         )
+        if index == 1:
+            intro_animation = f'tl.set("#{scene_id}-copy", {{ opacity: 1, y: 0 }}, 0);'
+        else:
+            intro_animation = (
+                f'tl.fromTo("#{scene_id}-copy", {{ opacity: 0, y: 18 }}, '
+                f'{{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, 0);'
+            )
         scene_html = f'''<template>
 <style>
   #root {{ position: absolute; inset: 0; background: var(--brand-light); }}
@@ -189,7 +196,7 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 </div>
 <script>
   const tl = gsap.timeline({{ paused: true }});
-  tl.fromTo("#{scene_id}-copy", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, 0);
+  {intro_animation}
   tl.to("#{scene_id}-copy", {{ opacity: 0, y: -8, duration: 0.18, ease: "power1.in" }}, {max(duration - 0.18, 0):.3f});
   window.__timelines = window.__timelines || {{}};
   window.__timelines["{scene_id}"] = tl;
