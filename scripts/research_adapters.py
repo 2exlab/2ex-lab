@@ -98,7 +98,7 @@ def _pubmed_date(value: object) -> str | None:
     raw = _text(value)
     if not raw:
         return None
-    match = re.match(r"^(\\d{4})(?:\\s+([A-Za-z]{3}))?(?:\\s+(\\d{1,2}))?", raw)
+    match = re.match(r"^(\d{4})(?:\s+([A-Za-z]{3}))?(?:\s+(\d{1,2}))?", raw)
     if not match:
         return raw
     year, month_name, day_value = match.groups()
