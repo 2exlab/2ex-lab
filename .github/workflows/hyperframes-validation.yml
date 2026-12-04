@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/build_hyperframes_short.py"
+      - "tests/test_hyperframes_short.py"
       - "docs/shorts/**"
       - "docs/brand-guidelines.md"
       - "docs/hyperframes-integration.md"
