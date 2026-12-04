@@ -1,7 +1,7 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
-**Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
-**Baseline verificada:** `main` após integração da Fase B pelo PR #49: `abb0e6b3ad85816961fef1a4b6a9ac767faa2b19`.
+**Estado:** Fases A–D implementadas e integradas à `main` pelo PR #50; Fase E de validação operacional pendente. Não autoriza publicação de conteúdo científico.  
+**Baseline verificada:** `main` após integração das Fases C/D pelo PR #50: `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`.
 
 ## 1. Objetivo
 
@@ -106,21 +106,22 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Ativar `additional_providers_enabled: true` após smoke test aprovado; adaptadores habilitados na descoberta agendada.
 - Nenhuma publicação.
 
-**Fase C — dossiê enriquecido**
-- Acrescentar campos de proveniência, links, status de acesso/licença e verificações editoriais.
-- Não preencher resultados científicos automaticamente.
-- Validar que os arquivos já editados permaneçam intactos.
+**Fase C — dossiê enriquecido (integrada pelo PR #50)**
+- [x] Acrescentar identificadores, bases de origem, proveniência, links, estado de acesso/licença e conflitos bibliográficos aos dossiês.
+- [x] Manter métodos, população, resultados, limitações e conclusões como campos para preenchimento após leitura da publicação original; não inferir achados de metadados.
+- [x] Preservar dossiês já existentes e suas anotações humanas.
 
-**Fase D — pacote por episódio**
-- Criar gerador determinístico de pacote Markdown a partir de pauta selecionada e dossiês existentes.
-- Exigir campos editoriais explícitos; não inventar pergunta, público ou promessa quando ausentes.
-- Gerar um único arquivo/link por pauta, sem criar página pública nem publicar no site.
+**Fase D — pacote compartilhado para artigos e vídeos (integrada pelo PR #50)**
+- [x] Criar gerador de pacote Markdown único a partir de registros selecionados e dossiês existentes.
+- [x] Exigir brief editorial quando disponível; campos ausentes permanecem pendentes, sem inventar pergunta, público ou promessa.
+- [x] Incluir fontes, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas separadas para artigo e vídeo.
+- [x] Preservar D-014 e os portões independentes de revisão humana; não criar página pública, publicar ou agendar.
 
-**Fase E — validação operacional**
-- Testes offline e build completo em PR.
-- Execução manual pequena para verificar provedores e deduplicação.
-- Conferência humana de uma amostra de registros e de um pacote.
-- Documentar limites, custos (R$ 0), erros e esforço real do fundador antes de ampliar a agenda automática.
+**Fase E — validação operacional (parcialmente concluída)**
+- [x] Testes offline e build completo aprovados no PR #50.
+- [ ] Executar descoberta real controlada e selecionar uma pequena amostra por decisão editorial humana.
+- [ ] Gerar um pacote real e conferir links, proveniência, licenças e ausência de conteúdo protegido.
+- [ ] Revisar humanamente uma amostra de dossiês e o pacote; registrar qualidade, limites, custos (R$ 0), erros e esforço real antes de ampliar a agenda automática.
 
 ## 6. Critérios de aceite
 
@@ -153,6 +154,6 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** integrar a Fase A por PR limpo baseado na `main`; em seguida, implementar os adaptadores PubMed e Europe PMC (Fase B). A implementação e seus 14 testes offline já passaram no CI; esta conclusão não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
+**Próximo portão:** Fase E — executar descoberta controlada, selecionar fontes editorialmente, gerar um pacote real, conferir links/proveniência e realizar revisão humana de uma amostra. O inbox ainda não está versionado na `main`; nenhuma pauta foi selecionada nesta implementação. A conclusão técnica das Fases A–D não autoriza publicação automática.
 
-**Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
+**Controle de revisão:** arquitetura/D-014 no PR #44; Fase A no PR #46; Fase B no PR #49; Fases C/D no PR #50.
