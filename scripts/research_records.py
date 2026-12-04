@@ -13,8 +13,8 @@ from typing import Any
 
 SCHEMA_VERSION = 1
 PROTECTED_KEYS = {
-    "abstract", "abstracttext", "abstractinvertedindex", "summary",
-    "fulltext", "fulltextxml", "fulltexturlcontent", "articlebody",
+    "abstract", "abstracts", "abstracttext", "abstractinvertedindex", "summary",
+    "fulltext", "fulltextcontent", "fulltextbody", "fulltextxml", "fulltexturlcontent", "articlebody",
     "bodytext", "rawtext", "textcontent", "plaintext",
 }
 IDENTIFIER_KEYS = ("doi", "pmid", "pmcid", "openalex_id")
