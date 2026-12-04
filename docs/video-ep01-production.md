@@ -9,7 +9,7 @@
 
 ## Identidade visual obrigatória
 
-Aplicar a seção 13 de docs/audiovisual-editorial.md: azul-marinho profundo, azul-petróleo e âmbar; estética editorial científica minimalista e sofisticada; tipografia legível; composição arejada; infográficos verificáveis; continuidade com a imagem-mestra do fundador. Não inventar HEX nem detalhes da imagem sem inspecionar o arquivo original.
+Aplicar o Brand Kit v2 (D-018) e as seções 13 e 15 de docs/audiovisual-editorial.md: cores brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41 e accent #075C3B; tipografia Inter 700/400; composição arejada e infográficos verificáveis. A antiga paleta azul-marinho/azul-petróleo/âmbar está substituída. Preservar somente elementos não cromáticos da imagem-mestra que possam ser verificados.
 
 ## Estado conhecido da versão de trabalho
 
@@ -25,10 +25,10 @@ Registro de continuidade recuperado das conversas de 2026-12-03 (não equivale a
 ## Correção visual obrigatória — trecho 01:01–01:13
 
 Substituir o B-roll de adoção por uma visualização conceitual, não documental:
-1. Fundo azul-marinho profundo, com a mesma textura e gramática de traços da imagem-mestra.
+1. Usar fundo brand-light #EFCD92 ou canvas #FFFFFF; texto ink #1D2321.
 2. Duas dimensões abstratas, identificadas com rótulos curtos e claros: “capacidades” e “dificuldades/necessidades de apoio”.
 3. Mostrar sobreposição ou coexistência dentro de um único sistema/pessoa, sem dividir em duas pessoas nem sugerir que uma dimensão anula a outra.
-4. Usar azul-petróleo para estrutura e âmbar apenas para destacar a interseção ou o ponto explicativo.
+4. Usar brand-accent #1B5E41 e accent #075C3B com parcimônia para estrutura e destaque explicativo.
 5. Não inserir números nessa cena, a menos que a narração e a fonte validada exijam; não representar percentuais por áreas, barras ou pictogramas sem denominador, população e contexto.
 6. Transição suave para a próxima ideia, sem flashes, zooms agressivos ou imagens genéricas de crianças/famílias.
 
