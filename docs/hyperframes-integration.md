@@ -21,9 +21,19 @@ O adaptador lê a seção 2 (roteiro falado) e a tabela da seção 3 (texto em t
 
 ## Execução
 
-Na raiz do repositório, com Python 3.10+:
+Na raiz do repositório, com Bash, Python 3, Node.js >=22.19.0, FFmpeg/FFprobe e conexão à internet para baixar a CLI/navegador e o GSAP fixado:
 
+```bash
+bash scripts/render_hyperframes_short.sh
+```
+
+Esse único comando gera o projeto, verifica dependências, executa lint/check de contraste e safe areas, captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; o diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
+
+Para gerar apenas o projeto, sem renderizar:
+
+```bash
 python scripts/build_hyperframes_short.py
+```
 
 A saída padrão fica em artifacts/hyperframes/short-001/. Para gerar em outro local:
 
