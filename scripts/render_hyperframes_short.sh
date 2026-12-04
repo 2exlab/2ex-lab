@@ -36,14 +36,6 @@ if (major < 22 || (major === 22 && minor < 19)) {
 
 export HYPERFRAMES_NO_TELEMETRY=1
 
-# Keep TTS dependencies isolated from the Astro site and the system Python.
-VOICE_ENV="$OUTPUT/.venv"
-if [[ ! -x "$VOICE_ENV/bin/python" ]]; then
-  python3 -m venv "$VOICE_ENV"
-fi
-"$VOICE_ENV/bin/python" -m pip install --disable-pip-version-check --quiet kokoro-onnx soundfile
-export HYPERFRAMES_PYTHON="$VOICE_ENV/bin/python"
-
 python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT"
 
 REPORT_DIR="$OUTPUT/reports"
@@ -67,6 +59,13 @@ PY
 
 mkdir -p "$OUTPUT/assets"
 if [[ -z "$VOICEOVER" ]]; then
+  # Keep TTS dependencies isolated from the Astro site and the system Python.
+  VOICE_ENV="$OUTPUT/.venv"
+  if [[ ! -x "$VOICE_ENV/bin/python" ]]; then
+    python3 -m venv "$VOICE_ENV"
+  fi
+  "$VOICE_ENV/bin/python" -m pip install --disable-pip-version-check --quiet kokoro-onnx soundfile
+  export HYPERFRAMES_PYTHON="$VOICE_ENV/bin/python"
   VOICEOVER="$OUTPUT/assets/voiceover.wav"
   npx --yes hyperframes@0.10.15 tts --text-file "$OUTPUT/narration.txt" \
     --voice "$TTS_VOICE" --lang pt-br --speed "$TTS_SPEED" \
