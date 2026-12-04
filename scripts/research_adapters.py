@@ -183,7 +183,9 @@ def discover_pubmed(topic: dict, since: str, today: str, limit: int) -> list[dic
     }
     search_url = NCBI_BASE + "/esearch.fcgi?" + urllib.parse.urlencode(params)
     search_payload = _get_json(search_url)
-    result = search_payload.get("esearchresult") or {}
+    result = search_payload.get("esearchresult")
+    if not isinstance(result, dict) or "idlist" not in result:
+        raise ValueError("PubMed ESearch returned an invalid response.")
     ids = result.get("idlist") or []
     if not isinstance(ids, list):
         raise ValueError("PubMed ESearch returned an invalid idlist.")
@@ -203,7 +205,9 @@ def discover_pubmed(topic: dict, since: str, today: str, limit: int) -> list[dic
     }
     summary_url = NCBI_BASE + "/esummary.fcgi?" + urllib.parse.urlencode(summary_params)
     summary_payload = _get_json(summary_url)
-    summary_result = summary_payload.get("result") or {}
+    summary_result = summary_payload.get("result")
+    if not isinstance(summary_result, dict) or not isinstance(summary_result.get("uids"), list):
+        raise ValueError("PubMed ESummary returned an invalid response.")
     summaries = []
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for pmid in summary_result.get("uids") or ids:
@@ -276,7 +280,9 @@ def discover_europe_pmc(topic: dict, since: str, today: str, limit: int) -> list
     }
     url = EUROPE_PMC_SEARCH + "?" + urllib.parse.urlencode(params)
     payload = _get_json(url)
-    result_list = payload.get("resultList") or {}
+    result_list = payload.get("resultList")
+    if not isinstance(result_list, dict) or "result" not in result_list:
+        raise ValueError("Europe PMC returned an invalid response.")
     items = result_list.get("result") or []
     if not isinstance(items, list):
         raise ValueError("Europe PMC returned an invalid result list.")
