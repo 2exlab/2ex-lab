@@ -177,7 +177,6 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
   .eyebrow span {{ padding: 0 10px; }}
   h1 {{ margin: 0; max-width: 100%; font-size: 72px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
   .caption {{ margin: 70px 0 0; max-width: 100%; color: var(--ink); font-size: 28px; line-height: 1.75; font-weight: 400; }}
-  .signature {{ position: absolute; left: 20%; right: 20%; bottom: 34%; margin: 0; color: var(--brand-accent); font-size: 28px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
 </style>
 <div id="root" data-composition-id="{scene_id}" data-width="1080" data-height="1920">
   <section class="scene" data-hold>
@@ -186,7 +185,6 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
       <h1>{html.escape(display_line)}</h1>
       <p class="caption">{html.escape(spoken_line)}</p>
     </div>
-    <p class="signature">CIÊNCIA · TECNOLOGIA · EXPERIÊNCIA HUMANA</p>
   </section>
 </div>
 <script>
