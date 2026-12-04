@@ -176,3 +176,5 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Incorporar narração gravada ou aprovar uma solução gratuita específica; não sintetizar voz nem chamar APIs automaticamente.
 - [ ] Revisar sincronização real de narração/legendas, legibilidade, safe areas e duração; obter aprovação específica do fundador antes de publicar.
 
+Candidato gratuito para avaliação, ainda não aprovado nem integrado: [tiny-voca-ptbr-kokoro](https://github.com/Haple/tiny-voca-ptbr-kokoro), modelo feminino/masculino pt-BR de 21,4 MB, Apache-2.0, offline em CPU. [Ouvir amostra feminina](https://github.com/Haple/tiny-voca-ptbr-kokoro/blob/main/samples/bom-dia-F.wav). Limitações declaradas: entonação interrogativa por vezes fraca, avaliação pequena, voz aprendida de professora sintética e dependência de eSpeak NG 1.51 para pronúncia reproduzível. Só testar no pipeline após escuta e aprovação humana; nenhuma dependência/modelo foi adicionado.
+
