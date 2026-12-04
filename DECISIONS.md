@@ -103,3 +103,14 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Fidelidade:** detalhes técnicos da referência (HEX, traços, geometria, textura, proporções e tipografia) só serão fixados após inspeção do arquivo original; não inventar nem afirmar correspondência exata sem essa inspeção.
 - **Consequências:** usar um bloco-base de prompt e regras de continuidade em todos os quadros; evitar B-roll genérico, clichês sobre neurodivergência e mistura de estilos; manter acessibilidade e revisão humana.
 - **Referência:** seção 13 de docs/audiovisual-editorial.md e docs/video-ep01-production.md.
+
+### D-014 — Política conservadora de reutilização de conteúdo científico
+- **Data:** 2026-12-03.
+- **Estado:** aprovada expressamente pelo fundador; vigente para a implementação inicial da esteira científica.
+- **Decisão:** coletar e armazenar somente metadados bibliográficos, identificadores, links para as fontes originais e informações de acesso/licença quando verificadas. Não copiar, armazenar nem republicar abstracts/resumos de terceiros ou textos integrais de artigos.
+- **Verificação de direitos:** não presumir que metadados, abstracts, acesso aberto ou disponibilidade gratuita autorizem reprodução. Registrar a licença e sua URL somente quando confirmadas na fonte; ausência ou ambiguidade deve permanecer como “não verificada”, sem inferência.
+- **Síntese editorial:** o 2ex-lab poderá produzir texto original após leitura e verificação humana da fonte, com atribuição, links e rastreabilidade; isso não autoriza reproduzir trechos protegidos.
+- **Abrangência:** adaptadores OpenAlex, Crossref, PubMed e Europe PMC; inbox de descoberta; dossiês; pacotes editoriais para artigos e audiovisual.
+- **Consequências técnicas:** campos de abstracts e full text não serão persistidos nem enviados a geradores; flags OA são apenas indicadores de acesso, não licença. Testes devem garantir ausência de conteúdo textual protegido no armazenamento e nos artefatos gerados.
+- **Revisão:** qualquer mudança exige nova decisão explícita do fundador e análise de direitos por fonte/conteúdo.
+- **Referência:** PR #44 e `docs/scientific-dossier-pipeline-plan.md`.
