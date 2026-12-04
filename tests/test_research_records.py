@@ -92,6 +92,40 @@ class ScientificRecordTests(unittest.TestCase):
         self.assertIsNone(record["access"]["license"])
         self.assertIsNone(record["access"]["license_verified"])
 
+    def test_unverified_license_is_not_retained(self):
+        record = normalize_record({
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "license_verified": False,
+            "is_open_access": True,
+        })
+        self.assertIsNone(record["access"]["license"])
+        self.assertIsNone(record["access"]["license_url"])
+        self.assertIsNone(record["access"]["license_verified"])
+        self.assertTrue(record["access"]["is_open_access"])
+
+    def test_string_author_and_topic_fields_remain_atomic(self):
+        result = deduplicate_records([
+            {"doi": "10.1/x", "authors": "Ana Silva", "topic_ids": "2e"},
+            {"doi": "10.1/x", "authors": "Ana Silva", "topic_ids": "neurodiversity"},
+        ])
+        self.assertEqual(result[0]["authors"], ["Ana Silva"])
+        self.assertEqual(result[0]["topic_ids"], ["2e", "neurodiversity"])
+
+    def test_non_mapping_identifiers_are_ignored_safely(self):
+        record = normalize_record({"title": "Study", "identifiers": "not-a-map"})
+        self.assertEqual(record["identifiers"], {})
+
+    def test_conflicting_verified_licenses_are_recorded(self):
+        result = deduplicate_records([
+            {"doi": "10.1/x", "access": {"license": "CC BY 4.0",
+             "license_url": "https://example.org/a", "license_verified": True}},
+            {"doi": "10.1/x", "access": {"license": "CC BY-NC 4.0",
+             "license_url": "https://example.org/b", "license_verified": True}},
+        ])
+        conflicts = result[0].get("metadata_conflicts", [])
+        self.assertTrue(any(item["field"] == "access.license" for item in conflicts))
+
     def test_license_fields_are_only_carried_when_supplied(self):
         record = normalize_record({
             "license": "CC BY 4.0",
