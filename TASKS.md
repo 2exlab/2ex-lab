@@ -15,6 +15,8 @@
 ### P0 — Fluxo audiovisual HyperFrames
 - [x] Registrar HyperFrames como centro de produção audiovisual e Shorts como formato principal.
 - [x] Registrar linguagem minimalista de Shorts: fundo bege claro monocromático, tipografia, narração e legendas de alta qualidade.
+- [x] Registrar Brand Kit v2 como referência normativa (D-018), com tokens HEX, tipografia Inter, estilos, escalas, espaçamentos, componentes e referência do logo em docs/brand-guidelines.md.
+- [ ] Aplicar o Brand Kit v2 ao template reutilizável HyperFrames e validar a primeira renderização vertical em tela móvel; não alterar o CSS do site nesta tarefa.
 - [ ] Formalizar template reutilizável no HyperFrames a partir do Short já produzido pelo fundador; validar renderização, proporção vertical, safe areas, legendas e exportação.
 - [x] Preparar a primeira versão do pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. Renderização, revisão humana e aprovação permanecem pendentes.
 - [ ] Validar a primeira peça final com o fundador; não publicar/agendar sem autorização explícita.
@@ -142,7 +144,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 
 ### P1 — Episódio 01 audiovisual: direção de arte e correção final
 
-- [x] Definir a direção de arte-base: azul-marinho profundo, azul-petróleo, âmbar; estética editorial científica minimalista e sofisticada; continuidade visual baseada na imagem-mestra do fundador.
+- [x] Registrar a direção visual audiovisual com base no Brand Kit v2 (D-018); a antiga paleta azul-marinho/azul-petróleo/âmbar está substituída.
 - [x] Registrar regras de consistência visual e acessibilidade em docs/audiovisual-editorial.md.
 - [x] Registrar o estado de continuidade conhecido da versão de trabalho (2min19s, 1920×1080, narração em português; registro histórico, artefato não revalidado neste ambiente) em docs/video-ep01-production.md.
 - [ ] Reinspecionar o arquivo MP4 atual e substituir o B-roll inadequado no trecho aproximado 01:01–01:13 por diagrama conceitual fiel ao tema 2e.
