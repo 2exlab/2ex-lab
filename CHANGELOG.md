@@ -1,3 +1,8 @@
+## 2026-12-04 — Fase A integrada à main
+- Integrada pelo PR #46 no commit `f72308e5e25d838e2abb2ece9fadeeee060577d0`, diretamente sobre a `main` e sem duplicar a arquitetura/D-014.
+- CI de contrato científico aprovado (14 testes em Python 3.12) e build do site aprovado no PR #46.
+- Normalização, deduplicação conservadora, remoção preventiva de conteúdo protegido e preservação de decisões editoriais passam a fazer parte da base principal.
+
 ## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC implementados, ativação protegida
 - Implementados adaptadores PubMed (ESearch + ESummary, sem EFetch) e Europe PMC REST em `resultType=lite` (nunca `core`), sem dependências externas.
 - Integração com OpenAlex/Crossref e deduplicação da Fase A; timeout, retry/backoff, cache em memória por URL, lotes limitados, throttling conservador e avisos independentes.
