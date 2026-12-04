@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUTPUT="${1:-$ROOT/artifacts/hyperframes/short-001}"
 VOICEOVER="${2:-}"
+TTS_VOICE="${HYPERFRAMES_TTS_VOICE:-pf_dora}"
+TTS_SPEED="${HYPERFRAMES_TTS_SPEED:-0.95}"
 
 if [[ "$OUTPUT" != /* ]]; then
   OUTPUT="$ROOT/$OUTPUT"
@@ -34,11 +36,7 @@ if (major < 22 || (major === 22 && minor < 19)) {
 
 export HYPERFRAMES_NO_TELEMETRY=1
 
-if [[ -n "$VOICEOVER" ]]; then
-  python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT" --voiceover "$VOICEOVER"
-else
-  python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT"
-fi
+python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT"
 
 REPORT_DIR="$OUTPUT/reports"
 mkdir -p "$REPORT_DIR"
@@ -58,6 +56,26 @@ missing = [name for name in ("FFmpeg", "FFprobe") if checks.get(name) is not Tru
 if missing:
     raise SystemExit("HyperFrames requirements failed: " + ", ".join(missing))
 PY
+
+mkdir -p "$OUTPUT/assets"
+if [[ -z "$VOICEOVER" ]]; then
+  VOICEOVER="$OUTPUT/assets/voiceover.wav"
+  npx --yes hyperframes@0.10.15 tts --text-file "$OUTPUT/narration.txt" \
+    --voice "$TTS_VOICE" --lang pt-br --speed "$TTS_SPEED" \
+    --output "$VOICEOVER" --json > "$REPORT_DIR/tts.json"
+else
+  if [[ ! -f "$VOICEOVER" ]]; then
+    printf 'Voiceover file not found: %s\\n' "$VOICEOVER" >&2
+    exit 1
+  fi
+fi
+
+npx --yes hyperframes@0.10.15 transcribe "$VOICEOVER" --dir "$OUTPUT" \
+  --engine whisper --model tiny --language pt --json > "$REPORT_DIR/transcribe.json"
+
+python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT" \
+  --voiceover "$VOICEOVER" --transcript-file "$OUTPUT/transcript.json"
+
 
 CHECK_EXIT=0
 npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$REPORT_DIR/check.json" || CHECK_EXIT=$?
