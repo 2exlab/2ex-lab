@@ -284,7 +284,7 @@ O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente
 Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
 
 ## Tipografia
-Inter 400/700 e GSAP são fornecidos pelo runtime HyperFrames; o GSAP é carregado pela versão fixada 3.14.2 no CDN oficial de distribuição. Não há dependência externa para fontes.
+Inter 400/700 é fornecida pelo runtime HyperFrames. GSAP 3.14.2 é carregado uma única vez pelo CDN fixado, requisito do lint oficial. Não há dependência externa para fontes.
 
 ## Estrutura
 index.html monta a composição principal; compositions/ contém uma subcomposição HTML por tela. captions.srt e production.json acompanham o projeto.
