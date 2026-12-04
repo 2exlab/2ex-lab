@@ -22,15 +22,15 @@
 - [ ] Validar a primeira peça final com o fundador; não publicar/agendar sem autorização explícita.
 
 ### P1 — NotebookLM (PAUSADO — D-016)
-- [ ] Não executar autenticação, sincronização, importação de fontes ou geração de Video Overview até nova decisão do fundador. Preservar código e documentação existentes como histórico.
+- [x] Respeitar D-016: não executar autenticação, sincronização, importação de fontes ou geração de Video Overview até nova decisão do fundador. Preservar código e documentação existentes como histórico.
 
 
 **Regra:** status deve refletir evidência atual. Não marcar como concluído apenas porque foi discutido ou planejado.
 
 ## Próximas ações
 
-### P0 — Esteira científica integrada ao NotebookLM (D-011)
-- [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
+### P0 — Esteira científica e pacote editorial compartilhado (D-011)
+- [x] Recuperar e confirmar o fluxo: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/storyboard/fontes/direção visual → pacote editorial único para artigo e audiovisual → revisão humana.
 - [x] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes — auditoria de 03/12/2026 consolidada; correções A–C integradas no PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`). Limites e lacunas remanescentes registrados no CHANGELOG.
 - [x] Revisar e aprovar a arquitetura da esteira e registrar a política conservadora D-014 (metadados, links e licenças verificadas; sem copiar abstracts/textos integrais) no PR #44.
 - [x] Integrar a Fase A à `main` pelo PR #46 após rebase limpo: normalização, deduplicação, remoção preventiva de conteúdo protegido e 14 testes offline; CI e build do PR aprovados.
@@ -46,9 +46,8 @@
 - [x] Selecionar editorialmente a pesquisa Lesecq et al. (2026), DOI 10.1002/dys.70050, e revisar a amostra/dossiê e o pacote audiovisual.
 - [x] Executar o ponto de entrada real do gerador com os metadados selecionados de Lesecq; validar DOI/PMID/PMCID, proveniência, links, licença não verificada, conflito entre datas, ausência de conteúdo protegido e portões de publicação. Teste de integração aprovado na suíte de 39 testes e build do PR #60: [execução #47259879103](https://github.com/2exlab/2exlab.github.io/actions/runs/47259879103).
 - [x] Corrigir o gerador para preservar conflitos bibliográficos no pacote; o conflito entre publicação online (2026-10-15) e fascículo (2026-11) não pode desaparecer.
-- [x] Implementar o sincronizador local para a API oficial Gemini Notebook: envia apenas o pacote autoral e o artigo próprio do 2ex-lab; dry-run por padrão; sem token em GitHub Actions; D-014 preservada (PR #60).
-- [ ] Configurar OAuth local com uma conta Google pessoal e executar a primeira sincronização até as duas fontes ficarem ACTIVE. Parar se o Google Cloud solicitar cartão ou faturamento.
-- [ ] Gerar Video Overview pela interface do Gemini Notebook (a API ainda não gera artefatos) e revisar conteúdo, áudio, imagens e legendas.
+- [x] Implementar o sincronizador local para a API oficial Gemini Notebook (PR #60); implementação preservada como histórico e pausada por D-016.
+- Pausado por D-016: não configurar OAuth, sincronizar fontes nem gerar Video Overview até nova decisão expressa do fundador.
 - [ ] Fazer revisão humana final do vídeo, thumbnail e descrição; obter autorização específica antes de publicar/agendar no YouTube.
 - [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
 - [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.
@@ -95,7 +94,7 @@
 - [ ] Mapear workflows, gatilhos, permissões, limites e riscos de custo.
 - [ ] Verificar descoberta de literatura aberta e limites das fontes utilizadas.
 - [x] Definir pipeline de preparação sem publicação científica automática não aprovada.
-- [x] Definir reaproveitamento para YouTube/NotebookLM sem dependências pagas.
+- [x] Definir reaproveitamento para YouTube/HyperFrames sem dependências pagas.
 
 ### P2 — Sustentabilidade
 - [x] Conferir payload Pix e checksum do código apresentado na página.
@@ -130,7 +129,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Escolher a pauta do Episódio 01 após triagem editorial e pesquisa científica atualizada.
 - [ ] Montar dossiê de evidências e definir pergunta central, público, promessa e arco narrativo.
 - [ ] Preparar roteiro autoral e plano visual/storyboard com fontes verificáveis.
-- [ ] Escolher formato e ferramenta após avaliar adequação, custo zero, privacidade e exportação; não presumir Video Overview como padrão.
+- [x] Adotar HyperFrames como centro de composição dos Shorts, preservando custo zero, privacidade e exportação local; NotebookLM permanece pausado por D-016.
 - [ ] Revisar roteiro, peça audiovisual, legendas, thumbnail e descrição; registrar revisão humana.
 - [ ] Obter autorização explícita do fundador antes de publicar ou agendar o episódio no YouTube.
 - [ ] Avaliar esforço, qualidade e dados disponíveis após o primeiro episódio antes de derivar Shorts ou iniciar podcast/Spotify.
@@ -153,11 +152,11 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Revisar novamente vídeo completo, áudio, legendas, créditos, descrição e thumbnail; registrar revisão humana.
 - [ ] Obter aprovação explícita do fundador antes de publicar/agendar no YouTube.
 
-### P1 — NotebookLM: Episódio 01
+### P1 — NotebookLM: Episódio 01 (PAUSADO — D-016)
 - [x] Consolidar em um único pacote Markdown a pauta, dossiê de evidências, roteiro falado inicial, direção de arte e prompt do Video Overview: docs/notebooklm-ep01-source-pack.md.
 - [x] Incluir quatro revisões científicas com DOI/URLs e limites de generalização; contextualizar os percentuais 60% e 7% como proporções de estudos da revisão de Maki et al. (2026).
 - [ ] Fundador importar as quatro fontes científicas e o pacote editorial no notebook 2ex-lab | Produção YouTube.
-- [ ] Gerar Video Overview no NotebookLM e trazer o resultado para revisão de conteúdo, imagens, áudio e legendas.
+- Pausado por D-016: não gerar Video Overview nem executar importação/sincronização até nova decisão expressa.
 - [ ] Corrigir discrepâncias e obter aprovação explícita antes de qualquer publicação.
 
 
