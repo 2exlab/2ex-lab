@@ -170,3 +170,26 @@ A paleta nominal e a linguagem editorial acima estão confirmadas. Os códigos H
 Manter a identidade visual do 2ex-lab: ilustração editorial científica minimalista e sofisticada, paleta azul-marinho profundo + azul-petróleo + âmbar, tipografia limpa e legível, composição arejada, uma ideia por quadro, metáforas visuais precisas, tom acolhedor e adulto. Reproduzir a mesma gramática de contornos, formas, textura e proporções da imagem-mestra do episódio. Não acrescentar texto, números, gráficos ou símbolos não fornecidos; não usar clichês de neurodivergência, imagens genéricas de banco, estética infantil, 3D ou estilos mistos.
 
 Aplicar este guia em docs/audiovisual-editorial.md e no pacote específico de cada episódio. A direção de arte não substitui revisão científica, direitos de uso nem aprovação humana.
+
+
+## 14. Padrão vigente para YouTube Shorts — HyperFrames (D-015, 2026-12-04)
+
+Shorts são o formato audiovisual principal do 2ex-lab; documentários completos são complementares. HyperFrames é o centro de composição/produção, aproveitando o fluxo que o fundador já testou no Claude.
+
+### Linguagem padrão dos Shorts
+- Fundo bege claro monocromático, uniforme e sem textura decorativa.
+- Textos como elemento visual principal, com hierarquia tipográfica clara e consistência de alinhamento, margens e ritmo.
+- Narração como eixo da experiência; voz clara, cadência natural e pausas suficientes para compreensão.
+- Legendas de alta qualidade, sincronizadas, revisadas e fiéis à narração; conferir termos científicos, nomes, siglas e números.
+- Contraste suficiente, tipografia confortável em tela pequena, safe areas para interfaces do YouTube e tempo de leitura adequado.
+- Transições discretas e movimento apenas quando melhorar a compreensão. Evitar B-roll, imagens, ícones, animações e efeitos decorativos sem função explicativa.
+- Um conceito central por Short, com gancho honesto, desenvolvimento conciso e fechamento que preserve contexto e ressalvas científicas.
+
+### Regra de escopo e consistência
+Este padrão minimalista foi aprovado para Shorts com base na descrição do fundador de um resultado produzido com HyperFrames no Claude. O arquivo de vídeo não foi inspecionado diretamente nesta sessão; não alegar validação visual além do relato recebido. O padrão não substitui a direção de arte documental da seção 13 (D-013), que permanece aplicável a documentários completos quando a narrativa exigir recursos mais elaborados.
+
+### Produção e revisão
+HyperFrames deve ser o caminho de composição padrão. Priorizar templates reutilizáveis, arquivos e instruções portáveis, exportação local e ferramentas gratuitas. Não introduzir serviços pagos, Vercel ou novas plataformas. Revisar a peça final, narração, legendas, acessibilidade, referências, título e descrição. Nenhum upload, agendamento ou publicação sem autorização explícita.
+
+### NotebookLM pausado (D-016)
+NotebookLM não integra o fluxo ativo neste momento. Não executar importação, sincronização, autenticação ou geração de Video Overview. Preservar a integração existente como histórico até nova decisão do fundador.
