@@ -19,7 +19,7 @@ permissions:
 jobs:
   validate-and-render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       HYPERFRAMES_NO_TELEMETRY: "1"
     steps:
@@ -28,6 +28,9 @@ jobs:
 
       - name: Check local runner shell syntax
         run: bash -n scripts/render_hyperframes_short.sh
+
+      - name: Run offline HyperFrames adapter tests
+        run: python -m unittest discover -s tests -p 'test_hyperframes_short.py'
 
       - name: Set up Python
         uses: actions/setup-python@v5
