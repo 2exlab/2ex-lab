@@ -69,5 +69,79 @@ class EditorialPackageTests(unittest.TestCase):
             self.assertIn(expected, dossier)
         self.assertNotIn("PRIVATE ABSTRACT", dossier)
 
+    def test_real_lesecq_metadata_runs_through_package_generator(self):
+        """Exercise the real generator entry point with the selected Lesecq source metadata."""
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import build_editorial_package as generator
+
+        source = {
+            "doi": "10.1002/dys.70050",
+            "pmid": "42878111",
+            "pmcid": "PMC13670182",
+            "title": "Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC). A Comparison of Three Groups: Twice-Exceptional (TE) Children, GC Without SLD and Non-GC With SLD",
+            "authors": ["Laurent Lesecq", "Laurent Querne", "Julie Gornes", "Laura Buffo", "Louise Corbel", "Loïse Perrais", "Maëlys Kartner", "Anne Gaelle Le Moing", "Beatrice Bourdin", "Patrick Berquin"],
+            "publication_date": "2026-10-15",
+            "publication_date_note": "First published online by Wiley on 2026-10-15; PubMed issue date 2026 Nov.",
+            "venue": "Dyslexia, Volume 32, Issue 4, article e70050",
+            "type": ["Journal Article", "Comparative Study"],
+            "landing_page_url": "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050",
+            "source_databases": ["PubMed", "Wiley Online Library"],
+            "topic_ids": ["dupla-excepcionalidade-2e", "altas-habilidades-superdotacao", "dislexia-e-aprendizagem"],
+            "editorial_status": "selected-for-synthesis",
+            "provenance": [
+                {"source": "Wiley Online Library", "query": "DOI 10.1002/dys.70050",
+                 "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050",
+                 "retrieved_at": "2026-12-03T23:59:00-03:00"},
+                {"source": "PubMed", "query": "PMID 42878111",
+                 "source_url": "https://pubmed.ncbi.nlm.nih.gov/42878111/",
+                 "retrieved_at": "2026-12-03T23:59:00-03:00"},
+            ],
+            "access": {"is_open_access": True, "license": None, "license_url": None, "license_verified": None},
+            "metadata_conflicts": [
+                {"field": "publication_date",
+                 "values": ["2026-10-15 (Wiley first published online)", "2026-11 (PubMed issue date)"],
+                 "note": "Different publication-date conventions; retain both."}
+            ],
+            "editorial_note": "Metadata only. No abstract or full text stored. Retraction status not independently verified."
+        }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inbox = root / "inbox.json"
+            output = root / "editorial-packages"
+            inbox.write_text(json.dumps({"records": [source]}, ensure_ascii=False), encoding="utf-8")
+            env = {
+                "SELECT_DOIS": "",
+                "PACKAGE_SLUG": "lesecq-2026-real-run",
+                "PACKAGE_TITLE": "Lesecq et al. (2026) — 2e e dificuldades de aprendizagem",
+                "EDITORIAL_QUESTION": "O que o estudo investigou e quais são seus limites?",
+                "EDITORIAL_AUDIENCE": "Pessoas 2e, familiares, educadores e interessados em ciência",
+                "EDITORIAL_PILLAR": "Ciência e neurodiversidade",
+                "EDITORIAL_PROMISE": "Explicar desenho, contribuição e limites sem criar critérios diagnósticos",
+                "EDITORIAL_FORMATS": "vídeo",
+            }
+            with patch.object(generator, "INBOX", inbox), patch.object(generator, "OUT", output), patch.dict(os.environ, env, clear=False):
+                generator.main()
+
+            generated = output / "lesecq-2026-real-run.md"
+            self.assertTrue(generated.exists())
+            package = generated.read_text(encoding="utf-8")
+            for expected in (
+                "10.1002/dys.70050", "42878111", "PMC13670182",
+                "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050",
+                "https://pubmed.ncbi.nlm.nih.gov/42878111/",
+                "Não verificada; não presumir permissão de reprodução",
+                "publication_date", "D-014", "SEO/GEO para YouTube",
+                "Pacote NotebookLM", "Thumbnail e embalagem visual",
+                "Autorização de publicação:** Não concedida",
+            ):
+                self.assertIn(expected, package)
+            self.assertNotIn("abstract", package.casefold())
+            self.assertNotIn("PRIVATE", package)
+
 if __name__ == "__main__":
     unittest.main()
