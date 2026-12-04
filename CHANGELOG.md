@@ -215,3 +215,12 @@
 - CI agora valida explicitamente FFmpeg e FFprobe a partir do JSON do doctor, que por contrato sempre termina com exit code 0.
 - Telemetria desativada no workflow por HYPERFRAMES_NO_TELEMETRY=1.
 - A primeira execução de HyperFrames validation #12 ainda estava em andamento durante esta atualização; nova execução deve confirmar lint, check, snapshots e render.
+
+
+## 2026-12-04 — Ajuste de escala tipográfica e safe area
+
+- Aplicada a escala Brand Kit v2 ao quadro 1080 px: display 86 px (8% da largura) e body/body-small 22 px (2,03%).
+- Ajustados line-height e tracking para os valores dos estilos display-hero/body.
+- A assinatura foi elevada de bottom 7% para bottom 18%, evitando a faixa inferior ocupada pela interface de plataformas móveis.
+- Testes offline agora verificam escala e posição da assinatura.
+- CI verifica explicitamente safe area Shorts e fronteiras de transição.
