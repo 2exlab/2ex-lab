@@ -87,14 +87,14 @@ Gerar apenas os formatos que agreguem valor. Cada peça deve apontar para o arti
 | Artigo do site | Referência aprofundada e busca orgânica | Contexto, evidências, limitações, referências e SEO |
 | YouTube (vídeo) | Explicar uma ideia com narrativa | Roteiro autoral, exemplos cuidadosos, fontes na descrição |
 | Shorts | Descoberta e uma ideia memorável | Uma pergunta, uma explicação e uma ressalva essencial; chamada para aprofundar |
-| Podcast/Audio Overview | Formato futuro, fora do primeiro ciclo | Só retomar depois de validar o fluxo de vídeo no YouTube |
+| Podcast/Audio Overview | Formato futuro, fora do fluxo ativo | Reavaliar somente depois de validar e tornar sustentável a produção principal de Shorts via HyperFrames |
 | Slides/carrossel | Síntese visual | Uma ideia por quadro, linguagem acessível e referências finais |
 
 Não copiar o artigo integralmente para voz ou vídeo. Não criar volume repetitivo de vídeos com a mesma estrutura superficial. Não omitir ressalvas essenciais ao encurtar o conteúdo.
 
-### 7. Esteira científica integrada ao NotebookLM — requisito inegociável (D-011)
+### 7. Esteira científica compartilhada e produção audiovisual (D-011; D-015; D-016)
 
-O NotebookLM é o destino de produção audiovisual, mas o trabalho de pesquisa, seleção, verificação, síntese e adaptação deve ser preparado pelo próprio pipeline do 2ex-lab. Não reduzir esta etapa a colar um prompt e pesquisar fontes manualmente.
+A esteira científica do 2ex-lab é a fonte operacional de pauta, metadados, proveniência, dossiês e afirmações rastreáveis. A produção ativa de Shorts usa HyperFrames como centro de composição, conforme D-015. NotebookLM está pausado por D-016: não autenticar, importar fontes, sincronizar nem gerar Video Overview até nova decisão expressa do fundador. O código e a documentação existentes permanecem como histórico.
 
 #### Fluxo obrigatório
 
@@ -102,20 +102,20 @@ O NotebookLM é o destino de produção audiovisual, mas o trabalho de pesquisa,
 2. **Seleção e deduplicação:** agrupar registros equivalentes por DOI, PMID, PMCID, título normalizado e outros identificadores; priorizar relevância, qualidade metodológica, atualidade e acesso verificável.
 3. **Verificação:** confirmar título, autores, periódico, data, DOI/URL, tipo de publicação, estado de revisão por pares, população, método, resultados, limitações, financiamento/conflitos e indicadores de acesso/licença na fonte. A leitura da publicação original é obrigatória; não inferir dados ausentes nem copiar conteúdo protegido.
 4. **Dossiê científico:** organizar pergunta, método, população, resultados, limitações, o que se pode e não se pode concluir, referências completas e links persistentes. Distinguir evidência, interpretação e lacunas.
-5. **Adaptação audiovisual:** gerar público, promessa editorial, pergunta central, arco narrativo, roteiro falado autoral, instruções/prompt para NotebookLM, direção visual/storyboard, termos a pronunciar, dados que exigem visualização e ressalvas essenciais.
-6. **Pacote de episódio:** gerar um único arquivo Markdown com metadados bibliográficos, identificadores, links para as fontes originais, proveniência e informações de licença somente quando verificadas, além do dossiê, brief, estrutura de artigo, roteiro de trabalho, prompt e direção visual. Conforme D-014, não copiar nem armazenar abstracts/resumos de terceiros ou textos integrais, mesmo quando abertos ou gratuitos. A leitura da fonte original e a síntese autoral com revisão humana continuam obrigatórias. O pacote deve possuir um único link para reduzir a inclusão manual no NotebookLM a uma ação simples.
-7. **NotebookLM:** adicionar o pacote/link como fonte e produzir o Video Overview ou outro formato adequado, quando disponível. Não presumir que o NotebookLM sincronize o site ou aceite importação em lote.
+5. **Adaptação audiovisual:** gerar público, promessa editorial, pergunta central, arco narrativo, roteiro falado autoral, storyboard/direção visual, texto em tela, correspondência explícita entre falas e cenas, termos a pronunciar, dados que exigem visualização e ressalvas essenciais. Para Shorts, preparar a estrutura compatível com o adaptador HyperFrames.
+6. **Pacote de episódio:** gerar um único arquivo Markdown com metadados bibliográficos, identificadores, links para as fontes originais, proveniência e informações de licença somente quando verificadas, além do dossiê, brief, estrutura de artigo, roteiro falado, storyboard, falas correspondentes às telas, SEO/GEO e direção visual. Conforme D-014, não copiar nem armazenar abstracts/resumos de terceiros ou textos integrais, mesmo quando abertos ou gratuitos. A leitura da fonte original e a síntese autoral com revisão humana continuam obrigatórias. O pacote é material de trabalho versionado no GitHub, não publicação.
+7. **Composição ativa:** usar o adaptador local HyperFrames para transformar o roteiro/storyboard aprovado em projeto audiovisual. A CLI, a renderização, as legendas e a saída permanecem locais; não publicar nem agendar automaticamente. NotebookLM fica inativo por D-016.
 8. **Revisão:** verificar separadamente fidelidade científica, roteiro, narração, imagens, legendas, acessibilidade e metadados. Nenhuma publicação sem aprovação humana explícita.
 
 #### Arquitetura e limites de integração
 
-- Prioridade de implementação: esteira compartilhada de descoberta, deduplicação, verificação e geração de dossiês, reutilizável por artigos e vídeos; depois, adaptador de pacote por episódio para NotebookLM.
+- Prioridade de implementação: preservar a esteira compartilhada de descoberta, deduplicação, verificação e geração de dossiês; integrar os pacotes aprovados ao adaptador local HyperFrames para Shorts, sem duplicar pesquisa nem criar outra esteira.
 - Componentes propostos a consolidar com o que já existe: `research-discovery`, `evidence-curation`, `video-dossier` e `github-actions`. Inspecionar a automação existente antes de criar componentes duplicados.
 - A saída deve ser versionável e rastreável no GitHub, com fontes, datas de consulta, estado editorial e histórico de revisão.
-- Para NotebookLM pessoal, a entrega por um único link/página é o caminho operacional previsto enquanto não houver API oficial adequada. A inclusão direta só pode ser automatizada por API oficial, gratuita e autorizada.
+- A integração NotebookLM/API Gemini Notebook está implementada como histórico no PR #60, mas pausada por D-016. Não executar OAuth, importação, sincronização ou Video Overview até nova decisão expressa.
 - Não usar robôs de navegador, extensões, scraping autenticado, endpoints privados ou APIs não oficiais. Não depender de serviços pagos, cartões, billing ou créditos que violem a política de custo zero.
 - Não exigir que o fundador pesquise, copie, deduplique e organize manualmente cada fonte. Sua intervenção deve se concentrar na validação editorial e na revisão final.
-- NotebookLM é ferramenta de síntese/produção; nunca substitui as fontes científicas originais nem a verificação humana.
+- HyperFrames é ferramenta de composição/renderização, não fonte científica nem revisora editorial. A integração não altera D-014 nem substitui a revisão humana.
 - A esteira prepara materiais; não aprova nem publica artigos ou vídeos automaticamente.
 
 ### 8. Afiliados e monetização
@@ -188,13 +188,13 @@ O responsável pelo projeto deve concentrar sua participação em decisões de a
 
 ## Calendário inicial de publicação e engajamento
 
-A frequência deve ser regular e sustentável, sem transformar o projeto em uma obrigação diária. Começar com um ciclo experimental de quatro semanas, priorizando a conclusão de um primeiro vídeo principal no YouTube. Só depois de validar qualidade e esforço, derivar Shorts:
+A frequência não é uma meta fixa. D-015 define Shorts como formato audiovisual principal e documentários completos como complementares. O primeiro ciclo valida um Short real, seu esforço de produção e a qualidade da renderização antes de estabelecer qualquer cadência. Não impor quotas semanais nem criar obrigações diárias. Artigos continuam condicionados à qualidade e relevância da pauta.
 
-| Canal/formato | Frequência inicial | Papel |
+| Canal/formato | Cadência inicial | Papel |
 | --- | --- | --- |
-| YouTube Shorts | 2 por semana | Descoberta, alcance e entrada de novos públicos |
-| YouTube — episódio principal | 1 a cada 15 dias | Aprofundamento e construção de audiência |
-| Site — artigo científico | Até 1 por semana, somente com pauta validada | Referência aprofundada, SEO e GEO |
+| YouTube Shorts | Experimental; ajustar após o primeiro ciclo | Formato audiovisual principal e descoberta |
+| YouTube — documentário completo | Complementar, quando a pauta justificar | Aprofundamento narrativo |
+| Site — artigo científico | Conforme pauta validada e capacidade editorial | Referência aprofundada, SEO e GEO |
 
 ### Reaproveitamento sem duplicação mecânica
 
@@ -215,7 +215,7 @@ Se o calendário gerar sobrecarga, reduzir a frequência antes de comprometer qu
 
 ### Etapa futura: podcast e Spotify
 
-A distribuição em áudio e o Spotify ficam explicitamente fora do primeiro ciclo. Só retomar depois que o fluxo artigo → Video Overview → YouTube estiver validado, publicado e sustentável. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
+A distribuição em áudio e o Spotify ficam explicitamente fora do fluxo ativo. Só reavaliar depois de validar e tornar sustentável o fluxo artigo → pacote editorial → HyperFrames → revisão → YouTube. Não criar contas, feeds RSS ou integrações de podcast nesta etapa.
 
 ## Princípio transversal — ciência em diálogo com tecnologia (D-012)
 
