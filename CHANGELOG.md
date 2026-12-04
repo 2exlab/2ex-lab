@@ -292,3 +292,10 @@
 - Margens horizontais aumentadas para 15%; assinatura reposicionada para 26% da borda inferior. Nenhuma violação foi marcada como permitida.
 - O runner local agora preserva `reports/doctor.json` e `reports/check.json` e imprime um resumo de erros/avisos por categoria, evitando apagar os diagnósticos junto com os temporários.
 - A prévia de CI #56 validou o runner de um comando (53,2 s, 1080×1920), mas foi gerada antes dessas últimas correções de safe area. A validação do head mais recente segue em andamento.
+
+
+## 2026-12-04 — Provisionamento FFmpeg no CI
+
+- HyperFrames validation #62 falhou antes da geração do projeto: o runner Ubuntu tinha índices APT desatualizados e o download de um pacote retornou HTTP 404.
+- A instalação do FFmpeg foi corrigida para atualizar os índices antes de instalar, com limite de tempo em cada etapa.
+- Build site #448 passou; a execução HyperFrames do head atual precisa confirmar a correção de provisionamento.
