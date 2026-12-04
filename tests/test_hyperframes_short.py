@@ -21,7 +21,7 @@ class HyperFramesShortTests(unittest.TestCase):
     def test_rejects_mismatched_script_and_storyboard(self):
         altered = self.markdown.replace("| 9 | 2ex-lab", "| 10 | 2ex-lab")
         altered = altered.replace(
-            "| 10 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura |",
+            "| 10 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura | 2ex-lab. Ciência, tecnologia e experiência humana. |",
             "",
         )
         with self.assertRaisesRegex(ValueError, "mesma quantidade"):
