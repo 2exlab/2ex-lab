@@ -284,3 +284,11 @@
 - Ajustadas as margens horizontais para 15% e a assinatura para 26% da borda inferior, sem marcar colisões como permitidas.
 - Testes offline agora verificam esses limites, além do piso tipográfico de 28 px e dos holds intencionais.
 - A próxima execução HyperFrames precisa confirmar que os avisos de safe area foram eliminados; revisão humana permanece necessária.
+
+
+## 2026-12-04 — Ajuste de safe areas e diagnóstico persistente
+
+- O relatório oficial mostrou que a assinatura invadia a safe area inferior e títulos longos se aproximavam da borda direita.
+- Margens horizontais aumentadas para 15%; assinatura reposicionada para 26% da borda inferior. Nenhuma violação foi marcada como permitida.
+- O runner local agora preserva `reports/doctor.json` e `reports/check.json` e imprime um resumo de erros/avisos por categoria, evitando apagar os diagnósticos junto com os temporários.
+- A prévia de CI #56 validou o runner de um comando (53,2 s, 1080×1920), mas foi gerada antes dessas últimas correções de safe area. A validação do head mais recente segue em andamento.
