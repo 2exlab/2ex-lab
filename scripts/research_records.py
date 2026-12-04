@@ -58,7 +58,7 @@ def normalize_doi(value: object) -> str | None:
     if not value:
         return None
     doi = str(value).strip()
-    doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\\s*)", "", doi, flags=re.I)
+    doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", doi, flags=re.I)
     doi = doi.strip().rstrip(".,;")
     return doi.casefold() or None
 
@@ -66,13 +66,13 @@ def normalize_doi(value: object) -> str | None:
 def normalize_pmid(value: object) -> str | None:
     if value is None or str(value).strip() == "":
         return None
-    return re.sub(r"^pmid:\\s*", "", str(value).strip(), flags=re.I)
+    return re.sub(r"^pmid:\s*", "", str(value).strip(), flags=re.I)
 
 
 def normalize_pmcid(value: object) -> str | None:
     if value is None or str(value).strip() == "":
         return None
-    value = re.sub(r"^pmcid:\\s*", "", str(value).strip(), flags=re.I)
+    value = re.sub(r"^pmcid:\s*", "", str(value).strip(), flags=re.I)
     return value.upper()
 
 
@@ -95,7 +95,7 @@ def _year(record: dict) -> str | None:
     value = record.get("publication_date") or record.get("year")
     if not value:
         return None
-    match = re.match(r"^(\\d{4})", str(value).strip())
+    match = re.match(r"^(\d{4})", str(value).strip())
     return match.group(1) if match else None
 
 
