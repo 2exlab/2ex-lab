@@ -17,6 +17,8 @@ class HyperFramesShortTests(unittest.TestCase):
         self.assertEqual(len(self.visual), 9)
         self.assertIn("Altas habilidades", self.spoken[0])
         self.assertIn("ALTAS HABILIDADES", self.visual[0])
+        self.assertEqual(self.spoken[4], "Uma habilidade pode compensar parcialmente uma dificuldade.")
+        self.assertEqual(self.spoken[5], "E uma dificuldade pode esconder parte do potencial.")
 
     def test_rejects_mismatched_script_and_storyboard(self):
         altered = self.markdown.replace("| 9 | 2ex-lab", "| 10 | 2ex-lab")
@@ -24,7 +26,7 @@ class HyperFramesShortTests(unittest.TestCase):
             "| 10 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura | 2ex-lab. Ciência, tecnologia e experiência humana. |",
             "",
         )
-        with self.assertRaisesRegex(ValueError, "mesma quantidade"):
+        with self.assertRaisesRegex(ValueError, "preservar integralmente"):
             parse_short(altered)
 
     def test_generates_vertical_brand_kit_project_and_srt(self):
