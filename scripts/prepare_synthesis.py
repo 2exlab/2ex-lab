@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
-"""Build evidence-review dossiers for records explicitly selected by an editor.
-
-This step organizes traceable metadata and review questions. It does not generate
-scientific findings, infer results, or reproduce copyrighted abstracts/full text.
-"""
+"""Build evidence-review dossiers for explicitly selected scientific records."""
 from __future__ import annotations
-
-import json
-import os
-import re
+import json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    from scripts.research_records import normalize_doi
+except ModuleNotFoundError:
+    from research_records import normalize_doi
 
 ROOT = Path(__file__).resolve().parents[1]
 INBOX = ROOT / "data" / "discovery" / "inbox.json"
 OUT = ROOT / "data" / "synthesis"
 SELECTED_STATUS = "selected-for-synthesis"
 
-
 def safe_slug(value: str) -> str:
     value = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
     return value[:72] or "untitled-record"
-
 
 def md(value: object) -> str:
     if value is None or value == "":
@@ -30,25 +25,46 @@ def md(value: object) -> str:
         return ", ".join(str(item) for item in value) or "Não informado na fonte consultada."
     return str(value).replace("\n", " ").strip()
 
+def _safe_url(value: object) -> str | None:
+    value = str(value or "").strip()
+    return value if value.startswith(("https://", "http://")) else None
 
 def render(record: dict) -> str:
-    title = md(record.get("title"))
-    doi = record.get("doi")
-    doi_link = f"https://doi.org/{doi}" if doi else None
-    source = record.get("landing_page_url") or record.get("openalex_id")
+    title, doi = md(record.get("title")), record.get("doi")
+    source = _safe_url(record.get("landing_page_url"))
     source_link = f"[Registro na fonte]({source})" if source else "Link da fonte não disponível."
-    if doi_link:
-        source_link += f" · [DOI]({doi_link})"
-
-    topics = record.get("topic_ids") or [record.get("topic_id")]
-    topics = [topic for topic in topics if topic]
+    if doi:
+        source_link += f" · [DOI](https://doi.org/{doi})"
+    topics = [topic for topic in (record.get("topic_ids") or [record.get("topic_id")]) if topic]
     authors = record.get("authors") or []
+    access = record.get("access") if isinstance(record.get("access"), dict) else {}
+    provenance = record.get("provenance") if isinstance(record.get("provenance"), list) else []
+    provenance_lines = []
+    for item in provenance:
+        if not isinstance(item, dict):
+            continue
+        url = _safe_url(item.get("source_url"))
+        source_value, query, retrieved = md(item.get("source")), md(item.get("query")), md(item.get("retrieved_at"))
+        link = f" · [consulta]({url})" if url else ""
+        provenance_lines.append(f"- **{source_value}:** consulta {query}; coletado em {retrieved}{link}")
+    if not provenance_lines:
+        provenance_lines = ["- Proveniência detalhada não disponível no registro."]
+    license_verified = access.get("license_verified") is True
+    license_text = md(access.get("license")) if license_verified else "Não verificada. Não presumir permissão de reprodução."
+    license_url = _safe_url(access.get("license_url")) if license_verified else None
+    license_line = f"{license_text} · [licença]({license_url})" if license_url else license_text
+    conflicts = record.get("metadata_conflicts") or []
+    conflict_lines = [f"- Campo {md(item.get('field'))}: {md(item.get('values'))}" for item in conflicts if isinstance(item, dict)]
+    if not conflict_lines:
+        conflict_lines = ["- Nenhum conflito bibliográfico registrado pelas bases consultadas."]
     return f"""---
 title: {json.dumps(title, ensure_ascii=False)}
 doi: {json.dumps(doi, ensure_ascii=False)}
-openalex_id: {json.dumps(record.get("openalex_id"), ensure_ascii=False)}
+pmid: {json.dumps(record.get('pmid'), ensure_ascii=False)}
+pmcid: {json.dumps(record.get('pmcid'), ensure_ascii=False)}
+openalex_id: {json.dumps(record.get('openalex_id'), ensure_ascii=False)}
 editorial_status: evidence-dossier
-generated_at: {datetime.now(timezone.utc).isoformat(timespec="seconds")}
+generated_at: {datetime.now(timezone.utc).isoformat(timespec='seconds')}
 ---
 
 # {title}
@@ -56,27 +72,38 @@ generated_at: {datetime.now(timezone.utc).isoformat(timespec="seconds")}
 ## Identificação bibliográfica
 
 - **Autores:** {md(authors)}
-- **Data de publicação:** {md(record.get("publication_date"))}
-- **Periódico/fonte:** {md(record.get("venue"))}
-- **Tipo de publicação:** {md(record.get("type"))}
+- **Data de publicação:** {md(record.get('publication_date'))}
+- **Periódico/fonte:** {md(record.get('venue'))}
+- **Tipo de publicação:** {md(record.get('type'))}
 - **DOI:** {md(doi)}
-- **Acesso aberto indicado pelo OpenAlex:** {md(record.get("is_open_access"))}
-- **Citações registradas pelo OpenAlex:** {md(record.get("cited_by_count"))}
+- **PMID:** {md(record.get('pmid'))}
+- **PMCID:** {md(record.get('pmcid'))}
+- **OpenAlex ID:** {md(record.get('openalex_id'))}
+- **Acesso aberto indicado pela fonte:** {md(access.get('is_open_access', record.get('is_open_access')))}
+- **Licença verificada:** {license_line}
 - **Categorias de descoberta:** {md(topics)}
-- **Origem dos metadados:** {md(record.get("source_database"))}
+- **Bases que forneceram metadados:** {md(record.get('source_databases') or record.get('source_database'))}
 - **Fonte primária:** {source_link}
 
-## Estado da evidência
+## Proveniência dos metadados
+
+{chr(10).join(provenance_lines)}
+
+## Conflitos e avisos bibliográficos
+
+{chr(10).join(conflict_lines)}
+
+## Estado da evidência — verificar na publicação original
 
 - **Situação de revisão por pares:** A confirmar diretamente na fonte editorial.
-- **Retratação/correção:** Verificar avisos de retratação, correção ou expressão de preocupação.
-- **Licença e permissões:** Verificar antes de reproduzir texto, tabelas, figuras ou dados.
-- **Conflitos de interesse e financiamento:** Extrair e conferir no artigo original.
+- **Retratação/correção/expressão de preocupação:** Verificar em registros oficiais e na publicação.
+- **Financiamento e conflitos de interesse:** Extrair e conferir no artigo original.
 - **Protocolo/registro prévio:** Verificar quando aplicável.
+- **População e contexto:** Pendente de leitura da fonte primária.
 
-## Síntese científica — preencher após leitura da fonte
+## Registro de leitura científica — preenchimento humano obrigatório
 
-> Não há resultados ou conclusões preenchidos automaticamente neste dossiê. Os campos abaixo exigem leitura e verificação do artigo original.
+> Nenhum resultado, método, limitação ou conclusão é inferido dos metadados. Leia a publicação original e registre abaixo notas autorais, sem copiar abstracts/resumos ou texto integral.
 
 ### Pergunta e objetivo
 Pendente de leitura.
@@ -87,70 +114,72 @@ Pendente de leitura.
 ### População, amostra, dados ou materiais
 Pendente de leitura.
 
-### Resultados principais
-Pendente de leitura. Registrar estimativas, unidades, intervalos de confiança e valores relevantes quando disponíveis.
+### Resultados principais e medidas
+Pendente de leitura. Registrar estimativas, unidades, intervalos de confiança e valores relevantes após conferência na publicação.
 
 ### Limitações declaradas pelos autores
 Pendente de leitura.
 
-### Limitações identificadas na revisão
-Pendente de avaliação independente.
+### Limitações identificadas na revisão independente
+Pendente de avaliação.
 
-### Conclusão proporcional às evidências
+### O que a fonte permite afirmar
 Pendente de leitura e avaliação.
 
-## Avaliação crítica
+### O que a fonte não permite afirmar
+Pendente de leitura e avaliação.
 
-- [ ] A fonte primária foi aberta e conferida.
-- [ ] Título, autores, data e DOI correspondem à publicação.
+### Relação com outras evidências e divergências
+Pendente de leitura comparativa.
+
+## Avaliação crítica e integridade da fonte
+
+- [ ] A publicação original foi aberta e lida; metadados de indexadores não substituíram a leitura.
+- [ ] Título, autores, data, periódico e identificadores correspondem à publicação.
 - [ ] Tipo de estudo e estado de revisão por pares foram confirmados.
-- [ ] Métodos e tamanho amostral foram extraídos.
+- [ ] Métodos, população e tamanho amostral foram conferidos.
 - [ ] Resultados foram conferidos nas tabelas/figuras originais.
-- [ ] Limitações e potenciais vieses foram avaliados.
-- [ ] Retratações, correções e conflitos de interesse foram verificados.
-- [ ] A conclusão não excede o que os dados permitem afirmar.
-- [ ] Referências relevantes foram rastreadas.
+- [ ] Limitações, vieses e validade externa foram avaliados.
+- [ ] Retratações, correções, financiamento e conflitos foram verificados.
+- [ ] Licença foi conferida na fonte; OA/gratuidade não foram tratados como licença.
+- [ ] Nenhum abstract/resumo ou texto integral de terceiro foi copiado para este repositório.
+- [ ] Cada afirmação editorial está ligada a uma fonte verificável.
 
-## Decisão editorial
+## Decisão editorial humana
 
 - **Recomendação:** Pendente.
-- **Revisor responsável:** Pendente.
+- **Revisor humano responsável:** Pendente.
 - **Data da revisão:** Pendente.
+- **Decisão:** Pendente (seleção para dossiê não equivale a aprovação de publicação).
 - **Justificativa:** Pendente.
 
 ---
-*Documento de trabalho do 2ex-lab. Metadados de descoberta não equivalem a validação científica, endosso editorial ou revisão por pares.*
+*Documento interno de trabalho do 2ex-lab. Metadados de descoberta não equivalem a validação científica, endosso editorial ou revisão por pares.*
 """
-
 
 def main() -> None:
     if not INBOX.exists():
         raise SystemExit("Discovery inbox not found. Run the literature discovery workflow first.")
-    payload = json.loads(INBOX.read_text(encoding="utf-8"))
-    records = payload.get("records", [])
-    # Optional: DOIs passed by the workflow input, so the editor need not edit the inbox JSON.
-    requested = {
-        item.strip().lower().removeprefix("https://doi.org/")
-        for item in os.environ.get("SELECT_DOIS", "").split(",")
-        if item.strip()
-    }
-    known = {(r.get("doi") or "").lower() for r in records}
-    for missing in sorted(requested - known):
-        print(f"Warning: DOI not found in discovery inbox: {missing}")
-    selected = [
-        r for r in records
-        if r.get("editorial_status") == SELECTED_STATUS or (r.get("doi") or "").lower() in requested
-    ]
+    records = json.loads(INBOX.read_text(encoding="utf-8")).get("records", [])
+    requested = set()
+    for item in os.environ.get("SELECT_DOIS", "").split(","):
+        if not item.strip():
+            continue
+        doi = normalize_doi(item.strip())
+        if not doi:
+            raise SystemExit(f"Invalid DOI in editorial selection: {item.strip()}")
+        requested.add(doi)
+    known = {normalize_doi(record.get("doi")) for record in records if record.get("doi")}
+    missing = sorted(requested - known)
+    if missing:
+        raise SystemExit("Requested DOI(s) missing from inbox: " + ", ".join(missing) + ". No partial dossiers generated.")
+    selected = [record for record in records if record.get("editorial_status") == SELECTED_STATUS or normalize_doi(record.get("doi")) in requested]
     if not selected:
-        raise SystemExit(
-            "No records selected. In data/discovery/inbox.json, change editorial_status "
-            f"to '{SELECTED_STATUS}' only for records approved for synthesis."
-        )
-
+        raise SystemExit("No records selected. Mark records selected-for-synthesis or provide exact DOIs in workflow input.")
     OUT.mkdir(parents=True, exist_ok=True)
     created = 0
     for record in selected:
-        identifier = record.get("doi") or record.get("openalex_id") or record.get("title", "")
+        identifier = record.get("doi") or record.get("pmid") or record.get("pmcid") or record.get("openalex_id") or record.get("title", "")
         slug = safe_slug(str(identifier).replace("https://openalex.org/", "openalex-"))
         target = OUT / f"{slug}.md"
         if target.exists():
@@ -159,7 +188,6 @@ def main() -> None:
         target.write_text(render(record), encoding="utf-8")
         created += 1
     print(f"Evidence dossiers created: {created}; selected records: {len(selected)}.")
-
 
 if __name__ == "__main__":
     main()

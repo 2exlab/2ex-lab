@@ -1,4 +1,4 @@
-name: Scientific metadata contract tests
+name: Scientific metadata and editorial package tests
 
 on:
   pull_request:
@@ -6,8 +6,11 @@ on:
       - "scripts/research_records.py"
       - "scripts/research_adapters.py"
       - "scripts/discover_research.py"
+      - "scripts/prepare_synthesis.py"
+      - "scripts/build_editorial_package.py"
       - "tests/test_research_records.py"
       - "tests/test_research_adapters.py"
+      - "tests/test_editorial_package.py"
   push:
     branches:
       - main
@@ -15,8 +18,11 @@ on:
       - "scripts/research_records.py"
       - "scripts/research_adapters.py"
       - "scripts/discover_research.py"
+      - "scripts/prepare_synthesis.py"
+      - "scripts/build_editorial_package.py"
       - "tests/test_research_records.py"
       - "tests/test_research_adapters.py"
+      - "tests/test_editorial_package.py"
 
 permissions:
   contents: read
