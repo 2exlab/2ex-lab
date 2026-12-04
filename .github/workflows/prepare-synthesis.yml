@@ -1,12 +1,45 @@
-name: Prepare evidence dossiers
+name: Prepare evidence dossiers and editorial package
 
 on:
   workflow_dispatch:
     inputs:
       dois:
-        description: "Opcional: DOIs separados por vírgula para incluir sem editar o inbox"
+        description: "Opcional: DOIs exatos separados por vírgula; sem isso, usa registros marcados selected-for-synthesis"
         required: false
         default: ""
+      package_slug:
+        description: "Identificador curto e estável da pauta (ex.: 2e-e-aprendizagem)"
+        required: true
+        type: string
+      package_title:
+        description: "Título de trabalho da pauta"
+        required: false
+        default: ""
+      question:
+        description: "Pergunta central definida editorialmente"
+        required: false
+        default: ""
+      audience:
+        description: "Público principal"
+        required: false
+        default: ""
+      pillar:
+        description: "Pilar editorial"
+        required: false
+        default: ""
+      promise:
+        description: "Promessa editorial e limites"
+        required: false
+        default: ""
+      formats:
+        description: "Formatos a preparar"
+        required: true
+        type: choice
+        options:
+          - "artigo e vídeo"
+          - "artigo"
+          - "vídeo"
+        default: "artigo e vídeo"
 
 permissions:
   contents: write
@@ -26,21 +59,34 @@ jobs:
         env:
           SELECT_DOIS: ${{ inputs.dois }}
         run: python scripts/prepare_synthesis.py
+      - name: Build shared editorial package
+        env:
+          SELECT_DOIS: ${{ inputs.dois }}
+          PACKAGE_SLUG: ${{ inputs.package_slug }}
+          PACKAGE_TITLE: ${{ inputs.package_title }}
+          EDITORIAL_QUESTION: ${{ inputs.question }}
+          EDITORIAL_AUDIENCE: ${{ inputs.audience }}
+          EDITORIAL_PILLAR: ${{ inputs.pillar }}
+          EDITORIAL_PROMISE: ${{ inputs.promise }}
+          EDITORIAL_FORMATS: ${{ inputs.formats }}
+        run: python scripts/build_editorial_package.py
       - name: Open editorial review pull request
         uses: peter-evans/create-pull-request@v7
         with:
           branch: automation/evidence-dossiers
           delete-branch: true
-          commit-message: "research: prepare evidence review dossiers"
-          title: "Evidence dossiers ready for scientific review"
+          commit-message: "research: prepare evidence dossiers and editorial package"
+          title: "Evidence dossiers and editorial package ready for human review"
           body: |
-            ## Editorial review required
+            ## Editorial and scientific review required
 
-            This PR contains structured evidence-review dossiers for records explicitly
-            selected by an editor in the discovery inbox.
+            This PR contains metadata-only evidence dossiers and one shared Markdown
+            workspace for the selected article/video topic. The generators do not
+            create scientific findings, conclusions, or publication-ready copy.
 
-            The generator does not create findings or conclusions. Review the primary
-            sources, complete the critical appraisal, and verify all bibliographic data.
-            Do not merge or publish a research article solely because a dossier exists.
+            Read every primary publication, complete the critical appraisal, and
+            verify every claim. D-014 prohibits copying third-party abstracts and
+            full text. Do not merge or publish solely because this package exists.
           add-paths: |
             data/synthesis/
+            data/editorial-packages/
