@@ -1,6 +1,6 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
-**Estado:** proposta técnica para revisão; não é autorização para implementar, publicar conteúdo ou alterar a política editorial.  
+**Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
 **Baseline verificada:** `main` em `f9bf5814e2f35bf933444cff7bab0bfaaba402bf` (PR #43 integrado; build #314 e deploy #91 aprovados).
 
 ## 1. Objetivo
@@ -73,15 +73,15 @@ Após seleção editorial, gerar um único Markdown autocontido e versionado, li
 
 O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega deve ocorrer por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A importação no NotebookLM permanece manual até existir API oficial, gratuita e autorizada.
 
-## 4. Política de abstracts, textos integrais e licenças — decisão pendente
+## 4. Política de abstracts, textos integrais e licenças — D-014 aprovada
 
-Há uma divergência documental que precisa ser resolvida antes de implementar qualquer cópia de conteúdo:
-- `docs/evidence-dossiers.md` e o gerador atual proíbem copiar abstracts/texto integral para o repositório.
-- D-011 e `docs/editorial-multiformat-pipeline.md` preveem resumos e textos integrais OA quando legalmente disponíveis.
+**Decisão vigente:** armazenar somente metadados bibliográficos, identificadores, links para as fontes originais e informações de acesso/licença quando verificadas. Não copiar, armazenar nem republicar abstracts/resumos de terceiros ou textos integrais.
 
-**Recomendação técnica conservadora para a implementação inicial:** guardar metadados, identificadores, links, indicação de acesso e licença verificada; não persistir nem redistribuir abstracts ou texto integral. O dossiê pode receber síntese autoral produzida após leitura humana e ligada às fontes. "OA" ou acesso gratuito não basta, por si só, para concluir que a reprodução é permitida. Qualquer ingestão de texto integral deve ser limitada a conteúdo com licença explícita e compatível, registrada por artigo, sem contornar paywall ou restrição.
+Não presumir que acesso aberto, gratuidade ou presença de um abstract em uma API conceda permissão de reprodução. Registrar a licença e sua URL apenas quando confirmadas na fonte; ausência ou ambiguidade permanece como “não verificada”. Flags OA são indicadores de acesso, não prova de licença.
 
-Esta recomendação não altera a decisão editorial: a escolha final do fundador deve ser registrada em `DECISIONS.md` antes de habilitar armazenamento de abstracts ou texto integral.
+O dossiê e o pacote editorial podem conter síntese original do 2ex-lab após leitura e verificação humana, com atribuição e links rastreáveis, sem reproduzir trechos protegidos. Adaptadores e geradores não devem persistir nem encaminhar abstracts ou texto integral a etapas posteriores.
+
+Qualquer revisão dessa política exige nova decisão expressa do fundador e análise de direitos por fonte/conteúdo. A decisão está registrada em `DECISIONS.md` como D-014.
 
 ## 5. Sequência de implementação sugerida
 
@@ -143,6 +143,6 @@ Esta recomendação não altera a decisão editorial: a escolha final do fundado
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** revisão do fundador da proposta e decisão sobre política de abstracts/textos integrais. Até esse portão, não implementar ingestão de texto protegido, não alterar produção e não publicar conteúdo.
+**Próximo portão:** implementar a Fase A (contrato, normalização, deduplicação e testes offline) em branch isolada. A aprovação D-014 não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
 
 **Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
