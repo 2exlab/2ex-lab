@@ -1,3 +1,14 @@
+# CHANGELOG — Operação do projeto
+
+## 2026-12-04 — Shorts minimalistas com HyperFrames e estratégia SEO/GEO (D-015 a D-017)
+- Registrado que Shorts são o formato audiovisual principal; documentários completos permanecem complementares.
+- HyperFrames definido como centro de composição/produção audiovisual, aproveitando o fluxo já testado pelo fundador no Claude.
+- Padrão de Shorts: fundo bege claro monocromático, textos com hierarquia tipográfica, narração e legendas sincronizadas de alta qualidade; minimalismo, legibilidade móvel e transições discretas. A descrição do fundador é a referência disponível; o vídeo não foi inspecionado diretamente.
+- NotebookLM pausado: integrações existentes permanecem como histórico, sem execução nem remoção.
+- Contexto OpenSEO do projeto preenchido; pesquisa inicial de keywords no Brasil/PT e análise de cinco SERPs móveis realizadas. Search Console conectado, sem consultas retornadas no período 2026-09-01 a 2026-12-01.
+- Criado docs/seo-geo-strategy.md com métricas iniciais, limitações, SERPs, clusters e método de priorização. Nenhuma keyword foi salva e nenhum conteúdo publicado.
+- Preservados investimento zero, sem Vercel, tempo fragmentado/assíncrono do fundador, revisão humana e autorização explícita para publicação.
+
 ## 2026-12-04 — Pacote audiovisual do estudo Lesecq e integração oficial com Gemini Notebook
 - PR #55 integrado (`d7655b6`): pacote interno de pré-produção para o artigo já publicado sobre Lesecq et al. (2026), com roteiro falado, dossiê autoral, storyboard, direção visual D-013, SEO/GEO, descrição, tags, thumbnail e checklist de acessibilidade.
 - PR #56 integrado (`d82f4ea`): gerador de pacotes passou a incluir estruturas próprias de YouTube (SEO/GEO, thumbnail, NotebookLM, direção visual e acessibilidade).
