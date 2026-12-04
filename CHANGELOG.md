@@ -250,3 +250,10 @@
 - O MP4 permanece somente em artifacts/hyperframes/short-001/renders/, diretório ignorado pelo Git. Nenhum upload, share, preview público, deploy ou publicação.
 - Telemetria HyperFrames é desativada; CLI 0.10.15 e GSAP 3.14.2 permanecem fixados.
 - A sintaxe Bash é verificada no workflow HyperFrames validation.
+
+
+## 2026-12-04 — CI e uso local unificados
+
+- Simplificado .github/workflows/hyperframes-validation.yml para executar scripts/render_hyperframes_short.sh, o mesmo comando documentado para o fundador.
+- Removida a duplicação de comandos HyperFrames entre CI e execução local; um único fluxo passa a ser a fonte operacional.
+- O runner usa diretório temporário no CI, verifica o MP4 e apaga a pasta inteira; não há upload de artefatos ou preview público.
