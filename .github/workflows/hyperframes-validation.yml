@@ -45,6 +45,7 @@ jobs:
             ffmpeg -version | sed -n '1p'
             ffprobe -version | sed -n '1p'
           else
+            timeout 180 sudo apt-get update -qq
             timeout 180 sudo apt-get install --no-install-recommends --yes ffmpeg
           fi
 
