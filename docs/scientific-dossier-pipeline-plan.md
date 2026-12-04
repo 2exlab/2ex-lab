@@ -1,6 +1,6 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
-**Estado:** Fases A–D integradas; Fase E validada até geração de pacote e implementação da ingestão oficial no Gemini Notebook. Autenticação e primeira sincronização pessoal ainda pendentes. Não autoriza publicação de conteúdo científico ou audiovisual.  
+**Estado:** Fases A–D integradas; geração de pacote validada. A integração Gemini Notebook/NotebookLM do PR #60 está pausada por D-016 e não deve ser executada. O adaptador local HyperFrames para Shorts está em desenvolvimento no PR #63; renderização real ainda pendente. Não autoriza publicação de conteúdo científico ou audiovisual.  
 **Baseline verificada:** `main` após PR #60: `264cd019dafdbb97464d9ba6f1638c9140feca27`.
 
 ## 1. Objetivo
@@ -68,10 +68,10 @@ Após seleção editorial, gerar um único Markdown autocontido e versionado, li
 - síntese editorial rastreável, com cada afirmação ligada à fonte correspondente;
 - divergências, limitações, lacunas e nível de confiança qualitativo justificado;
 - estrutura narrativa e roteiro autoral em linguagem falada;
-- instruções para NotebookLM ou ferramenta escolhida, sem tratar sua saída como evidência;
+- instruções de produção para o formato escolhido, sem tratar saídas de ferramentas como evidência;
 - direção de arte, plano visual, acessibilidade e checklist de revisão humana.
 
-O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega deve ocorrer por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A Gemini Notebook API oficial está em Public Preview e é gratuita durante a prévia; o sincronizador local pode enviar o pacote Markdown autoral e o artigo autoral do 2ex-lab. Exige conta Google pessoal, projeto Cloud, OAuth com escopo notebook e cabeçalho x-goog-user-project. Não colocar tokens em GitHub Actions. A API ainda não gera Video Overview (geração de artefatos está no roadmap), portanto a criação do vídeo permanece na interface. Aplicar D-014: não ingerir URLs de artigos de terceiros, abstracts ou textos integrais como fontes no notebook; manter os links bibliográficos no pacote como referências externas. Ver docs/notebooklm-integration.md.
+O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega ocorre por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A integração Gemini Notebook/NotebookLM e o sincronizador local do PR #60 permanecem preservados como histórico, mas estão pausados por D-016: não executar OAuth, ingestão, sincronização ou Video Overview até nova decisão expressa. A saída audiovisual ativa para Shorts é o adaptador local HyperFrames descrito em docs/hyperframes-integration.md e scripts/build_hyperframes_short.py; ele recebe roteiro/storyboard revisados, não pesquisa fontes nem valida ciência. D-014 permanece integralmente vigente: não ingerir URLs de artigos de terceiros, abstracts ou textos integrais em ferramentas de produção.
 
 ## 4. Política de abstracts, textos integrais e licenças — D-014 aprovada
 
@@ -117,15 +117,15 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Incluir fontes, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas separadas para artigo e vídeo.
 - [x] Preservar D-014 e os portões independentes de revisão humana; não criar página pública, publicar ou agendar.
 
-**Fase E — validação operacional (pacote validado; ingestão pessoal pendente)**
+**Fase E — validação operacional (pacote validado; NotebookLM pausado por D-016)**
 - [x] Executar descoberta real controlada: inbox de 229 registros, sem warnings, em [run #47248641894](https://github.com/2exlab/2exlab.github.io/actions/runs/47248641894). O estudo Lesecq (2026) ficou fora da janela de 30 dias e foi adicionado por backfill editorial manual no PR #53; não atribuir essa pauta à descoberta automática.
 - [x] Selecionar editorialmente uma amostra real: Lesecq et al. (2026), DOI 10.1002/dys.70050; metadados selecionados, dossiê e limites revisados.
 - [x] Executar o ponto de entrada real de `scripts/build_editorial_package.py` com os metadados selecionados; verificar DOI/PMID/PMCID, proveniência, links, licença não verificada, conflito de datas e ausência de conteúdo protegido.
 - [x] Corrigir o gerador para preservar conflitos bibliográficos em vez de omiti-los; a diferença entre publicação online (2026-10-15) e fascículo (2026-11) permanece visível.
 - [x] Integrar suíte offline ao build; 39 testes aprovados, incluindo geração real com fixture derivada do registro selecionado, em [execução #47259879103](https://github.com/2exlab/2exlab.github.io/actions/runs/47259879103).
 - [x] Revisar o pacote audiovisual e integrar o sincronizador oficial Gemini Notebook, com dry-run por padrão, OAuth local e D-014; PR #60.
-- [ ] Executar OAuth com conta Google pessoal e sincronizar o pacote autoral + artigo 2ex-lab até estado `ACTIVE`. Se for solicitado cartão/faturamento, interromper.
-- [ ] Gerar Video Overview na interface (não há endpoint de geração na API atual), revisar e registrar a saída.
+- Pausado por D-016: não executar OAuth, sincronização, importação de fontes ou Video Overview até nova decisão expressa do fundador.
+- Próximo portão audiovisual ativo: validar o template/adaptador HyperFrames do PR #63 com lint/check, render local e inspeção humana em tela móvel.
 
 ## 6. Critérios de aceite
 
@@ -158,6 +158,6 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** concluir a autenticação pessoal e a primeira sincronização Gemini Notebook. O inbox completo de descoberta continua em PR #52 (não integrado); a seleção Lesecq foi backfill manual em PR #53. A integração técnica não autoriza ingestão de fontes de terceiros, publicação automática ou publicação de vídeo.
+**Próximo portão:** confirmar a execução agendada conjunta dos provedores científicos e validar a renderização real do adaptador HyperFrames para Shorts. A autenticação e a primeira sincronização Gemini Notebook permanecem pausadas por D-016. O inbox completo de descoberta continua em PR #52 (não integrado); a seleção Lesecq foi backfill manual em PR #53. A integração técnica não autoriza ingestão de fontes de terceiros, publicação automática ou publicação de vídeo.
 
 **Controle de revisão:** arquitetura/D-014 no PR #44; Fase A no PR #46; Fase B no PR #49; Fases C/D no PR #50.
