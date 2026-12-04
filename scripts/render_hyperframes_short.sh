@@ -59,16 +59,16 @@ if missing:
     raise SystemExit("HyperFrames requirements failed: " + ", ".join(missing))
 PY
 
-npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$REPORT_DIR/check.json"
+CHECK_EXIT=0
+npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$REPORT_DIR/check.json" || CHECK_EXIT=$?
 
-python3 - "$REPORT_DIR/check.json" <<'PY'
+python3 - "$REPORT_DIR/check.json" "$CHECK_EXIT" <<'PY'
 import json
 import sys
 from pathlib import Path
 
 report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-if report.get("ok") is not True or report.get("browserSkipped") is not False:
-    raise SystemExit("HyperFrames check did not pass; inspect its JSON report.")
+check_exit = int(sys.argv[2])
 for section in ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio"):
     result = report.get(section)
     if isinstance(result, dict):
@@ -76,8 +76,12 @@ for section in ("lint", "runtime", "layout", "motion", "contrast", "craft", "aud
             section, result.get("errorCount", 0), result.get("warningCount", 0), result.get("infoCount", 0)
         ))
         for finding in result.get("findings", []):
-            if finding.get("severity") == "warning":
-                print("    warning[{}]: {}".format(finding.get("code", "unknown"), finding.get("message", "")))
+            if finding.get("severity") in ("warning", "error"):
+                print("    {}[{}]: {}".format(
+                    finding.get("severity"), finding.get("code", "unknown"), finding.get("message", "")
+                ))
+if check_exit != 0 or report.get("ok") is not True or report.get("browserSkipped") is not False:
+    raise SystemExit("HyperFrames check did not pass; full report preserved at reports/check.json.")
 PY
 
 npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
