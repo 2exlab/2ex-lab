@@ -33,7 +33,7 @@ Para usar uma gravação local como narração, informe primeiro a pasta de saí
 bash scripts/render_hyperframes_short.sh artifacts/hyperframes/short-001 /caminho/narracao.wav
 ```
 
-Esse único comando gera o projeto, verifica dependências, executa lint/check de contraste e safe areas, captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; o diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
+Esse único comando gera o projeto, verifica dependências, executa check (que já inclui lint, runtime, layout, movimento e contraste), captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; o diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
 
 Para gerar apenas o projeto, sem renderizar:
 
@@ -58,7 +58,6 @@ Requisitos do render local: Node.js >=22.19.0, FFmpeg/FFprobe e Chrome fixado pe
 - export HYPERFRAMES_NO_TELEMETRY=1
 - npx --yes hyperframes@0.10.15 browser ensure
 - npx --yes hyperframes@0.10.15 doctor --json
-- npx --yes hyperframes@0.10.15 lint
 - npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions
 - npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
 - npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
@@ -71,10 +70,10 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Fundo brand-light #EFCD92.
 - Texto principal e legendas: ink #1D2321. O token ink-muted #555F59 tem contraste aproximado de 4,36:1 sobre brand-light, abaixo de 4,5:1 para texto comum; por isso não é usado nas legendas desta composição. brand-accent #1B5E41 tem contraste aproximado de 5,07:1.
 - Acento brand-accent #1B5E41.
-- Inter 700/400; display 86 px (8% da largura do quadro), body 22 px (2,03%), conforme Brand Kit v2.
+- Inter 700/400; display 86 px (8% da largura do quadro). Para leitura em celular, eyebrow, legenda e assinatura usam 28 px (2,6%), piso de legibilidade identificado pelo verificador HyperFrames; esse aumento é uma adaptação vertical do tamanho-base body 22 px do Brand Kit v2, sem alterar o documento normativo.
 - Sem B-roll, imagens externas, textura ou ornamentos.
 - Assinatura posicionada a 18% da borda inferior para respeitar a faixa de interface do Shorts.
-- Animação tipográfica curta e discreta, sem cortes rápidos.
+- Animação tipográfica curta e discreta, sem cortes rápidos. As telas mantêm pausas estáticas intencionais, marcadas com data-hold para o verificador não tratá-las como falhas de movimento.
 
 Inter 400/700 é fornecida pelo runtime HyperFrames. O GSAP é carregado por um único script CDN com versão fixada em 3.14.2, requisito verificado pelo lint oficial; não há chamadas a Google Fonts. Essa dependência exige rede no render, mas não conta, chave ou pagamento. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"]. Cada tela é uma subcomposição em compositions/, com o id do host, data-composition-id interno e chave de timeline coincidentes, conforme o contrato oficial. Os tokens de marca são declarados uma vez no :root do index.html e herdados pelas nove telas. Os testes offline validam a presença desses tokens no documento raiz e os estilos de cada cena no respectivo arquivo de subcomposição. O GSAP é carregado uma única vez no index.html por CDN com versão fixada porque o lint oficial exige o script explícito; a composição não duplica a biblioteca por cena.
 
@@ -101,7 +100,7 @@ O diretório de saída é ignorado pelo Git e não integra o site Astro.
 
 ## Validação pendente
 
-A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. O workflow HyperFrames validation #30 concluiu doctor, lint, check de contraste/layout/safe areas/transições, snapshot e render em runner efêmero. O MP4 silencioso teve 53,2 s, passou na verificação de 1080×1920 e foi apagado ao fim do job; nenhum artefato foi enviado. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. Não declarar o vídeo concluído antes disso.
+A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. O workflow HyperFrames validation #30 concluiu doctor, check (com lint integrado), contraste/layout/safe areas/transições, snapshot e render em runner efêmero. O MP4 silencioso teve 53,2 s, passou na verificação de 1080×1920 e foi apagado ao fim do job; nenhum artefato foi enviado. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. O primeiro relatório apontou avisos de texto abaixo de 28 px e pausas estáticas; o template foi ajustado para 28 px e data-hold, respectivamente. A prévia continua sem áudio por intenção. A nova execução precisa confirmar a redução dos avisos. Não declarar o vídeo concluído antes disso.
 
 ## CI sem preview público
 
