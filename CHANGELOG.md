@@ -179,3 +179,11 @@
 - Saída local em artifacts/hyperframes/ ignorada pelo Git. Sem dependência no Astro, custo, preview público, deploy, upload ou publicação.
 - Implementação preparada na branch docs/hyperframes-shorts-seo-geo-2026-12-04; aguarda CI e validação real do render antes de ser considerada concluída.
 
+
+
+## 2026-12-04 — Correção do mapeamento de falas no adaptador HyperFrames
+
+- A primeira execução do CI revelou que o roteiro do Short 001 contém oito parágrafos falados e nove telas; o primeiro parser exigia correspondência 1:1 e falhava corretamente, sem produzir projeto.
+- A tabela do storyboard agora registra explicitamente a coluna “Fala correspondente” para cada tela. As unidades 5 e 6 dividem, sem reescrever, as duas frases que estavam no mesmo parágrafo do roteiro.
+- O adaptador compara o texto normalizado das falas mapeadas com o roteiro integral, preservando ordem e conteúdo; isso evita omissões/acréscimos e elimina inferências automáticas.
+- Corrigidos escapes de regex no parser. Quatro testes locais do protótipo passaram; nova execução de CI do commit final ainda precisa ser confirmada.
