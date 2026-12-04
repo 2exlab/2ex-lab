@@ -33,7 +33,7 @@ Para usar uma gravação local como narração, informe primeiro a pasta de saí
 bash scripts/render_hyperframes_short.sh artifacts/hyperframes/short-001 /caminho/narracao.wav
 ```
 
-Esse único comando gera o projeto, verifica dependências, executa check (que já inclui lint, runtime, layout, movimento e contraste), captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; o diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
+Esse único comando gera o projeto, verifica dependências, executa check (que já inclui lint, runtime, layout, movimento e contraste), captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; os relatórios doctor.json e check.json ficam em reports/ para inspeção. O diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
 
 Para gerar apenas o projeto, sem renderizar:
 
