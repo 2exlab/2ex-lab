@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
-OUTPUT="\${1:-$ROOT/artifacts/hyperframes/short-001}"
-VOICEOVER="\${2:-}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUTPUT="${1:-$ROOT/artifacts/hyperframes/short-001}"
+VOICEOVER="${2:-}"
 
 if [[ "$OUTPUT" != /* ]]; then
   OUTPUT="$ROOT/$OUTPUT"
@@ -19,10 +19,15 @@ for command in python3 node npx ffmpeg ffprobe; do
   fi
 done
 
+if ! python3 -c 'import sys; sys.exit(sys.version_info >= (3, 10))'; then
+  printf 'Python >=3.10 required.\\n' >&2
+  exit 1
+fi
+
 node -e '
 const [major, minor] = process.versions.node.split(".").map(Number);
 if (major < 22 || (major === 22 && minor < 19)) {
-  console.error(\`Node.js >=22.19.0 required; found \${process.versions.node}\`);
+  console.error("Node.js >=22.19.0 required; found " + process.versions.node);
   process.exit(1);
 }
 '
