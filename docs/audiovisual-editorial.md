@@ -96,7 +96,8 @@ Não confiar cegamente em legendas automáticas, transcrições ou narração ge
 - Não ativar assinaturas, APIs pagas, serviços externos ou integrações não oficiais sem autorização expressa.
 - IA pode auxiliar pesquisa, organização, storyboard, roteiro, imagens de apoio e edição; toda saída deve ser verificada.
 - Não inserir dados pessoais, material confidencial ou conteúdo sem direito de uso em ferramentas externas.
-- NotebookLM pode ser avaliado como ferramenta de apoio, mas Video Overview/Audio Overview não é formato obrigatório nem substitui roteiro, verificação das fontes e revisão humana.
+- Gemini Notebook pode apoiar a produção. A API oficial Gemini Notebook está em Public Preview e permite ingerir fontes por API, mas exige conta Google pessoal, OAuth e projeto Cloud; a API é gratuita durante a prévia. O sincronizador local do 2ex-lab envia apenas o pacote autoral e o artigo próprio, preservando D-014. Não enviar artigos de terceiros como fontes diretas.
+- Video Overview/Audio Overview não é formato obrigatório nem substitui roteiro, verificação das fontes e revisão humana. A API ainda não gera artefatos/Video Overview; essa etapa permanece na interface e deve ser revisada.
 - Não assumir sincronização automática do site nem disponibilidade permanente de funcionalidades de ferramentas externas.
 
 ## 9. Revisão humana e autorização de publicação
