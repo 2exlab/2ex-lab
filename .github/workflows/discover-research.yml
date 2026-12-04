@@ -22,7 +22,7 @@ jobs:
       - name: Run OpenAlex and Crossref discovery
         run: python scripts/discover_research.py
       - name: Open review pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: automation/literature-discovery
           delete-branch: true

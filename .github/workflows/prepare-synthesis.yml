@@ -71,7 +71,7 @@ jobs:
           EDITORIAL_FORMATS: ${{ inputs.formats }}
         run: python scripts/build_editorial_package.py
       - name: Open editorial review pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: automation/evidence-dossiers
           delete-branch: true
