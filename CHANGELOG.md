@@ -7,11 +7,12 @@
 - Implementados adaptadores PubMed (ESearch + ESummary, sem EFetch) e Europe PMC REST em `resultType=lite` (nunca `core`), sem dependências externas.
 - Integração com OpenAlex/Crossref e deduplicação da Fase A; timeout, retry/backoff, cache em memória por URL, lotes limitados, throttling conservador e avisos independentes.
 - Testes offline cobrem respostas simuladas, resultados vazios, falhas, payloads inválidos, cache, retry HTTP, datas e reconciliação de identificadores.
-- Smoke test real aprovado em [execução #47245397621](https://github.com/2exlab/2exlab.github.io/actions/runs/47245397621): 2 registros PubMed + 2 Europe PMC; 4 após deduplicação; nenhum abstract/texto integral, nenhuma licença não verificada e zero registros persistidos.
+- Integrado à `main` pelo PR #49 (merge commit `abb0e6b3ad85816961fef1a4b6a9ac767faa2b19`); 27 testes offline e build do site aprovados.
+- Smoke test real aprovado em [execução #47245540324](https://github.com/2exlab/2exlab.github.io/actions/runs/47245540324): 2 registros PubMed + 2 Europe PMC; 4 após deduplicação; nenhum abstract/texto integral, nenhuma licença não verificada e zero registros persistidos.
 - Após a validação real, `additional_providers_enabled` foi alterado para `true`. A descoberta agendada passa a consultar os dois provedores, sob limites conservadores e com falha isolada.
 - Nenhuma publicação, dependência, chave, cobrança ou alteração de conteúdo Astro.
 
-## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC em implementação isolada
+## 2026-12-04 — Fase B: registro intermediário da implementação (etapa histórica, superada pela validação e ativação acima)
 - Criado módulo `scripts/research_adapters.py` com consultas PubMed via ESearch/ESummary e Europe PMC via REST `resultType=lite`; nenhum EFetch ou resposta `core` é utilizado.
 - Mapeamento limitado a metadados bibliográficos, identificadores, links, proveniência e indicador OA; licença não é inferida e nenhum abstract/texto integral é encaminhado.
 - Integrados os adaptadores ao fluxo existente OpenAlex/Crossref com deduplicação pelo contrato da Fase A, avisos por provedor e proteção do inbox quando todos os provedores de descoberta falham.
