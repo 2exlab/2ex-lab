@@ -57,7 +57,9 @@ jobs:
       - name: Diagnose and lint composition
         run: |
           cd "$RUNNER_TEMP/hyperframes/short-001"
-          npx --yes hyperframes@0.10.15 doctor --json
+          npx --yes hyperframes@0.10.15 doctor --json > "$RUNNER_TEMP/hyperframes-doctor.json"
+          cat "$RUNNER_TEMP/hyperframes-doctor.json"
+          jq -e '[.checks[] | select(.name == "FFmpeg" or .name == "FFprobe")] | length == 2 and all(.ok)' "$RUNNER_TEMP/hyperframes-doctor.json" > /dev/null
           npx --yes hyperframes@0.10.15 lint
 
       - name: Check browser layout, motion and contrast
