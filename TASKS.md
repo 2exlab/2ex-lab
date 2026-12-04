@@ -14,7 +14,10 @@
 - [x] Integrar a Fase B à `main` pelo PR #49 (merge `abb0e6b`); 27 testes offline, build do site e smoke test real dos dois provedores aprovados.
 - [x] Executar smoke test real controlado: PubMed 2 registros, Europe PMC 2 registros; sem conteúdo protegido, sem licença não verificada e sem persistência (0 registros gravados). Execução [#47245397621](https://github.com/2exlab/2exlab.github.io/actions/runs/47245397621).
 - [x] Ativar `additional_providers_enabled: true` após smoke test aprovado; adaptadores habilitados para a próxima execução agendada, mantendo limites e deduplicação.
+- [x] Implementar seleção editorial por DOI exato ou status humano `selected-for-synthesis`, sem seleção parcial quando houver DOI inválido/ausente.
+- [x] Enriquecer dossiês com DOI/PMID/PMCID/OpenAlex, proveniência, links, acesso/licença verificada e conflitos bibliográficos; preservar arquivos já editados e manter leitura, resultados e limitações como tarefas humanas.
 - [x] Implementar gerador de pacote editorial Markdown compartilhado por pauta, com metadados, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas distintas para artigo e vídeo; sem abstracts/textos integrais de terceiros (PR #50, integrado em 2026-12-04).
+- [ ] Executar a primeira geração de pacote com uma seleção real após o próximo inbox de descoberta e conferir links, proveniência e preservação de conteúdo protegido.
 - [ ] Validar a importação manual de um pacote real no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
 - [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
 - [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.

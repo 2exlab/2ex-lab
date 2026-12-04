@@ -117,11 +117,11 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Incluir fontes, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas separadas para artigo e vídeo.
 - [x] Preservar D-014 e os portões independentes de revisão humana; não criar página pública, publicar ou agendar.
 
-**Fase E — validação operacional**
-- Testes offline e build completo em PR.
-- Execução manual pequena para verificar provedores e deduplicação.
-- Conferência humana de uma amostra de registros e de um pacote.
-- Documentar limites, custos (R$ 0), erros e esforço real do fundador antes de ampliar a agenda automática.
+**Fase E — validação operacional (parcialmente concluída)**
+- [x] Testes offline e build completo aprovados no PR #50.
+- [ ] Executar descoberta real controlada e selecionar uma pequena amostra por decisão editorial humana.
+- [ ] Gerar um pacote real e conferir links, proveniência, licenças e ausência de conteúdo protegido.
+- [ ] Revisar humanamente uma amostra de dossiês e o pacote; registrar qualidade, limites, custos (R$ 0), erros e esforço real antes de ampliar a agenda automática.
 
 ## 6. Critérios de aceite
 
