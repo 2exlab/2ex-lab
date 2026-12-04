@@ -7,6 +7,7 @@
 - NotebookLM pausado: integrações existentes permanecem como histórico, sem execução nem remoção.
 - Contexto OpenSEO do projeto preenchido; pesquisa inicial de keywords no Brasil/PT e análise de cinco SERPs móveis realizadas. Search Console conectado, sem consultas retornadas no período 2026-09-01 a 2026-12-01.
 - Criado docs/seo-geo-strategy.md com métricas iniciais, limitações, SERPs, clusters e método de priorização. Nenhuma keyword foi salva e nenhum conteúdo publicado.
+- Preparado o pacote inicial do Short 001 (“O que é dupla excepcionalidade?”), derivado de artigo já publicado, com roteiro, texto em tela, metadados YouTube, fontes e checklist. Ainda não renderizado, revisado ou publicado.
 - Preservados investimento zero, sem Vercel, tempo fragmentado/assíncrono do fundador, revisão humana e autorização explícita para publicação.
 
 ## 2026-12-04 — Pacote audiovisual do estudo Lesecq e integração oficial com Gemini Notebook
