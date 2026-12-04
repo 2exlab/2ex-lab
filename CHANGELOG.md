@@ -1,3 +1,8 @@
+## 2026-12-04 — Nota curta de descoberta científica preparada
+- Criada `data/editorial-packages/nota-de-pesquisa-2e.md` como opção de atualização pública cautelosa, sem apresentar resultados numéricos ou recomendação de limiar.
+- A nota explicita o que a pesquisa investigou, a composição geral dos grupos e as limitações, além de informar a inconsistência editorial ainda sob análise.
+- Está pronta apenas para revisão humana final; não foi publicada nem autorizada para publicação.
+
 ## 2026-12-04 — Leitura da fonte 2e e síntese preliminar concluídas (Fase E parcial)
 - A página integral da publicação de Lesecq et al. (2026), DOI 10.1002/dys.70050, foi consultada; métodos, resultados, discussão, limitações, conclusão, ética, financiamento e conflitos foram examinados.
 - O dossiê e o pacote foram atualizados com síntese autoral e resultados da amostra, sem copiar abstracts/resumos, texto integral, tabelas ou figuras.
