@@ -1,3 +1,11 @@
+## 2026-12-04 — Brand Kit v2 incorporado à documentação audiovisual (D-018)
+- Criado docs/brand-guidelines.md com os sete tokens de cor, nove estilos tipográficos, medidas relativas, componentes, logo e limites dos ativos informados pelo painel.
+- Atualizados docs/design-system.md, docs/audiovisual-editorial.md, MASTER_PROMPT.md, AGENTS.md, PROJECT_CONTEXT.md, DECISIONS.md e TASKS.md para adotar o Brand Kit v2.
+- Registrada D-018: o Brand Kit v2 substitui a paleta audiovisual azul-marinho/azul-petróleo/âmbar; D-015 continua definindo Shorts/HyperFrames e D-013 permanece apenas para critérios não cromáticos verificáveis e compatíveis.
+- Atualizado o pacote do Short 001 para usar brand-light #EFCD92, Inter e os tokens oficiais.
+- O dado canvas-0 · ink #111111 foi preservado sem interpretação por ambiguidade no texto do painel. O logo logo-dark.png foi registrado como referência declarada, sem afirmar que já esteja versionado no GitHub.
+- Nenhuma alteração no CSS do site, deploy, renderização, upload ou publicação foi realizada.
+
 # CHANGELOG — Operação do projeto
 
 ## 2026-12-04 — Shorts minimalistas com HyperFrames e estratégia SEO/GEO (D-015 a D-017)
