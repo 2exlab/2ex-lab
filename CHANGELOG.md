@@ -367,3 +367,10 @@
 - Permanece apenas o aviso `film_silent`, intencional enquanto não houver narração. Não foi adicionada música ou voz artificial.
 - Build site #475 passou com 43 testes, Astro diagnostics, build e validação de páginas/links.
 - A inspeção humana em celular, a gravação/seleção de voz e a sincronização final continuam pendentes; PR #63 permanece draft.
+
+
+## 2026-12-04 — Candidato de voz offline para avaliação humana
+
+- Identificado o modelo [tiny-voca-ptbr-kokoro](https://github.com/Haple/tiny-voca-ptbr-kokoro): duas vozes pt-BR, feminina e masculina, 21,4 MB ONNX, Apache-2.0, execução offline em CPU.
+- A documentação declara limitações relevantes: entonação interrogativa pode ser fraca, avaliação de qualidade é pequena, a voz é treinada a partir de professora sintética e a pronúncia reproduzível depende de eSpeak NG 1.51.
+- Link de amostra feminina registrado no TASKS.md para escuta. Nenhum pacote, modelo ou dependência foi integrado; adoção depende de avaliação auditiva e aprovação humana.
