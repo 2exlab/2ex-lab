@@ -1,3 +1,10 @@
+## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC em implementação isolada
+- Criado módulo `scripts/research_adapters.py` com consultas PubMed via ESearch/ESummary e Europe PMC via REST `resultType=lite`; nenhum EFetch ou resposta `core` é utilizado.
+- Mapeamento limitado a metadados bibliográficos, identificadores, links, proveniência e indicador OA; licença não é inferida e nenhum abstract/texto integral é encaminhado.
+- Integrados os adaptadores ao fluxo existente OpenAlex/Crossref com deduplicação pelo contrato da Fase A, avisos por provedor e proteção do inbox quando todos os provedores de descoberta falham.
+- Adicionados testes simulados para respostas, ausência de resultados, falhas de provedor, cache e reconciliação PubMed/Europe PMC. CI e consulta real controlada ainda pendentes.
+- Implementação em branch `feat/pubmed-europepmc-adapters`; sem publicação, dependências, segredos ou custos novos.
+
 ## 2026-12-04 — Fase A da integração científica implementada em branch isolada
 - Criado `scripts/research_records.py`: normalização de DOI/PMID/PMCID/OpenAlex ID, proveniência, fontes, estado de acesso/licença e deduplicação conservadora.
 - A normalização remove campos de abstracts/resumos e texto integral recursivamente; flags de acesso aberto não inferem licença.
