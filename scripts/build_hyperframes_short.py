@@ -42,12 +42,12 @@ def _plain(value: str) -> str:
 
 
 def _normalize_for_match(value: str) -> str:
-    return re.sub(r"[^\\w]+", "", value.casefold(), flags=re.UNICODE)
+    return re.sub(r"[^\w]+", "", value.casefold(), flags=re.UNICODE)
 
 
 def parse_short(markdown: str) -> tuple[list[str], list[str]]:
     script_section = _section(markdown, "2.", "3.")
-    script_paragraphs = [_plain(p) for p in re.split(r"\\n\\s*\\n", script_section) if _plain(p)]
+    script_paragraphs = [_plain(p) for p in re.split(r"\n\s*\n", script_section) if _plain(p)]
     visual_section = _section(markdown, "3.", "4.")
     visual: list[str] = []
     captions: list[str] = []
