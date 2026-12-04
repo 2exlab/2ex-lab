@@ -1,0 +1,148 @@
+# Plano técnico — dossiês científicos e pacotes editoriais (D-011)
+
+**Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
+**Baseline verificada:** `main` em `f9bf5814e2f35bf933444cff7bab0bfaaba402bf` (PR #43 integrado; build #314 e deploy #91 aprovados).
+
+## 1. Objetivo
+
+Evoluir a automação já existente para uma esteira única, rastreável e reutilizável por artigos e audiovisual:
+
+`descoberta → normalização → deduplicação → verificação bibliográfica/acesso → seleção editorial → dossiê → pacote por pauta/episódio → revisão humana`.
+
+O fundador deve intervir principalmente na seleção da pauta e na revisão/aprovação do pacote final. A automação prepara evidências e materiais de trabalho; não determina qualidade científica, não escreve conclusões como fatos e não publica.
+
+## 2. Estado real que deve ser preservado
+
+- `config/research-topics.json`: 18 tópicos editoriais, janela de 30 dias e limite de 15 registros por tópico.
+- `scripts/discover_research.py`: OpenAlex é a fonte primária de descoberta; Crossref atualmente só enriquece/corroborar registros já encontrados no OpenAlex. Resultados exclusivos do Crossref são ignorados para evitar candidatos pouco pertinentes.
+- `.github/workflows/discover-research.yml`: execução agendada semanal e manual; cria PR para revisão do inbox.
+- `scripts/prepare_synthesis.py` e `.github/workflows/prepare-synthesis.yml`: geram um Markdown por registro selecionado editorialmente, preservam dossiês já editados e aceitam DOIs opcionais no disparo manual.
+- `docs/evidence-dossiers.md`: define o dossiê como documento de trabalho, separado do conteúdo Astro; o gerador não copia abstracts nem texto integral.
+- Na inspeção da `main` desta proposta, os caminhos `data/discovery/inbox.json` e `data/discovery/research-topics.json` não estavam versionados. O script usa `config/research-topics.json` como configuração e cria o inbox quando a descoberta é executada. Não presumir que o inbox existe antes do workflow.
+
+Não criar uma segunda implementação de descoberta, outro cadastro de tópicos ou uma segunda máquina de estados editoriais.
+
+## 3. Arquitetura proposta
+
+### 3.1 Adaptadores de fontes
+
+Manter adaptadores pequenos, independentes e tolerantes a falhas:
+
+1. **OpenAlex — descoberta geral primária existente.** Preservar consultas por tópico e limites atuais até haver teste comparativo.
+2. **Crossref — enriquecimento bibliográfico existente.** Continuar usando DOI e metadados para confirmar/enriquecer registros; não transformar resultados isolados em candidatos sem uma regra editorial validada.
+3. **PubMed — descoberta/corroboração biomédica.** Usar NCBI E-utilities, com consultas em lote, identificação do software e respeito ao limite público de até 3 requisições por segundo sem API key. Não criar nem exigir API key paga.
+4. **Europe PMC — descoberta complementar e verificação de disponibilidade.** Consultar REST API para metadados, identificadores e estado de acesso; usar relações DOI/PMID/PMCID para reconciliar registros. Europe PMC inclui conteúdo indexado pelo PubMed e fontes adicionais: resultados coincidentes não são estudos independentes.
+
+Cada adaptador deve devolver registros normalizados e avisos próprios. Falha em um provedor não descarta resultados dos demais. A execução só deve falhar sem substituir o inbox quando todos os provedores de descoberta configurados falharem ou quando a resposta não puder ser validada. Crossref, quando usado apenas como enriquecedor, não conta como provedor de descoberta independente.
+
+### 3.2 Contrato de registro normalizado
+
+Evoluir o registro atual sem descartar campos nem decisões editoriais existentes. Campos propostos:
+
+- **Identificadores:** DOI normalizado, OpenAlex ID, PMID e PMCID, quando disponíveis.
+- **Bibliografia:** título, autores, periódico/fonte, data, tipo de publicação e URL primária.
+- **Proveniência:** bases que retornaram o registro, identificador da consulta/tópico, data/hora da coleta e URLs de origem.
+- **Acesso:** indicação OA, URL de texto integral quando fornecida pela fonte, licença declarada, URL da licença e data da verificação. Valor ausente deve permanecer explicitamente desconhecido, nunca inferido.
+- **Estado editorial:** preservar `discovered`, `selected-for-synthesis` e estados já documentados; seleção humana nunca pode ser sobrescrita por uma atualização de API.
+- **Avisos:** erros parciais, conflitos entre metadados e campos não confirmados.
+
+Deduplicação por DOI (chave prioritária), PMID, PMCID e OpenAlex ID; usar título normalizado + ano apenas como candidato a correspondência, exigindo regra conservadora para não fundir artigos distintos. Preservar todas as fontes e tópicos associados ao registro consolidado.
+
+### 3.3 Verificação e dossiê
+
+O dossiê existente continua sendo a unidade de revisão científica. Evoluções devem acrescentar proveniência por campo e links diretos, não preencher automaticamente resultados, limitações ou conclusões a partir de metadados, contagem de citações ou resumos gerados.
+
+Checklist mínimo:
+- confirmar título, autores, data, DOI/PMID/PMCID e periódico na fonte primária;
+- classificar tipo de estudo e situação de revisão por pares;
+- verificar correções, retratações, financiamento e conflitos;
+- registrar população, método, resultados e limitações somente após consulta à publicação;
+- separar explicitamente fato da fonte, interpretação editorial e lacuna;
+- registrar revisor humano, data e decisão.
+
+### 3.4 Pacote único por pauta/episódio
+
+Após seleção editorial, gerar um único Markdown autocontido e versionado, ligado aos dossiês individuais. Deve conter:
+- pergunta central, público, pilar editorial e promessa/limites;
+- lista de fontes selecionadas com metadados, DOI/PMID/PMCID e links;
+- síntese editorial rastreável, com cada afirmação ligada à fonte correspondente;
+- divergências, limitações, lacunas e nível de confiança qualitativo justificado;
+- estrutura narrativa e roteiro autoral em linguagem falada;
+- instruções para NotebookLM ou ferramenta escolhida, sem tratar sua saída como evidência;
+- direção de arte, plano visual, acessibilidade e checklist de revisão humana.
+
+O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega deve ocorrer por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A importação no NotebookLM permanece manual até existir API oficial, gratuita e autorizada.
+
+## 4. Política de abstracts, textos integrais e licenças — D-014 aprovada
+
+**Decisão vigente:** armazenar somente metadados bibliográficos, identificadores, links para as fontes originais e informações de acesso/licença quando verificadas. Não copiar, armazenar nem republicar abstracts/resumos de terceiros ou textos integrais.
+
+Não presumir que acesso aberto, gratuidade ou presença de um abstract em uma API conceda permissão de reprodução. Registrar a licença e sua URL apenas quando confirmadas na fonte; ausência ou ambiguidade permanece como “não verificada”. Flags OA são indicadores de acesso, não prova de licença.
+
+O dossiê e o pacote editorial podem conter síntese original do 2ex-lab após leitura e verificação humana, com atribuição e links rastreáveis, sem reproduzir trechos protegidos. Adaptadores e geradores não devem persistir nem encaminhar abstracts ou texto integral a etapas posteriores.
+
+Qualquer revisão dessa política exige nova decisão expressa do fundador e análise de direitos por fonte/conteúdo. A decisão está registrada em `DECISIONS.md` como D-014.
+
+## 5. Sequência de implementação sugerida
+
+**Fase A — contrato e testes (primeiro PR de código)**
+- Definir fixture JSON representativa com DOI, PMID, PMCID, múltiplas fontes e campos ausentes.
+- Implementar normalização/deduplicação pura, com testes offline.
+- Garantir preservação de `editorial_status`, notas e dossiês já editados.
+
+**Fase B — adaptadores PubMed e Europe PMC**
+- Implementar chamadas REST sem dependências Python externas, reutilizando o padrão HTTP existente.
+- Timeout, retry/backoff, limites conservadores, cache por consulta e aviso por provedor.
+- Testar respostas simuladas, falhas HTTP, respostas vazias e identificadores conflitantes.
+- Só depois executar uma consulta real pequena e manual; nenhuma publicação.
+
+**Fase C — dossiê enriquecido**
+- Acrescentar campos de proveniência, links, status de acesso/licença e verificações editoriais.
+- Não preencher resultados científicos automaticamente.
+- Validar que os arquivos já editados permaneçam intactos.
+
+**Fase D — pacote por episódio**
+- Criar gerador determinístico de pacote Markdown a partir de pauta selecionada e dossiês existentes.
+- Exigir campos editoriais explícitos; não inventar pergunta, público ou promessa quando ausentes.
+- Gerar um único arquivo/link por pauta, sem criar página pública nem publicar no site.
+
+**Fase E — validação operacional**
+- Testes offline e build completo em PR.
+- Execução manual pequena para verificar provedores e deduplicação.
+- Conferência humana de uma amostra de registros e de um pacote.
+- Documentar limites, custos (R$ 0), erros e esforço real do fundador antes de ampliar a agenda automática.
+
+## 6. Critérios de aceite
+
+- Nenhuma fonte isolada indisponível interrompe os demais adaptadores.
+- Falha total não substitui o inbox existente.
+- Nenhum registro duplicado por DOI/PMID/PMCID/OpenAlex ID; correspondência por título é conservadora.
+- Nenhuma decisão editorial humana é sobrescrita pela sincronização.
+- Cada campo bibliográfico mantém proveniência ou estado explícito de não verificado.
+- Nenhum abstract/texto integral é copiado até decisão registrada e licença compatível verificada.
+- Dossiês e pacotes não entram na coleção de conteúdo público Astro.
+- Build, validações e testes offline passam; consulta externa é pequena e controlada.
+- Revisão humana continua obrigatória; nenhum artigo/vídeo é publicado ou agendado automaticamente.
+
+## 7. Riscos e limites
+
+- PubMed e Europe PMC têm sobreposição; contagens de resultados não devem ser somadas como estudos distintos.
+- Metadados divergentes entre bases exigem conservar valores e proveniência, não escolher silenciosamente um vencedor.
+- Flags OA não substituem a leitura da licença específica.
+- Limites gratuitos e condições dos serviços devem ser rechecados na data da implementação.
+- O pacote em repositório público não deve conter dados pessoais, material restrito ou texto protegido sem autorização.
+- O cron agendado deve permanecer econômico e com limites conservadores; não adicionar dependências, serviços, secrets ou cobrança sem necessidade demonstrada.
+
+## 8. Referências técnicas oficiais consultadas em 03/12/2026
+
+- NCBI E-utilities — uso, identificação do software e limites: https://eutilities.github.io/site/API_Key/usageandkey/
+- NCBI — políticas para chamadas programáticas: https://www.ncbi.nlm.nih.gov/home/about/policies/
+- Europe PMC — REST API e cobertura: https://dev.europepmc.org/RestfulWebService
+- Europe PMC — subconjunto Open Access e licenças: https://dev.europepmc.org/downloads/openaccess
+- Crossref — autenticação, polite pool e limites: https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication
+- OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
+
+---
+**Próximo portão:** implementar a Fase A (contrato, normalização, deduplicação e testes offline) em branch isolada. A aprovação D-014 não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
+
+**Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
