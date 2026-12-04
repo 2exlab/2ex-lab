@@ -112,3 +112,4 @@ O workflow específico só roda quando arquivos do adaptador, do Short ou do Bra
 - https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx
 - https://github.com/heygen-com/hyperframes/blob/main/docs/concepts/compositions.mdx
 - https://github.com/heygen-com/hyperframes/blob/main/docs/guides/rendering.mdx
+- https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes-cli/references/lint-validate-inspect.md
