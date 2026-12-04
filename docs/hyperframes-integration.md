@@ -1,115 +1,126 @@
 # Integração local HyperFrames — 2ex-lab
 
-**Estado:** adaptador inicial implementado em branch; renderização silenciosa validada em CI (53,2 s, 1080×1920); inspeção humana do vídeo/frames e narração final ainda pendentes.
-**Escopo:** YouTube Shorts, vertical 9:16, com o Brand Kit v2.
+**Estado:** composição visual validada anteriormente em CI (#89); integração de narração local e alinhamento por transcrição adicionada nesta branch; validação ponta a ponta ainda pendente.
+**Escopo:** YouTube Shorts, vertical 9:16, com Brand Kit v2.
 **Decisões:** D-014, D-015, D-016 e D-018.
 
 ## Objetivo
 
-Transformar o roteiro e a tabela de texto em tela do documento editorial de um Short em um projeto HyperFrames local. O pipeline científico continua sendo a fonte dos metadados, das fontes e da pauta; este adaptador só faz composição audiovisual. Não lê nem copia abstracts ou textos integrais de terceiros.
+Transformar o roteiro e a tabela de texto em tela de um Short em um projeto HyperFrames local, com narração e legendas sincronizadas. A esteira científica continua sendo a fonte dos metadados, das fontes e da pauta; o adaptador só faz composição audiovisual. Não lê nem copia abstracts ou textos integrais de terceiros.
 
-## Caminho de menor fricção
+## Fluxo automatizado
 
 1. A esteira científica prepara o pacote editorial compartilhado.
 2. A revisão humana aprova o roteiro e o storyboard do Short.
-3. Um comando Python gera o projeto HyperFrames a partir do Markdown.
-4. HyperFrames abre, verifica e renderiza localmente.
-5. O fundador revisa o MP4, áudio, legendas, acessibilidade e metadados.
-6. Publicação só ocorre após autorização expressa.
+3. O adaptador extrai as falas e cria `narration.txt`.
+4. A CLI nativa do HyperFrames gera a narração localmente com Kokoro-82M, sem API ou envio do áudio.
+5. A CLI nativa transcreve a própria narração com Whisper local em português e produz `transcript.json` com tempos por palavra.
+6. O adaptador compara as palavras reconhecidas com o roteiro. Exige correspondência mínima de 80%; se a transcrição divergir demais, interrompe o render para evitar sincronização falsa.
+7. Os tempos das palavras determinam as transições entre cenas e o `captions.srt`, mantendo o texto autoral do roteiro em vez de publicar possíveis erros do ASR.
+8. HyperFrames verifica, captura snapshots e renderiza o MP4.
+9. A revisão humana avalia voz, pronúncia, ritmo, legibilidade, áudio, legendas e vídeo antes de qualquer publicação.
 
-O adaptador lê a seção 2 (roteiro falado) e a tabela da seção 3 (texto em tela) de docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. A coluna Fala correspondente explicita a fala associada a cada tela e permite que um bloco falado alimente mais de uma tela (como as unidades 5 e 6). O gerador verifica que as falas mapeadas preservam integralmente o roteiro original, na mesma ordem, sem omissões ou acréscimos.
+A coluna “Fala correspondente” mapeia integralmente cada trecho do roteiro às telas. O gerador verifica que as falas mapeadas preservam o roteiro original, na mesma ordem, sem omissões ou acréscimos.
 
-## Execução
+## Narração e transcrição locais
 
-Na raiz do repositório, com Bash, Python 3, Node.js >=22.19.0, FFmpeg/FFprobe e conexão à internet para baixar a CLI/navegador e o GSAP fixado:
+O runner usa por padrão:
+- **TTS:** `hyperframes tts`, Kokoro-82M local.
+- **Voz:** `pf_dora`, feminina, português brasileiro.
+- **Velocidade inicial:** 0,95; ajuste técnico reversível por `HYPERFRAMES_TTS_SPEED`.
+- **ASR/alinhamento:** `hyperframes transcribe`, Whisper `tiny`, idioma `pt`, execução local.
+- **Privacidade:** não usa API, chave, conta ou upload; os modelos e o áudio ficam no computador/runner em que o comando é executado.
+- **Cache:** os modelos ficam no cache local do HyperFrames. A primeira execução exige internet e espaço em disco. Kokoro-82M baixa um modelo de aproximadamente 326 MB e um pacote de vozes de aproximadamente 28 MB; Whisper tiny baixa aproximadamente 78 MB. O runtime Python `kokoro-onnx` e `soundfile` é instalado em um ambiente virtual dentro da pasta de saída, sem alterar o Python do sistema nem as dependências do site Astro.
 
-```bash
-bash scripts/render_hyperframes_short.sh
-```
+A voz `pf_dora` é uma escolha inicial para o teste automatizado, não uma aprovação editorial de qualidade. Não declarar a narração final aprovada sem escuta humana. A opção `HYPERFRAMES_TTS_VOICE` permite substituir a voz em uma execução local, sem alterar o código.
 
-Para usar uma gravação local como narração, informe primeiro a pasta de saída e depois o arquivo de áudio:
+Para usar uma gravação própria, passe-a como segundo argumento do runner. A transcrição e o alinhamento continuam automáticos:
 
 ```bash
 bash scripts/render_hyperframes_short.sh artifacts/hyperframes/short-001 /caminho/narracao.wav
 ```
 
-Esse único comando gera o projeto, verifica dependências, executa check (que já inclui lint, runtime, layout, movimento e contraste), captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; os relatórios doctor.json e check.json ficam em reports/ para inspeção. O diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
+## Execução
 
-Para gerar apenas o projeto, sem renderizar:
+Requisitos do render local: Bash, Python 3.10+, Node.js >=22.19.0, FFmpeg/FFprobe e conexão à internet para baixar a CLI, navegador e modelos.
+
+Um comando gera narração (se não foi fornecida), transcrição, alinhamento, diagnóstico, snapshots e MP4:
+
+```bash
+bash scripts/render_hyperframes_short.sh
+```
+
+Saída padrão:
+- MP4: `artifacts/hyperframes/short-001/renders/short-001-review.mp4`
+- Narração: `assets/voiceover.wav`
+- Transcrição normalizada por palavra: `transcript.json`
+- Legendas em português baseadas no roteiro: `captions.srt`
+- Relatórios: `reports/doctor.json`, `reports/tts.json`, `reports/transcribe.json` e `reports/check.json`
+
+Para gerar apenas a composição textual sem áudio:
 
 ```bash
 python scripts/build_hyperframes_short.py
 ```
 
-A saída padrão fica em artifacts/hyperframes/short-001/. Para gerar em outro local:
-
-python scripts/build_hyperframes_short.py --output caminho/para/projeto
-
-Para incorporar uma narração gravada localmente:
-
-python scripts/build_hyperframes_short.py --voiceover caminho/para/narracao.wav
-
-O adaptador não sintetiza voz. Sem arquivo de narração, a saída é uma prévia visual silenciosa. Com narração, ffprobe mede a duração e o script estima a distribuição das falas proporcionalmente ao texto; isso não equivale a alinhamento fonético e exige revisão/sincronização humana.
+O diretório de saída é ignorado pelo Git e não integra o site Astro.
 
 ## HyperFrames
 
-Requisitos do render local: Node.js >=22.19.0, FFmpeg/FFprobe e Chrome fixado pelo CLI. O CLI oficial pode ser chamado sem dependência no Astro:
+CLI fixada em `0.10.15`, sem dependência no projeto Astro:
 
-- export HYPERFRAMES_NO_TELEMETRY=1
-- npx --yes hyperframes@0.10.15 browser ensure
-- npx --yes hyperframes@0.10.15 doctor --json
-- npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions
-- npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
-- npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
+- `npx --yes hyperframes@0.10.15 tts`
+- `npx --yes hyperframes@0.10.15 transcribe`
+- `npx --yes hyperframes@0.10.15 doctor --json`
+- `npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions`
+- `npx --yes hyperframes@0.10.15 snapshot --at 0,3,8`
+- `npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4`
 
-A documentação oficial informa que o projeto pode ser composto por um index.html com uma composição HTML, que o CLI verifica com lint/check e que renderiza MP4 localmente. Consultar a versão instalada com npx hyperframes --help; não fixar comandos/flags sem validar a versão usada.
+A documentação oficial descreve TTS local com Kokoro, transcrição local com marcação temporal por palavra e exportação de legendas. O adaptador usa a saída normalizada da transcrição para alinhar as falas do roteiro.
 
 ## Identidade visual
 
 - Quadro 1080×1920, 30 fps.
 - Fundo brand-light #EFCD92.
-- Texto principal e legendas: ink #1D2321. O token ink-muted #555F59 tem contraste aproximado de 4,36:1 sobre brand-light, abaixo de 4,5:1 para texto comum; por isso não é usado nas legendas desta composição. brand-accent #1B5E41 tem contraste aproximado de 5,07:1.
+- Texto principal e legendas: ink #1D2321.
 - Acento brand-accent #1B5E41.
-- Inter 700/400; display 72 px (6,67% da largura) para títulos longos caberem na zona segura; eyebrow, legenda e assinatura usam 28 px (2,6%), piso de legibilidade identificado pelo verificador HyperFrames. São adaptações de composição vertical para mobile; o Brand Kit v2 normativo permanece intacto.
+- Inter 400/700; display 72 px; eyebrow e legenda 28 px.
+- Margens horizontais de 20% e padding inferior de 18%.
 - Sem B-roll, imagens externas, textura ou ornamentos.
-- Margens horizontais de 20% e padding inferior de 18% para elevar o bloco de leitura. A assinatura institucional não é repetida em cada cena; aparece apenas no último quadro como parte do texto principal do storyboard. O título da primeira cena já está visível em 0 s para compor o primeiro frame/thumbnail; as demais cenas mantêm entrada tipográfica discreta.
-- Animação tipográfica curta e discreta, sem cortes rápidos. As telas mantêm pausas estáticas intencionais, marcadas com data-hold para o verificador não tratá-las como falhas de movimento.
+- Animação tipográfica curta e discreta, sem cortes rápidos; pausas estáticas intencionais marcadas com `data-hold`.
 
-Inter 400/700 é fornecida pelo runtime HyperFrames. O GSAP é carregado por um único script CDN com versão fixada em 3.14.2, requisito verificado pelo lint oficial; não há chamadas a Google Fonts. Essa dependência exige rede no render, mas não conta, chave ou pagamento. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"]. Cada tela é uma subcomposição em compositions/, com o id do host, data-composition-id interno e chave de timeline coincidentes, conforme o contrato oficial. Os tokens de marca são declarados uma vez no :root do index.html e herdados pelas nove telas. Os testes offline validam a presença desses tokens no documento raiz e os estilos de cada cena no respectivo arquivo de subcomposição. O GSAP é carregado uma única vez no index.html por CDN com versão fixada porque o lint oficial exige o script explícito; a composição não duplica a biblioteca por cena.
+O GSAP 3.14.2 é carregado uma única vez por CDN fixado, conforme exigência do lint oficial. Inter é fornecida pelo runtime HyperFrames.
 
 ## Saídas
 
-- index.html: composição principal HyperFrames.
-- compositions/scene-*.html: uma subcomposição independente por tela.
-- captions.srt: legendas com tempos estimados.
-- production.json: dimensões, tokens, número de cenas, estado da narração e portão de publicação.
-- README.md: instruções locais.
-
-O diretório de saída é ignorado pelo Git e não integra o site Astro.
+- `index.html`: composição principal.
+- `compositions/scene-*.html`: subcomposições.
+- `assets/voiceover.wav`: narração local.
+- `transcript.json`: palavras reconhecidas com tempos.
+- `captions.srt`: legendas autorais com tempos alinhados.
+- `narration.txt`: texto falado extraído do roteiro.
+- `production.json`: dimensões, tokens, duração, cobertura do alinhamento e portão de publicação.
+- `README.md`: instruções locais.
 
 ## Limites e salvaguardas
 
 - Não instala HyperFrames como dependência do site.
-- Não cria preview público, deploy, serviço, conta, API key ou billing.
-- Não usa Vercel nem NotebookLM (D-016).
-- Não faz upload, agendamento ou publicação.
-- Não gera narração ou imagens por IA.
-- Tempos de legenda são estimativas, não sincronização final.
-- Revisão humana obrigatória; publicação não autorizada por padrão.
+- Não usa APIs pagas, credenciais, Vercel ou NotebookLM (D-016).
+- Não envia áudio ou transcrição para serviços externos.
+- Não cria preview público, deploy, upload, agendamento ou publicação.
+- Não altera nem publica o roteiro automaticamente; o texto em tela e as legendas usam o roteiro autoral.
+- A transcrição automática serve para estimar tempos. Correspondência abaixo de 80% interrompe o processo; mesmo acima desse limiar, a sincronização e a pronúncia exigem revisão humana.
+- Revisão humana e autorização explícita continuam obrigatórias.
 - D-014 continua impedindo cópia de abstracts e textos integrais de terceiros.
 
 ## Validação pendente
 
-A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. HyperFrames validation #30, #32, #56, #79, #86 e #89 concluíram doctor, check (com lint integrado), contraste/layout/safe areas/transições, snapshots e render em runner efêmero. Os MP4s silenciosos tiveram aproximadamente 53,2 s, passaram na verificação de 1080×1920 e foram apagados ao fim dos jobs; nenhum artefato foi enviado. O template foi ajustado para 28 px de leitura, display 72 px, data-hold, margens laterais de 20% e padding inferior de 18%; a assinatura repetida foi removida e permanece apenas no quadro final. #89 confirmou zero erros/avisos de lint, runtime, layout, movimento e contraste. Resta o aviso craft film_silent, esperado enquanto não houver narração. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. Não declarar o vídeo concluído antes disso.
-
-## CI sem preview público
-
-O workflow específico só roda quando arquivos do adaptador, do Short ou do Brand Kit mudam (ou por disparo manual). Usa runners padrão do GitHub Actions em repositório público, sem serviço adicional ou cobrança de runner; não faz upload de artefatos. Documentação de cobrança: https://docs.github.com/en/actions/concepts/billing-and-usage.
+HyperFrames validation #89 validou a composição visual silenciosa anterior: 1080×1920/30 fps, aproximadamente 53,2 s, zero erros/avisos de lint, runtime, layout, movimento e contraste. Essa validação não comprova a nova cadeia TTS → ASR → alinhamento. O workflow desta branch foi ampliado para executar testes offline, gerar narração e transcrição locais, validar o alinhamento e renderizar em runner efêmero. A execução ponta a ponta ainda precisa passar. O MP4 e os modelos temporários do runner não são publicados como artefatos; o projeto é removido ao final.
 
 ## Referências oficiais
 
 - https://github.com/heygen-com/hyperframes
-- https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx
-- https://github.com/heygen-com/hyperframes/blob/main/docs/concepts/compositions.mdx
-- https://github.com/heygen-com/hyperframes/blob/main/docs/guides/rendering.mdx
-- https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes-cli/references/lint-validate-inspect.md
+- https://github.com/heygen-com/hyperframes/blob/v0.10.15/docs/packages/cli.mdx
+- https://github.com/heygen-com/hyperframes/blob/v0.10.15/packages/cli/src/commands/tts.ts
+- https://github.com/heygen-com/hyperframes/blob/v0.10.15/packages/cli/src/commands/transcribe.ts
+- https://github.com/heygen-com/hyperframes/blob/v0.10.15/packages/cli/src/tts/manager.ts
