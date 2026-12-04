@@ -11503,7 +11503,7 @@
       "doi_url": "https://doi.org/10.1002/dys.70050",
       "is_open_access": true,
       "cited_by_count": null,
-      "is_retracted": false,
+      "is_retracted": null,
       "topic_id": "dupla-excepcionalidade-2e",
       "topic_label": "Dupla excepcionalidade (2e)",
       "topic_ids": [
@@ -11555,7 +11555,7 @@
           "note": "Different publication-date conventions; retain both with explicit labels."
         }
       ],
-      "editorial_note": "Manual editorial backfill because this directly relevant 2e study fell outside the 30-day discovery window. Metadata only. No abstract or full text stored. Selection authorizes internal dossier preparation only, not scientific endorsement or publication."
+      "editorial_note": "Manual editorial backfill because this directly relevant 2e study fell outside the 30-day discovery window. Metadata only. No abstract or full text stored. Selection authorizes internal dossier preparation only, not scientific endorsement or publication. Retraction status was not independently verified; remains unknown."
     }
   ]
 }
