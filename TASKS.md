@@ -16,7 +16,7 @@
 - [x] Registrar HyperFrames como centro de produção audiovisual e Shorts como formato principal.
 - [x] Registrar linguagem minimalista de Shorts: fundo bege claro monocromático, tipografia, narração e legendas de alta qualidade.
 - [ ] Formalizar template reutilizável no HyperFrames a partir do Short já produzido pelo fundador; validar renderização, proporção vertical, safe areas, legendas e exportação.
-- [ ] Preparar o primeiro pacote de roteiro/produção para HyperFrames, mantendo D-014 e a revisão humana.
+- [x] Preparar a primeira versão do pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. Renderização, revisão humana e aprovação permanecem pendentes.
 - [ ] Validar a primeira peça final com o fundador; não publicar/agendar sem autorização explícita.
 
 ### P1 — NotebookLM (PAUSADO — D-016)
