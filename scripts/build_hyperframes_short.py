@@ -264,7 +264,7 @@ O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente
 Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
 
 ## Tipografia
-O CSS usa Inter com fallback local. Para render determinístico em máquinas sem Inter instalado, disponibilize os arquivos Inter 400/700 localmente e acrescente @font-face apontando para assets/fonts/; preserve a licença SIL Open Font License.
+Inter 400/700 é carregada do Google Fonts e GSAP 3.14.2 do jsDelivr, ambos com versões fixadas/declaração explícita; isso exige rede durante preview/render. O fallback local continua definido. Para render totalmente offline e determinístico, os arquivos devem ser versionados localmente com suas licenças.
 
 ## Validação automatizada
 
