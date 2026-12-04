@@ -85,13 +85,15 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 
 ## 5. Sequência de implementação sugerida
 
-**Fase A — contrato e testes (PR de código em andamento)**
+**Fase A — contrato e testes (implementada e validada no PR #45; integração à `main` pendente)**
 - [x] Implementar `scripts/research_records.py` com normalização de DOI, PMID, PMCID e OpenAlex ID.
 - [x] Implementar deduplicação por identificadores; fallback título/ano somente com sobreposição de autores e sem identificadores conflitantes.
 - [x] Remover campos de abstract/texto integral recursivamente antes de normalizar; não inferir licença a partir de flags OA.
 - [x] Preservar estado editorial humano, notas, proveniência e conflitos bibliográficos.
 - [x] Adicionar testes offline em `tests/test_research_records.py` e workflow CI dedicado, sem dependências externas.
-- [ ] Obter execução verde do workflow no PR e revisar eventuais falhas antes de integrar.
+- [x] Obter execução verde do workflow no PR: 14 testes offline aprovados em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit testado `d132c36`.
+- [x] Corrigir as falhas encontradas durante a validação: fixture de teste, escapes das expressões regulares e ordenação determinística das fontes; ampliar cobertura para formatos inesperados, autores/tópicos textuais e licenças não verificadas/conflitantes.
+- [ ] Integrar primeiro a arquitetura/D-014 do PR #44; depois atualizar a base do PR #45 para `main`, revisar o diff final e integrar a Fase A.
 
 **Fase B — adaptadores PubMed e Europe PMC**
 - Implementar chamadas REST sem dependências Python externas, reutilizando o padrão HTTP existente.
@@ -146,6 +148,6 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** implementar a Fase A (contrato, normalização, deduplicação e testes offline) em branch isolada. A aprovação D-014 não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
+**Próximo portão:** integrar a arquitetura/D-014 do PR #44; em seguida, retarget/revisar o PR #45 sobre `main` e integrar a Fase A. A implementação e seus 14 testes offline já passaram no CI; esta conclusão não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
 
 **Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
