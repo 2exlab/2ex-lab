@@ -257,3 +257,13 @@
 - Simplificado .github/workflows/hyperframes-validation.yml para executar scripts/render_hyperframes_short.sh, o mesmo comando documentado para o fundador.
 - Removida a duplicação de comandos HyperFrames entre CI e execução local; um único fluxo passa a ser a fonte operacional.
 - O runner usa diretório temporário no CI, verifica o MP4 e apaga a pasta inteira; não há upload de artefatos ou preview público.
+
+
+## 2026-12-04 — Endurecimento do runner e revisão de avisos
+
+- Revisão do relatório HyperFrames validation #30 identificou avisos não bloqueantes: três elementos de texto abaixo do piso genérico de 28 px, pausas estáticas em telas tipográficas e ausência de áudio na prévia silenciosa. Esses pontos não foram ocultados; exigem avaliação humana contra a escala relativa normativa do Brand Kit v2 e o padrão minimalista D-015.
+- Corrigido o teste de versão mínima do Python no runner local (o código anterior invertia o código de saída de `sys.exit`).
+- Corrigida a verificação de FFmpeg no workflow para não gerar SIGPIPE sob `set -o pipefail`.
+- Ajustada a documentação gerada para distinguir Inter (runtime HyperFrames) de GSAP 3.14.2 (CDN com versão fixada).
+- Build site #432 passou após as correções anteriores. HyperFrames validation #46 foi iniciada antes das últimas correções e permanece em execução na revisão desta atualização; ainda não comprova o runner corrigido.
+- NotebookLM continua pausado por D-016; as antigas tarefas de importação foram harmonizadas no quadro operacional.
