@@ -205,3 +205,13 @@
 - Executa doctor, lint, check, snapshot e render de um MP4 silencioso; verifica que o arquivo é 1080×1920 e o apaga ao final.
 - HYPERFRAMES_NO_TELEMETRY=1 desativa telemetria de uso no runner.
 - Nenhum MP4, screenshot ou artefato é enviado ao GitHub; não há preview público, deploy, upload ou publicação. Runners padrão de repositório público são gratuitos conforme documentação oficial do GitHub.
+
+
+## 2026-12-04 — Correção do contrato HyperFrames e redução de dependências externas
+
+- Conferido o contrato oficial de composição: o id do root, data-composition-id e a chave window.__timelines precisam coincidir. Corrigido o root de stage para short-001.
+- Removidas as chamadas externas a Google Fonts e jsDelivr; Inter e GSAP são fornecidos pelo runtime HyperFrames.
+- Testes offline atualizados para exigir o root correto e ausência de CDNs.
+- CI agora valida explicitamente FFmpeg e FFprobe a partir do JSON do doctor, que por contrato sempre termina com exit code 0.
+- Telemetria desativada no workflow por HYPERFRAMES_NO_TELEMETRY=1.
+- A primeira execução de HyperFrames validation #12 ainda estava em andamento durante esta atualização; nova execução deve confirmar lint, check, snapshots e render.
