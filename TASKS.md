@@ -16,10 +16,10 @@
 - [x] Registrar HyperFrames como centro de produção audiovisual e Shorts como formato principal.
 - [x] Registrar linguagem minimalista de Shorts: fundo bege claro monocromático, tipografia, narração e legendas de alta qualidade.
 - [x] Registrar Brand Kit v2 como referência normativa (D-018), com tokens HEX, tipografia Inter, estilos, escalas, espaçamentos, componentes e referência do logo em docs/brand-guidelines.md.
-- [ ] Aplicar o Brand Kit v2 ao template reutilizável HyperFrames e validar a primeira renderização vertical em tela móvel; não alterar o CSS do site nesta tarefa.
-- [ ] Formalizar template reutilizável no HyperFrames a partir do Short já produzido pelo fundador; validar renderização, proporção vertical, safe areas, legendas e exportação.
-- [x] Preparar a primeira versão do pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. Renderização, revisão humana e aprovação permanecem pendentes.
-- [ ] Validar a primeira peça final com o fundador; não publicar/agendar sem autorização explícita.
+- [x] Aplicar o Brand Kit v2 ao template HyperFrames e validar automaticamente a primeira renderização vertical 1080×1920 em CI; a inspeção humana em tela móvel continua pendente.
+- [ ] Comparar e formalizar o template reutilizável a partir do projeto HyperFrames original produzido pelo fundador; o arquivo-fonte desse projeto ainda não foi inspecionado nesta branch.
+- [x] Preparar o pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. A renderização silenciosa passou em CI; narração, revisão humana e aprovação continuam pendentes.
+- [ ] Validar a primeira peça final com o fundador após revisão humana de vídeo, narração e legendas; não publicar/agendar sem autorização explícita.
 
 ### P1 — NotebookLM (PAUSADO — D-016)
 - [x] Respeitar D-016: não executar autenticação, sincronização, importação de fontes ou geração de Video Overview até nova decisão do fundador. Preservar código e documentação existentes como histórico.
@@ -155,8 +155,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 ### P1 — NotebookLM: Episódio 01 (PAUSADO — D-016)
 - [x] Consolidar em um único pacote Markdown a pauta, dossiê de evidências, roteiro falado inicial, direção de arte e prompt do Video Overview: docs/notebooklm-ep01-source-pack.md.
 - [x] Incluir quatro revisões científicas com DOI/URLs e limites de generalização; contextualizar os percentuais 60% e 7% como proporções de estudos da revisão de Maki et al. (2026).
-- [ ] Fundador importar as quatro fontes científicas e o pacote editorial no notebook 2ex-lab | Produção YouTube.
-- Pausado por D-016: não gerar Video Overview nem executar importação/sincronização até nova decisão expressa.
+- Pausado por D-016: importação das quatro fontes, sincronização e geração de Video Overview não fazem parte do fluxo ativo; não solicitar ação do fundador até nova decisão expressa.
 - [ ] Corrigir discrepâncias e obter aprovação explícita antes de qualquer publicação.
 
 
@@ -168,7 +167,8 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Criar workflow .github/workflows/hyperframes-validation.yml: usa CLI 0.10.15, Node 22.23.4, FFmpeg e Chrome fixado; desativa telemetria, executa lint/check/snapshot/render em runner efêmero e apaga o MP4 sem publicar artefato.
 - [x] Confirmar HyperFrames validation #30: doctor, lint, check de layout/contraste/safe areas/transições, snapshots e render concluídos. MP4 silencioso de 53,2 s, 1080×1920, verificado e removido do runner; nenhum artefato publicado.
 - [x] Criar scripts/render_hyperframes_short.sh para executar geração, dependências, lint/check, snapshots e render em um único comando local, mantendo o MP4 apenas na pasta ignorada pelo Git; CI executa o mesmo runner em pasta temporária e apaga o projeto após validar o MP4.
-- [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática não substitui revisão humana.
+- [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática reportou avisos de tipografia abaixo do piso genérico de 28 px e pausas estáticas intencionais, que precisam de avaliação humana sem contrariar silenciosamente as escalas do Brand Kit v2.
+- [ ] Validar o mesmo runner local em um computador do fundador; CI verifica a execução equivalente em runner efêmero e apaga o MP4 ao final.
 - [x] Confirmar Build site #416 e repetição #418: 43 testes offline, Astro diagnostics, build e links internos aprovados.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
 - [ ] Incorporar narração gravada ou aprovar uma solução gratuita específica; não sintetizar voz nem chamar APIs automaticamente.
