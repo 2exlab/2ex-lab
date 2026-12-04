@@ -1,3 +1,12 @@
+## 2026-12-04 — Leitura da fonte 2e e síntese preliminar concluídas (Fase E parcial)
+- A página integral da publicação de Lesecq et al. (2026), DOI 10.1002/dys.70050, foi consultada; métodos, resultados, discussão, limitações, conclusão, ética, financiamento e conflitos foram examinados.
+- O dossiê e o pacote foram atualizados com síntese autoral e resultados da amostra, sem copiar abstracts/resumos, texto integral, tabelas ou figuras.
+- Identificada uma inconsistência editorial relevante: a Tabela 4 e o texto corrido apresentam valores de especificidade diferentes; também há diferença entre os limiares CART da tabela e a formulação de limiar na conclusão. O material suplementar ainda precisa ser analisado e a divergência resolvida antes de publicar.
+- Rascunho avançado criado com ressalvas explícitas; não é publicável ainda. Não há conclusão sobre um novo ponto de corte nem recomendação diagnóstica.
+- Limitações registradas: amostra modesta, recrutamento e instrumentos heterogêneos, compreensão leitora não avaliada, possível viés socioeconômico e generalização linguística limitada.
+- D-014 preservada; acesso aberto não foi confundido com licença. Licença específica continua não verificada. Dados individuais não estão publicamente disponíveis segundo a declaração da publicação.
+- Fase E permanece parcial: executar workflow automatizado, analisar material suplementar, resolver inconsistências, fazer revisão humana e obter aprovação explícita antes de qualquer publicação.
+
 ## 2026-12-04 — Primeira pauta 2e preparada para revisão (Fase E parcial)
 - Selecionado o estudo de Lesecq et al. (2026), DOI 10.1002/dys.70050, diretamente relacionado à identificação de transtornos específicos de aprendizagem em crianças com altas habilidades e dupla excepcionalidade.
 - Como a primeira publicação online ocorreu em 15/10/2026, fora da janela automatizada de 30 dias, foi incluído um backfill editorial manual de metadados no inbox (PR #53), com DOI/PMID/PMCID, links e proveniência.
