@@ -70,6 +70,20 @@ if [[ -z "$VOICEOVER" ]]; then
   npx --yes hyperframes@0.10.15 tts --text-file "$OUTPUT/narration.txt" \
     --voice "$TTS_VOICE" --lang pt-br --speed "$TTS_SPEED" \
     --output "$VOICEOVER" --json > "$REPORT_DIR/tts.json"
+  python3 - "$REPORT_DIR/tts.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+if result.get("langApplied") is not True:
+    raise SystemExit(
+        "Installed kokoro-onnx does not confirm pt-BR phonemization; refusing to render "
+        "a potentially mispronounced narration."
+    )
+if float(result.get("durationSeconds", 0)) <= 0:
+    raise SystemExit("HyperFrames TTS returned an invalid audio duration.")
+PY
 else
   if [[ ! -f "$VOICEOVER" ]]; then
     printf 'Voiceover file not found: %s\n' "$VOICEOVER" >&2
