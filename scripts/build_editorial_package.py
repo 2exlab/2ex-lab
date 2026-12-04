@@ -56,6 +56,11 @@ def render_package(records: list[dict], brief: dict, slug: str) -> str:
                 provenance_lines.append(f"  - {text(item.get('source'))}; coletado em {text(item.get('retrieved_at'))}; {safe_link('consulta de origem', item.get('source_url'))}")
         if not provenance_lines:
             provenance_lines = ["  - Proveniência detalhada não disponível."]
+        conflicts = record.get("metadata_conflicts") if isinstance(record.get("metadata_conflicts"), list) else []
+        conflict_lines = [
+            f"  - {text(item.get('field'))}: {text(item.get('values'))}; {text(item.get('note'))}"
+            for item in conflicts if isinstance(item, dict)
+        ] or ["  - Nenhum conflito bibliográfico registrado pelas bases consultadas."]
         source_blocks.append(f"""### Fonte {index} — {text(record.get('title'))}
 
 - **Autores:** {text(record.get('authors'))}
@@ -70,6 +75,9 @@ def render_package(records: list[dict], brief: dict, slug: str) -> str:
 
 **Proveniência:**
 {chr(10).join(provenance_lines)}
+
+**Conflitos bibliográficos preservados:**
+{chr(10).join(conflict_lines)}
 
 **Leitura da publicação original:** pendente. Metadados não substituem a leitura.
 """)
