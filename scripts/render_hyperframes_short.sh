@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+OUTPUT="\${1:-$ROOT/artifacts/hyperframes/short-001}"
+VOICEOVER="\${2:-}"
+
+if [[ "$OUTPUT" != /* ]]; then
+  OUTPUT="$ROOT/$OUTPUT"
+fi
+if [[ -n "$VOICEOVER" && "$VOICEOVER" != /* ]]; then
+  VOICEOVER="$ROOT/$VOICEOVER"
+fi
+
+for command in python3 node npx ffmpeg ffprobe; do
+  if ! command -v "$command" >/dev/null 2>&1; then
+    printf 'Required command not found: %s\n' "$command" >&2
+    exit 1
+  fi
+done
+
+node -e '
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 22 || (major === 22 && minor < 19)) {
+  console.error(\`Node.js >=22.19.0 required; found \${process.versions.node}\`);
+  process.exit(1);
+}
+'
+
+export HYPERFRAMES_NO_TELEMETRY=1
+
+if [[ -n "$VOICEOVER" ]]; then
+  python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT" --voiceover "$VOICEOVER"
+else
+  python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT"
+fi
+
+TEMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TEMP_DIR"' EXIT
+
+cd "$OUTPUT"
+npx --yes hyperframes@0.10.15 browser ensure
+npx --yes hyperframes@0.10.15 doctor --json > "$TEMP_DIR/doctor.json"
+
+python3 - "$TEMP_DIR/doctor.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+checks = {item.get("name"): item.get("ok") for item in report.get("checks", [])}
+missing = [name for name in ("FFmpeg", "FFprobe") if checks.get(name) is not True]
+if missing:
+    raise SystemExit("HyperFrames requirements failed: " + ", ".join(missing))
+PY
+
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$TEMP_DIR/check.json"
+
+python3 - "$TEMP_DIR/check.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+if report.get("ok") is not True or report.get("browserSkipped") is not False:
+    raise SystemExit("HyperFrames check did not pass; inspect its JSON report.")
+PY
+
+npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
+mkdir -p "$OUTPUT/renders"
+VIDEO="$OUTPUT/renders/short-001-review.mp4"
+npx --yes hyperframes@0.10.15 render --quality draft --output "$VIDEO"
+
+test -s "$VIDEO"
+DIMENSIONS="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$VIDEO")"
+if [[ "$DIMENSIONS" != "1080x1920" ]]; then
+  printf 'Unexpected video dimensions: %s\n' "$DIMENSIONS" >&2
+  exit 1
+fi
+DURATION="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VIDEO")"
+
+printf '\nReview render ready:\n%s\nDimensions: %s\nDuration: %s seconds\n' "$VIDEO" "$DIMENSIONS" "$DURATION"
+printf 'No upload, share, publish, deploy, or public preview was performed.\n'
