@@ -52,7 +52,7 @@ class HyperFramesShortTests(unittest.TestCase):
             second_scene = (output / "compositions" / "scene-02.html").read_text(encoding="utf-8")
             self.assertIn('tl.fromTo("#scene-02-copy", { opacity: 0, y: 18 },', second_scene)
             self.assertIn("color: var(--ink);", scene)
-            self.assertEqual(scene.count("font-size: 28px;"), 3)
+            self.assertEqual(scene.count("font-size: 28px;"), 2)
             self.assertIn('<section class="scene" data-hold>', scene)
             self.assertIn("font-size: 72px;", scene)
             self.assertNotIn("class=\"signature\"", scene)
