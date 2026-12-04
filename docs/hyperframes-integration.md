@@ -60,11 +60,12 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Assinatura posicionada a 18% da borda inferior para respeitar a faixa de interface do Shorts.
 - Animação tipográfica curta e discreta, sem cortes rápidos.
 
-O HTML usa Inter 400/700 e GSAP fornecidos pelo runtime HyperFrames, sem chamadas a Google Fonts, jsDelivr ou outros CDNs. Isso reduz dependências externas e torna o render menos sensível à rede. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"], conforme o contrato oficial; divergências causam espera de 45 s por cena e quadros estáticos.
+Inter 400/700 é fornecida pelo runtime HyperFrames. O GSAP é carregado por um único script CDN com versão fixada em 3.14.2, requisito verificado pelo lint oficial; não há chamadas a Google Fonts. Essa dependência exige rede no render, mas não conta, chave ou pagamento. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"]. Cada tela é uma subcomposição em compositions/, com o id do host, data-composition-id interno e chave de timeline coincidentes, conforme o contrato oficial.
 
 ## Saídas
 
-- index.html: composição HyperFrames.
+- index.html: composição principal HyperFrames.
+- compositions/scene-*.html: uma subcomposição independente por tela.
 - captions.srt: legendas com tempos estimados.
 - production.json: dimensões, tokens, número de cenas, estado da narração e portão de publicação.
 - README.md: instruções locais.
