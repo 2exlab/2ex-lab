@@ -118,7 +118,7 @@ A referência-mestra é a imagem enviada pelo fundador em 03/12/2026. Reproduzir
 
 ### Cena-chave a corrigir/representar (referência de versão anterior: 01:01–01:13)
 
-Não usar imagens de adoção nem B-roll de famílias sem relação com o argumento. Criar um diagrama conceitual de um único sistema/pessoa, mostrando a coexistência entre “capacidades” e “dificuldades/necessidades de apoio”. A interseção pode receber o acento âmbar; usar azul-marinho e azul-petróleo na estrutura. Não dividir em duas pessoas nem sugerir que uma dimensão anula a outra. Não usar números nesta cena.
+Não usar imagens de adoção nem B-roll de famílias sem relação com o argumento. Criar um diagrama conceitual de um único sistema/pessoa, mostrando a coexistência entre “capacidades” e “dificuldades/necessidades de apoio”. Usar fundo brand-light #EFCD92 ou canvas #FFFFFF, texto ink #1D2321 e acentos brand-accent #1B5E41/accent #075C3B. Não dividir em duas pessoas nem sugerir que uma dimensão anula a outra. Não usar números nesta cena.
 
 ## 7. Prompt para o Video Overview do NotebookLM
 
