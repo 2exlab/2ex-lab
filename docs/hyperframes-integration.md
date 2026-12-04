@@ -58,7 +58,7 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Sem B-roll, imagens externas, textura ou ornamentos.
 - Animação tipográfica curta e discreta, sem cortes rápidos.
 
-O HTML carrega Inter 400/700 do Google Fonts e GSAP 3.14.2 do jsDelivr; ambos são gratuitos, sem conta ou chave, mas exigem rede durante preview/render. Se a rede falhar, o fallback tipográfico pode substituir Inter. Para render offline e determinístico, será necessário versionar os arquivos locais e suas licenças. A verificação visual da fonte no vídeo final ainda é obrigatória.
+O HTML usa Inter 400/700 e GSAP fornecidos pelo runtime HyperFrames, sem chamadas a Google Fonts, jsDelivr ou outros CDNs. Isso reduz dependências externas e torna o render menos sensível à rede. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"], conforme o contrato oficial; divergências causam espera de 45 s por cena e quadros estáticos.
 
 ## Saídas
 
