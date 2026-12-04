@@ -1,7 +1,7 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
 **Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
-**Baseline verificada:** `main` após integração da Fase A pelo PR #46: `f72308e5e25d838e2abb2ece9fadeeee060577d0`.
+**Baseline verificada:** `main` após integração da Fase B pelo PR #49: `abb0e6b3ad85816961fef1a4b6a9ac767faa2b19`.
 
 ## 1. Objetivo
 
