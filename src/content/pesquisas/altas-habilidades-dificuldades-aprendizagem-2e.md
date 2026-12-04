@@ -29,7 +29,6 @@ citations:
     doi: "10.1002/dys.1763"
 ---
 
-# Quando altas habilidades e dificuldades de aprendizagem coexistem
 
 Uma criança pode apresentar altas habilidades e, ao mesmo tempo, enfrentar dificuldades persistentes de leitura ou escrita. Essa combinação é uma das configurações possíveis da dupla excepcionalidade (2e). Ela levanta uma questão importante: avaliações baseadas apenas em comparações com a média podem deixar aspectos relevantes desse perfil sem explicação?
 
