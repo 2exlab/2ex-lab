@@ -4,7 +4,7 @@
 **Versão:** 1.0 — 03/12/2026  
 **Uso:** fonte editorial de produção no NotebookLM. Este documento organiza o contexto e orienta a geração; não substitui a leitura das fontes científicas originais nem a revisão humana.  
 **Canal previsto:** YouTube. **Idioma:** português brasileiro. **Custo:** R$ 0.  
-**Estado:** material de preparação; não aprovado para publicação.
+**Estado:** material de preparação histórico; NotebookLM pausado por D-016; não executar sincronização/importação nem aprovar para publicação. Se o fluxo for retomado, D-018 e docs/brand-guidelines.md substituem as referências cromáticas antigas.
 
 ---
 
@@ -106,8 +106,8 @@ Texto do periódico: https://onlinelibrary.wiley.com/doi/10.1002/dys.1763
 A referência-mestra é a imagem enviada pelo fundador em 03/12/2026. Reproduzir a gramática visual da referência; não criar estilos concorrentes.
 
 - Linguagem: editorial científica, moderna, minimalista e sofisticada; acolhedora e adulta, nunca infantilizada.
-- Paleta-base: azul-marinho profundo (base), azul-petróleo (estrutura/secundária) e âmbar (acento pontual), com neutros para respiro.
-- Tipografia: sans-serif limpa, alta legibilidade e hierarquia consistente.
+- Paleta normativa: aplicar Brand Kit v2 (D-018): brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41 e accent #075C3B. A paleta azul-marinho/azul-petróleo/âmbar anterior está substituída.
+- Tipografia: Inter 700/400 conforme Brand Kit v2, com alta legibilidade e hierarquia consistente.
 - Composição: uma ideia principal por cena; espaços negativos generosos; alinhamento e margens consistentes.
 - Elementos: diagramas, formas e conexões conceituais; evitar B-roll genérico para explicar conceitos abstratos.
 - Continuidade: manter mesma espessura de contorno, geometria, textura, proporções e escala da imagem-mestra em todas as cenas.
@@ -128,7 +128,7 @@ Use exclusivamente as fontes adicionadas ao notebook e este documento de orienta
 
 Não invente fatos, dados, citações, estudos, personagens, depoimentos ou cenas documentais. Diferencie resultados de estudos, interpretação editorial e exemplos ilustrativos. Contextualize os percentuais 60% e 7% como proporções de estudos incluídos na revisão de Maki et al. (2026), nunca como prevalência de pessoas. Não generalize a revisão de dislexia para todos os perfis 2e. Não sugira diagnóstico nem tratamento.
 
-Siga uma direção de arte única: ilustração editorial científica minimalista e sofisticada, azul-marinho profundo, azul-petróleo e âmbar, tipografia legível, composição arejada, formas e contornos consistentes com a imagem-mestra do 2ex-lab. Use diagramas conceituais em vez de B-roll genérico. Mantenha continuidade visual entre todas as cenas. Não use estética infantil, 3D, imagens de banco sem função narrativa, metáforas de super-herói, cérebros luminosos ou símbolos clichês de neurodivergência.
+Siga uma direção de arte única conforme o Brand Kit v2 (D-018): brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41 e accent #075C3B; tipografia Inter 700/400, composição arejada e formas/contornos não cromáticos consistentes com a imagem-mestra somente quando verificáveis. Use diagramas conceituais em vez de B-roll genérico. Mantenha continuidade visual entre todas as cenas. Não use estética infantil, 3D, imagens de banco sem função narrativa, metáforas de super-herói, cérebros luminosos ou símbolos clichês de neurodivergência.
 
 A narração deve ser calma, clara, com pausas entre ideias. O vídeo deve preservar contexto e ressalvas, evitando simplificações e ritmo excessivamente acelerado. Encerrar com a ideia de reconhecer simultaneamente capacidades e necessidades de apoio. Não incluir chamada comercial nem pedido de compra.
 
