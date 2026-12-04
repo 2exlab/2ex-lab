@@ -40,6 +40,8 @@ class EditorialPackageTests(unittest.TestCase):
         for expected in ("Entregável artigo", "Entregável vídeo", "10.1234/example",
                          "PMID: 12345", "PMCID: PMC9876", "CC BY 4.0",
                          "https://pubmed.ncbi.nlm.nih.gov/12345/",
+                         "SEO/GEO para YouTube", "Thumbnail e embalagem visual",
+                         "Pacote NotebookLM", "D-013",
                          "Autorização de publicação:** Não concedida"):
             self.assertIn(expected, package)
 
