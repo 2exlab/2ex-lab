@@ -5,14 +5,12 @@ on:
     paths:
       - "scripts/research_records.py"
       - "tests/test_research_records.py"
-      - ".github/workflows/test-scientific-records.yml"
   push:
     branches:
       - main
     paths:
       - "scripts/research_records.py"
       - "tests/test_research_records.py"
-      - ".github/workflows/test-scientific-records.yml"
 
 permissions:
   contents: read
