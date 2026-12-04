@@ -338,3 +338,9 @@
 - Corrigido o primeiro frame: a primeira tela agora já está visível em 0 s para formar a thumbnail; as demais cenas mantêm entrada tipográfica discreta.
 - A prévia continua sem narração; o aviso `film_silent` só será reavaliado quando houver gravação real, sem adicionar áudio artificial.
 - Nova validação HyperFrames pendente para confirmar o primeiro frame visível. Revisão humana continua obrigatória.
+
+
+## 2026-12-04 — Ajuste de teste após remover assinatura
+
+- Build site #472 falhou em um único teste: o assert ainda esperava três textos de 28 px por cena, incluindo a assinatura removida. Os demais 42 testes passaram.
+- O assert foi atualizado para contar apenas eyebrow e legenda (dois elementos). Nova execução do Build site aguarda CI.
