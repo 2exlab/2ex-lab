@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlparse
 
 from scripts.research_adapters import _RESPONSE_CACHE, _get_json, discover_europe_pmc, discover_pubmed
 from scripts.research_records import contains_protected_content, deduplicate_records
+from scripts.discover_research import additional_providers_enabled
 
 
 TOPIC = {
@@ -15,6 +16,14 @@ TOPIC = {
     "label": "Dupla excepcionalidade (2e)",
     "query": "twice exceptional 2e gifted",
 }
+
+
+class ProviderActivationGateTests(unittest.TestCase):
+    def test_additional_providers_require_explicit_boolean_true(self):
+        self.assertFalse(additional_providers_enabled({}))
+        self.assertFalse(additional_providers_enabled({"additional_providers_enabled": "true"}))
+        self.assertFalse(additional_providers_enabled({"additional_providers_enabled": 1}))
+        self.assertTrue(additional_providers_enabled({"additional_providers_enabled": True}))
 
 
 class HttpCacheTests(unittest.TestCase):
