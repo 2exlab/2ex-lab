@@ -196,3 +196,12 @@
 - NotebookLM/Gemini Notebook continua documentado como implementação histórica, mas todas as instruções operacionais deixam explícito que OAuth, importação, sincronização e Video Overview estão pausados por D-016.
 - O calendário deixa de impor quotas de publicação; o primeiro ciclo valida qualidade e esforço antes de definir cadência.
 - Nenhuma integração, autenticação, publicação, deploy ou alteração pública foi executada nesta reconciliação.
+
+
+## 2026-12-04 — Validação HyperFrames em CI sem artefato público
+
+- Adicionado .github/workflows/hyperframes-validation.yml, acionado apenas por mudanças no adaptador, Short, Brand Kit ou por execução manual.
+- Usa HyperFrames CLI 0.10.15 fixada, Node 22.23.4, FFmpeg e Chrome Headless Shell fixado pelo comando browser ensure.
+- Executa doctor, lint, check, snapshot e render de um MP4 silencioso; verifica que o arquivo é 1080×1920 e o apaga ao final.
+- HYPERFRAMES_NO_TELEMETRY=1 desativa telemetria de uso no runner.
+- Nenhum MP4, screenshot ou artefato é enviado ao GitHub; não há preview público, deploy, upload ou publicação. Runners padrão de repositório público são gratuitos conforme documentação oficial do GitHub.
