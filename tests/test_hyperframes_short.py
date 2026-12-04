@@ -117,7 +117,7 @@ class HyperFramesShortTests(unittest.TestCase):
             html = (output / "index.html").read_text(encoding="utf-8")
             srt = (output / "captions.srt").read_text(encoding="utf-8")
             self.assertIn('id="voiceover" class="clip"', html)
-            self.assertIn("data-duration=\\"2.400\\"", html)
+            self.assertIn('data-duration="2.400"', html)
             self.assertIn("00:00:00,000 --> 00:00:01,050", srt)
             self.assertIn("00:00:01,050 --> 00:00:02,400", srt)
             self.assertEqual(metadata["caption_timing"], "word-aligned-from-local-asr; human review required")
