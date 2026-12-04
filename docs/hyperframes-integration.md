@@ -17,7 +17,7 @@ Transformar o roteiro e a tabela de texto em tela do documento editorial de um S
 5. O fundador revisa o MP4, áudio, legendas, acessibilidade e metadados.
 6. Publicação só ocorre após autorização expressa.
 
-O adaptador inicial lê a seção 2 (roteiro falado) e a tabela da seção 3 (texto em tela) de docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. Exige a mesma quantidade de unidades faladas e visuais para evitar desalinhamento silencioso.
+O adaptador lê a seção 2 (roteiro falado) e a tabela da seção 3 (texto em tela) de docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. A coluna Fala correspondente explicita a fala associada a cada tela e permite que um bloco falado alimente mais de uma tela (como as unidades 5 e 6). O gerador verifica que as falas mapeadas preservam integralmente o roteiro original, na mesma ordem, sem omissões ou acréscimos.
 
 ## Execução
 
