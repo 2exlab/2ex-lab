@@ -266,6 +266,8 @@ def main() -> None:
         except Exception as error:
             europe_pmc_errors.append(f"Europe PMC {topic['id']}: {error}")
             print(f"Europe PMC lookup failed for {topic['id']}: {error}")
+        finally:
+            time.sleep(0.25)
 
     if (
         len(openalex_errors) == len(config["topics"])
