@@ -29,13 +29,13 @@ jobs:
       - name: Check local runner shell syntax
         run: bash -n scripts/render_hyperframes_short.sh
 
-      - name: Run offline HyperFrames adapter tests
-        run: python -m unittest discover -s tests -p 'test_hyperframes_short.py'
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Run offline HyperFrames adapter tests
+        run: python -m unittest discover -s tests -p 'test_hyperframes_short.py'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
