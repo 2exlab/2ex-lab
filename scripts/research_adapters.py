@@ -287,5 +287,4 @@ def discover_europe_pmc(topic: dict, since: str, today: str, limit: int) -> list
             record = _europe_pmc_record(item, topic, query, retrieved_at)
             if record:
                 records.append(record)
-    time.sleep(0.2)
     return records
