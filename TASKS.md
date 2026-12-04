@@ -173,11 +173,11 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [ ] Validar o mesmo runner local em um computador do fundador; CI verifica a execução equivalente em runner efêmero e apaga o MP4 ao final.
 - [x] Confirmar Build site #416, #418, #432, #442, #448, #455, #457, #460 e #475: 43 testes offline, Astro diagnostics, build e links internos aprovados. Build #472 falhou apenas porque um teste ainda esperava a assinatura removida; expectativa corrigida e Build #475 passou com 43 testes.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
-- [x] Integrar em branch a síntese local nativa `hyperframes tts` (Kokoro-82M), voz feminina pt-BR `pf_dora`, sem API ou envio de áudio; runtime Python isolado em .venv dentro da pasta de saída.
+- [x] Integrar em branch a síntese local nativa `hyperframes tts` (Kokoro-82M), voz feminina pt-BR `pf_dora`, sem API ou envio de áudio; runtime Python isolado em .venv dentro da pasta de saída e verificação obrigatória de `langApplied=true` para impedir fonemização em idioma incorreto.
 - [x] Integrar transcrição local `hyperframes transcribe` com Whisper tiny/pt e alinhamento das falas do roteiro por timestamps de palavras; interromper o render se a correspondência ficar abaixo de 80%.
 - [x] Atualizar o runner para gerar narração, transcrever, alinhar cenas/legendas e renderizar em um único comando; gravação local continua aceita como alternativa.
 - [x] Adicionar testes offline para alinhamento por palavras e rejeição de transcrição divergente.
-- [ ] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions; a execução ainda não foi observada após os commits desta atualização.
+- [ ] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions; execução #110 em andamento. Os testes offline do adaptador e a sintaxe Bash já passaram; a etapa integrada de TTS/transcrição/render ainda não terminou.
 - [ ] Fazer avaliação auditiva da voz feminina, pronúncia, naturalidade e ritmo; a escolha `pf_dora` é um default técnico de teste, não aprovação editorial.
 - [ ] Revisar sincronização, legibilidade, safe areas e duração no vídeo final; revisão humana e autorização específica continuam obrigatórias antes de publicar.
 - [ ] Validar o mesmo runner local em computador compatível; a CI verifica a execução equivalente em runner efêmero e apaga o projeto ao final.
