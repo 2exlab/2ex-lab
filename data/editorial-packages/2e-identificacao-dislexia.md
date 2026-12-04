@@ -4,7 +4,7 @@ package_id: "2e-identificacao-dislexia"
 package_type: editorial-research-workspace
 formats: "artigo e vídeo"
 publication_status: internal-review-only
-source_count: 1
+source_count: 2
 ---
 
 # Pacote editorial — Dupla excepcionalidade e identificação de transtornos específicos de aprendizagem
@@ -34,6 +34,12 @@ source_count: 1
 - **Acesso:** Open Access indicado na página da editora.
 - **Licença:** Não verificada; não presumir permissão de reprodução.
 - **Dossiê:** [10-1002-dys-70050.md](../synthesis/10-1002-dys-70050.md)
+
+### Fonte contextual complementar — Kranz, Serry & Snow (2024)
+- **Título:** *Twice-exceptionality unmasked: A systematic narrative review of the literature on identifying dyslexia in the gifted child*.
+- **Periódico:** *Dyslexia*, 30(1), e1763.
+- **DOI:** [10.1002/dys.1763](https://doi.org/10.1002/dys.1763).
+- **Papel no pacote:** contextualizar o estudo de 2026 dentro de uma literatura ainda pequena e heterogênea sobre altas habilidades e dislexia; não tratar a revisão como validação dos limiares do estudo francês.
 
 ## 3. Síntese científica autoral
 
