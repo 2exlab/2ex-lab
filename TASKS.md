@@ -6,7 +6,7 @@
 
 ### P0 — Esteira científica integrada ao NotebookLM (D-011)
 
-**Estado Fase E (03/12/2026):** nota curta preparada em `src/content/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e.md`, com `editorialStatus: in-review`. A rota de produção gera páginas apenas para itens `published`; itens `in-review` só entram em build isolado de PR preview. Nenhum preview público ou deploy foi criado. Revisão humana, aprovação, análise do suplemento e verificação das divergências continuam pendentes.
+**Estado Fase E (03/12/2026):** nota curta preparada em PR #54 (`editorialStatus: in-review`, base `main`) para validação isolada de build/CI. A rota de produção gera páginas apenas para itens `published`; itens `in-review` só entram em build isolado de PR preview. PR #53 permanece dedicado aos dossiês e metadados internos. Nenhum preview público ou deploy foi criado. Revisão humana, aprovação, análise do suplemento e verificação das divergências continuam pendentes.
 - [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
 - [x] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes — auditoria de 03/12/2026 consolidada; correções A–C integradas no PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`). Limites e lacunas remanescentes registrados no CHANGELOG.
 - [x] Revisar e aprovar a arquitetura da esteira e registrar a política conservadora D-014 (metadados, links e licenças verificadas; sem copiar abstracts/textos integrais) no PR #44.
