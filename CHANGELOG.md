@@ -187,3 +187,12 @@
 - A tabela do storyboard agora registra explicitamente a coluna “Fala correspondente” para cada tela. As unidades 5 e 6 dividem, sem reescrever, as duas frases que estavam no mesmo parágrafo do roteiro.
 - O adaptador compara o texto normalizado das falas mapeadas com o roteiro integral, preservando ordem e conteúdo; isso evita omissões/acréscimos e elimina inferências automáticas.
 - Corrigidos escapes de regex no parser. Quatro testes locais do protótipo passaram; nova execução de CI do commit final ainda precisa ser confirmada.
+
+
+## 2026-12-04 — Reconciliação documental D-015/D-016
+
+- Alinhados docs/editorial-multiformat-pipeline.md, docs/scientific-dossier-pipeline-plan.md, docs/notebooklm-integration.md, PROJECT_CONTEXT.md, MASTER_PROMPT.md, AGENTS.md e TASKS.md ao estado vigente.
+- HyperFrames passa a constar como caminho ativo de composição para Shorts; a esteira científica e o pacote editorial permanecem a fonte de pauta, evidência e proveniência.
+- NotebookLM/Gemini Notebook continua documentado como implementação histórica, mas todas as instruções operacionais deixam explícito que OAuth, importação, sincronização e Video Overview estão pausados por D-016.
+- O calendário deixa de impor quotas de publicação; o primeiro ciclo valida qualidade e esforço antes de definir cadência.
+- Nenhuma integração, autenticação, publicação, deploy ou alteração pública foi executada nesta reconciliação.
