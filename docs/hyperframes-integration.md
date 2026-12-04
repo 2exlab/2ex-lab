@@ -1,6 +1,6 @@
 # Integração local HyperFrames — 2ex-lab
 
-**Estado:** adaptador inicial implementado em branch; renderização real ainda não validada.
+**Estado:** adaptador inicial implementado em branch; renderização silenciosa validada em CI (53,2 s, 1080×1920); inspeção humana do vídeo/frames e narração final ainda pendentes.
 **Escopo:** YouTube Shorts, vertical 9:16, com o Brand Kit v2.
 **Decisões:** D-014, D-015, D-016 e D-018.
 
@@ -85,7 +85,7 @@ O diretório de saída é ignorado pelo Git e não integra o site Astro.
 
 ## Validação pendente
 
-A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. O workflow de CI executa doctor, lint, check de contraste/layout/safe areas/transições, snapshot e render em runner efêmero, sem enviar artefatos. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. Não declarar o vídeo concluído antes disso.
+A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. O workflow HyperFrames validation #30 concluiu doctor, lint, check de contraste/layout/safe areas/transições, snapshot e render em runner efêmero. O MP4 silencioso teve 53,2 s, passou na verificação de 1080×1920 e foi apagado ao fim do job; nenhum artefato foi enviado. A validação humana em tela móvel, a inclusão de narração real e a sincronização final das legendas continuam obrigatórias. Não declarar o vídeo concluído antes disso.
 
 ## CI sem preview público
 
