@@ -58,7 +58,7 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Sem B-roll, imagens externas, textura ou ornamentos.
 - Animação tipográfica curta e discreta, sem cortes rápidos.
 
-Para render determinístico, a fonte Inter precisa estar instalada no ambiente local ou ser disponibilizada como arquivo local com a licença SIL Open Font License. A primeira implementação não inclui binários de fonte; portanto, a correspondência tipográfica exata ainda não foi comprovada.
+O HTML carrega Inter 400/700 do Google Fonts e GSAP 3.14.2 do jsDelivr; ambos são gratuitos, sem conta ou chave, mas exigem rede durante preview/render. Se a rede falhar, o fallback tipográfico pode substituir Inter. Para render offline e determinístico, será necessário versionar os arquivos locais e suas licenças. A verificação visual da fonte no vídeo final ainda é obrigatória.
 
 ## Saídas
 
