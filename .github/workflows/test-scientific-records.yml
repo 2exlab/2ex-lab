@@ -4,7 +4,10 @@ on:
   pull_request:
     paths:
       - "scripts/research_records.py"
+      - "scripts/research_adapters.py"
+      - "scripts/discover_research.py"
       - "tests/test_research_records.py"
+      - "tests/test_research_adapters.py"
   push:
     branches:
       - main
