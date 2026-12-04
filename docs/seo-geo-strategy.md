@@ -66,6 +66,21 @@ A presença de resultados acadêmicos e de entidades especializadas significa qu
 - Tratar inicialmente como seção ou artigo de apoio dentro dos clusters A/B/C, evitando canibalização e dispersão temática.
 - Expandir para página própria somente quando houver evidência editorial e demanda suficientes.
 
+## 4.1 Mapeamento inicial do conteúdo já publicado
+
+A inspeção da coleção publicada em src/content/pesquisas e dos índices do site encontrou páginas que já atendem a parte importante da demanda. A estratégia inicial deve otimizar e conectar essas URLs antes de criar novas páginas, evitando canibalização.
+
+| Cluster / intenção | Conteúdo existente | Ação recomendada |
+|---|---|---|
+| Conceito de dupla excepcionalidade | /pesquisas/dupla-excepcionalidade-identificacao-e-mascaramento/ — “Dupla excepcionalidade: conceitos, perfis e mascaramento cognitivo” | Página-hub candidata. Revisar título, H1, abertura e FAQs para responder diretamente “o que é dupla excepcionalidade”; preservar conteúdo e fontes já revisados. |
+| TDAH + altas habilidades | /pesquisas/altas-habilidades-tdah-dupla-excepcionalidade/ — “Altas habilidades e TDAH: compreendendo a dupla excepcionalidade” | Página principal do cluster. Reforçar a consulta “TDAH e altas habilidades” em título/descrição se natural; incluir links para a página-hub. |
+| Autismo + altas habilidades | /pesquisas/intervencoes-estudantes-autistas-altas-habilidades-2e/ — “Intervenções para estudantes autistas com altas habilidades: o que sabemos?” | Página específica sobre intervenções. Não renomear para página genérica sem revisar escopo; avaliar seção introdutória que responda à coexistência e conecte ao hub. |
+| Altas habilidades + dificuldades de aprendizagem | /pesquisas/altas-habilidades-dificuldades-aprendizagem-2e/ e /pesquisas/altas-habilidades-dislexia-identificacao-mascaramento/ | Manter como subtemas específicos e reforçar links para o hub 2e. |
+| Adultos | /pesquisas/altas-habilidades-vida-adulta-identificacao-trabalho-bem-estar/ | Apoia o cluster de vida adulta, mas não é página específica sobre dupla excepcionalidade em adultos. Tratar a query como seção/FAQ até haver conteúdo e evidência próprios suficientes. |
+| Identificação tardia e redes | /pesquisas/autodiagnostico-redes-identificacao-tardia-dupla-excepcionalidade/ | Conteúdo complementar para dúvidas sobre identificação, relatos online e limites do autodiagnóstico; manter a distinção entre experiência e evidência. |
+
+A página de pesquisas já possui busca interna, categorias e tags; a página de categorias apresenta os temas ativos. Antes de criar novas URLs, mapear as páginas existentes, melhorar títulos/descrições/introduções quando necessário e construir ligações internas contextuais. Qualquer alteração pública deve passar por revisão editorial e autorização do fundador.
+
 ## 5. Regras SEO on-page
 
 - Uma intenção principal por URL; título/H1 explícito e humano, com a expressão principal naturalmente incorporada.
