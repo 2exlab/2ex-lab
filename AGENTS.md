@@ -58,9 +58,13 @@ Se uma instrução do usuário entrar em conflito com uma restrição de seguran
 - Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.
 
 
-## Requisito inegociável — esteira científica para NotebookLM
+## Requisito inegociável — esteira científica compartilhada e HyperFrames
 
-A pesquisa do 2ex-lab deve alimentar uma esteira automatizada de descoberta, deduplicação, verificação e síntese (Crossref, OpenAlex, PubMed e Europe PMC), que produza dossiê científico e pacote audiovisual pronto para inclusão simples no NotebookLM: fontes, referências/DOIs/URLs, limitações, pergunta central, público, promessa, roteiro falado, prompt e direção visual. O pacote deve ser publicado internamente como uma única página/arquivo Markdown ou HTML com link único. A prioridade de implementação é a infraestrutura compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos. Não exigir pesquisa/cópia/organização manual de múltiplas fontes pelo fundador. A integração direta ao NotebookLM só pode usar API oficial, gratuita e autorizada; até lá, a importação manual de um único pacote é aceitável. Não usar automação não oficial, extensões, scraping autenticado ou serviços pagos. A ferramenta NotebookLM continua sendo destino de produção, não fonte científica. Revisão humana e autorização de publicação permanecem obrigatórias.
+A pesquisa do 2ex-lab deve alimentar a esteira existente de descoberta, deduplicação, verificação e dossiês (OpenAlex, Crossref, PubMed e Europe PMC), reutilizada por artigos e audiovisual. O pacote por pauta deve conter metadados, identificadores, proveniência, links, licenças verificadas, afirmações rastreáveis, roteiro autoral, storyboard, falas correspondentes às telas, SEO/GEO e checklist humano. D-014 proíbe copiar abstracts/resumos ou textos integrais de terceiros.
+
+Para Shorts, HyperFrames é o centro ativo de composição/renderização (D-015). O adaptador local recebe roteiro/storyboard revisados; não pesquisa, não valida ciência, não gera voz e não publica. Usar a implementação documentada em docs/hyperframes-integration.md e scripts/build_hyperframes_short.py, sem criar uma segunda esteira ou instalar dependências no site Astro.
+
+NotebookLM/Gemini Notebook está pausado por D-016. Não executar OAuth, autenticação, importação, sincronização ou Video Overview; preservar código e documentação como histórico até nova decisão expressa. Revisão humana e autorização de publicação permanecem obrigatórias.
 
 ## Diretriz inegociável — ciência, tecnologia e perspectiva profissional (D-012)
 
