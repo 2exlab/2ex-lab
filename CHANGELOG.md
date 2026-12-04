@@ -358,3 +358,12 @@
 - O título da primeira cena está visível em 0 s; o aviso `first_frame_empty` desapareceu.
 - Permanece somente `film_silent`, esperado porque a prévia é deliberadamente sem narração/áudio. A gravação final continua pendente.
 - O runner verificou o MP4 e removeu o projeto temporário; nenhum artefato foi enviado.
+
+
+## 2026-12-04 — Validação final do head do adaptador
+
+- HyperFrames validation #89 passou no head com testes corrigidos: zero erros/avisos de lint, runtime, layout, movimento e contraste.
+- O render silencioso foi confirmado em 1080×1920/30 fps, duração aproximada de 53,2 s; MP4 e projeto temporário foram apagados do runner.
+- Permanece apenas o aviso `film_silent`, intencional enquanto não houver narração. Não foi adicionada música ou voz artificial.
+- Build site #475 passou com 43 testes, Astro diagnostics, build e validação de páginas/links.
+- A inspeção humana em celular, a gravação/seleção de voz e a sincronização final continuam pendentes; PR #63 permanece draft.
