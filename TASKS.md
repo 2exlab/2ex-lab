@@ -177,7 +177,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Integrar transcrição local `hyperframes transcribe` com Whisper tiny/pt e alinhamento das falas do roteiro por timestamps de palavras; interromper o render se a correspondência ficar abaixo de 80%.
 - [x] Atualizar o runner para gerar narração, transcrever, alinhar cenas/legendas e renderizar em um único comando; gravação local continua aceita como alternativa.
 - [x] Adicionar testes offline para alinhamento por palavras e rejeição de transcrição divergente.
-- [ ] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions; execução #110 em andamento. Os testes offline do adaptador e a sintaxe Bash já passaram; a etapa integrada de TTS/transcrição/render ainda não terminou.
+- [x] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions #110: narração local, Whisper tiny/pt, cobertura de alinhamento 91,6%, MP4 1080×1920/30 fps de 41,3 s e zero erros/avisos nas verificações HyperFrames; arquivo apagado ao final, sem artefato público. A execução #113 está repetindo o fluxo com a nova proteção `langApplied=true`.
 - [ ] Fazer avaliação auditiva da voz feminina, pronúncia, naturalidade e ritmo; a escolha `pf_dora` é um default técnico de teste, não aprovação editorial.
 - [ ] Revisar sincronização, legibilidade, safe areas e duração no vídeo final; revisão humana e autorização específica continuam obrigatórias antes de publicar.
 - [ ] Validar o mesmo runner local em computador compatível; a CI verifica a execução equivalente em runner efêmero e apaga o projeto ao final.
