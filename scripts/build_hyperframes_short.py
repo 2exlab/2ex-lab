@@ -182,10 +182,6 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2ex-lab · Short 001</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
   :root {{
     --brand-light: {COLORS['background']};
@@ -208,7 +204,7 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="short-001" data-start="0" data-duration="{total_duration:.3f}" data-fps="30" data-width="1080" data-height="1920">
+<div id="short-001" data-composition-id="short-001" data-start="0" data-duration="{total_duration:.3f}" data-fps="30" data-width="1080" data-height="1920">
 {chr(10).join(scenes)}
 {audio_markup}
 <script>
@@ -265,7 +261,7 @@ O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente
 Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
 
 ## Tipografia
-Inter 400/700 é carregada do Google Fonts e GSAP 3.14.2 do jsDelivr, ambos com versões fixadas/declaração explícita; isso exige rede durante preview/render. O fallback local continua definido. Para render totalmente offline e determinístico, os arquivos devem ser versionados localmente com suas licenças.
+Inter 400/700 e GSAP são fornecidos pelo runtime do HyperFrames; o projeto não depende de CDN, Google Fonts nem de scripts externos para renderizar. Para render totalmente offline e determinístico, os arquivos devem ser versionados localmente com suas licenças.
 
 ## Validação automatizada
 
