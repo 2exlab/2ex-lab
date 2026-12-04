@@ -3,7 +3,7 @@
   "description": "Editorial discovery profile centered on twice-exceptionality (2e), giftedness/high abilities, and neurodivergences. Technology and AI are included only when studied as support, accessibility, accommodation, learning, communication, autonomy, or wellbeing tools.",
   "lookback_days": 30,
   "max_results_per_topic": 15,
-  "additional_providers_enabled": false,
+  "additional_providers_enabled": true,
   "topics": [
     {"id":"dupla-excepcionalidade-2e","label":"Dupla excepcionalidade (2e)","query":"twice exceptional 2e gifted disability gifted autism ADHD"},
     {"id":"altas-habilidades-superdotacao","label":"Altas habilidades e superdotação","query":"giftedness high ability intellectual giftedness talented students"},
