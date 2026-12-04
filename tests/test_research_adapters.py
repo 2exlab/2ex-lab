@@ -1,6 +1,8 @@
 """Offline tests for metadata-only PubMed and Europe PMC adapters."""
 import io
 import unittest
+from email.message import Message
+from urllib.error import HTTPError
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
@@ -16,6 +18,17 @@ TOPIC = {
 
 
 class HttpCacheTests(unittest.TestCase):
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters.urllib.request.urlopen")
+    def test_retryable_http_error_is_retried(self, urlopen, _sleep):
+        _RESPONSE_CACHE.clear()
+        headers = Message()
+        headers["Retry-After"] = "0"
+        error = HTTPError("https://example.org/metadata", 429, "rate limited", headers, io.BytesIO(b""))
+        urlopen.side_effect = [error, io.BytesIO(b'{"count": 2}')]
+        self.assertEqual(_get_json("https://example.org/retry"), {"count": 2})
+        self.assertEqual(urlopen.call_count, 2)
+
     @patch("scripts.research_adapters.urllib.request.urlopen")
     def test_successful_json_response_is_cached_per_url(self, urlopen):
         _RESPONSE_CACHE.clear()
