@@ -164,7 +164,7 @@
 
 
 ## 2026-12-03 — Primeira nota de pesquisa 2e preparada em revisão editorial
-- Criado `src/content/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e.md` como nota curta sobre Lesecq et al. (2026), DOI 10.1002/dys.70050.
+- Criado o candidato `src/content/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e.md` sobre Lesecq et al. (2026), DOI 10.1002/dys.70050, em PR #54 separado e baseado na `main`; PR #53 permanece dedicado aos dossiês e metadados internos.
 - A nota contextualiza a publicação com a revisão narrativa sistemática de Kranz, Serry e Snow (2024), DOI 10.1002/dys.1763.
 - O texto público candidato omite os percentuais e pontos de corte controversos; registra as divergências da publicação e não oferece orientação diagnóstica.
 - Metadados Astro permanecem em `editorialStatus: in-review`; a rota de produção só gera páginas para `published`. Nenhuma página pública, preview público ou deploy foi criado.
