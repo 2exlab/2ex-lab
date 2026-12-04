@@ -162,12 +162,13 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 
 ### P0 — Adaptador local HyperFrames para Shorts (D-015/D-018)
 
-- [x] Preparar em branch um adaptador Python sem dependências externas que lê roteiro e storyboard do Short 001 e gera projeto HyperFrames 9:16, captions.srt e production.json; saída local ignorada pelo Git.
+- [x] Preparar em branch um adaptador Python de biblioteca padrão que lê roteiro e storyboard do Short 001 e gera projeto HyperFrames 9:16, nove subcomposições, captions.srt e production.json; saída local ignorada pelo Git. O GSAP é carregado uma vez por CDN gratuito com versão fixada.
 - [x] Adicionar testes offline para extração, alinhamento entre falas e telas, tokens do Brand Kit v2, dimensões, SRT, escape de HTML e portão de publicação.
 - [x] Documentar fluxo local, requisitos, comandos e limites em docs/hyperframes-integration.md.
 - [x] Criar workflow .github/workflows/hyperframes-validation.yml: usa CLI 0.10.15, Node 22.23.4, FFmpeg e Chrome fixado; desativa telemetria, executa lint/check/snapshot/render em runner efêmero e apaga o MP4 sem publicar artefato.
-- [ ] Confirmar execução verde do workflow HyperFrames e fazer inspeção humana do MP4/frames, contraste, safe areas e sincronização em tela móvel.
-- [ ] Disponibilizar Inter 400/700 localmente ou confirmar que a máquina de render possui as fontes; garantir render determinístico.
+- [ ] Confirmar execução verde do workflow HyperFrames (execução #30 em andamento) e fazer inspeção humana do MP4/frames, contraste, safe areas e sincronização em tela móvel.
+- [x] Confirmar Build site #416: 43 testes offline, Astro diagnostics, build e links internos aprovados.
+- [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
 - [ ] Incorporar narração gravada ou aprovar uma solução gratuita específica; não sintetizar voz nem chamar APIs automaticamente.
 - [ ] Revisar sincronização real de narração/legendas, legibilidade, safe areas e duração; obter aprovação específica do fundador antes de publicar.
 
