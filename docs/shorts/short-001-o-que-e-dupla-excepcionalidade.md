@@ -33,7 +33,7 @@ Dupla excepcionalidade não é um diagnóstico único. Cada perfil é diferente.
 
 ## 3. Texto em tela e ritmo
 
-A composição deve permanecer tipográfica, sem imagens, B-roll, ícones ou gráficos. Fundo bege claro monocromático, texto de alto contraste e legendas sincronizadas.
+A composição deve permanecer tipográfica, sem imagens, B-roll, ícones ou gráficos. Usar fundo brand-light #EFCD92, texto principal ink #1D2321, Inter 700/400 e os tokens oficiais do Brand Kit v2 (docs/brand-guidelines.md); legendas sincronizadas e revisadas.
 
 | Unidade | Texto principal em tela | Função |
 |---|---|---|
@@ -51,14 +51,14 @@ O texto principal não substitui as legendas integrais. Manter uma ideia por tel
 
 ## 4. Direção HyperFrames
 
-- Fundo bege claro monocromático, uniforme, conforme o padrão aprovado em D-015.
-- Tipografia como elemento visual principal; preservar hierarquia e consistência ao longo do Short.
+- Fundo brand-light #EFCD92, uniforme, conforme D-015 e D-018.
+- Tipografia Inter 700/400 como elemento visual principal; aplicar a hierarquia e as escalas relativas do Brand Kit v2.
 - Narração natural, inteligível e sem velocidade artificial.
 - Legendas completas, sincronizadas e revisadas; não depender de legendas automáticas sem conferência.
-- Contraste alto e leitura confortável em tela de celular.
+- Texto principal ink #1D2321, texto de apoio ink-muted #555F59 e acentos brand-accent #1B5E41/accent #075C3B, verificando contraste e leitura em tela de celular.
 - Sem imagens, B-roll, personagens, gráficos ou efeitos decorativos.
 - Movimento apenas para marcar progressão de leitura; sem cortes rápidos ou flashes.
-- Não inventar códigos HEX, família tipográfica, animações ou detalhes do Short de referência que não foram inspecionados. Reutilizar o template real do fundador quando ele estiver disponível no HyperFrames.
+- Aplicar os espaçamentos relativos e estilos do Brand Kit v2; não inventar animações ou detalhes do Short de referência que não foram inspecionados. Reutilizar o template real do fundador quando estiver disponível no HyperFrames.
 
 ## 5. Metadados YouTube — proposta
 
