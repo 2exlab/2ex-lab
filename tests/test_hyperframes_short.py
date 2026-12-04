@@ -39,6 +39,8 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertIn("#EFCD92", html)
             self.assertIn("#1D2321", html)
             self.assertEqual(html.count('class="clip scene"'), 9)
+            self.assertIn("gsap@3.14.2", html)
+            self.assertIn("window.__timelines = window.__timelines || {}", html)
             self.assertIn("1\n00:00:00,000 -->", srt)
             self.assertEqual(metadata["publication_status"], "internal-review-only")
             self.assertFalse(metadata["publish_authorized"])
