@@ -99,7 +99,7 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 ### D-013 — Direção de arte audiovisual consistente
 - **Estado:** aprovada pelo fundador para registro operacional em 2026-12-03.
 - **Decisão:** adotar uma direção de arte única e consistente para imagens, cenas, thumbnails e materiais audiovisuais do 2ex-lab, tomando a imagem de referência enviada pelo fundador como matriz visual.
-- **Baseline confirmado:** estética editorial científica moderna, minimalista e sofisticada; azul-marinho profundo, azul-petróleo e âmbar; tipografia legível, composição arejada, infográficos verificáveis e tom acolhedor/adulto.
+- **Baseline não cromático:** estética editorial científica moderna, minimalista e sofisticada; tipografia legível, composição arejada, infográficos verificáveis e tom acolhedor/adulto. A paleta azul-marinho/azul-petróleo/âmbar foi posteriormente substituída como referência normativa pela D-018.
 - **Fidelidade:** detalhes técnicos da referência (HEX, traços, geometria, textura, proporções e tipografia) só serão fixados após inspeção do arquivo original; não inventar nem afirmar correspondência exata sem essa inspeção.
 - **Consequências:** usar um bloco-base de prompt e regras de continuidade em todos os quadros; evitar B-roll genérico, clichês sobre neurodivergência e mistura de estilos; manter acessibilidade e revisão humana.
 - **Referência:** seção 13 de docs/audiovisual-editorial.md e docs/video-ep01-production.md.
@@ -138,3 +138,17 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Método:** combinar métricas de palavras-chave, Search Console, análise de SERP, clusters temáticos, intenção, autoridade temática e qualidade científica. Métricas ausentes permanecem “não disponível”; volumes de variantes agrupadas não devem ser somados.
 - **GEO:** estruturar páginas e materiais para respostas de mecanismos generativos com definições claras, respostas diretas, entidades e terminologia consistentes, autoria/editoria identificável, datas, fontes primárias rastreáveis, limitações, FAQs genuínas, links internos e dados estruturados apropriados. GEO não substitui SEO nem justifica conteúdo superficial ou repetitivo.
 - **Referência:** docs/seo-geo-strategy.md.
+
+
+### D-018 — Brand Kit v2 como sistema visual normativo
+- **Data:** 2026-12-04.
+- **Estado:** diretriz normativa registrada a partir do Brand Kit compartilhado pelo fundador.
+- **Fonte:** painel “Brand guidelines · From 2exlab.github.io”, que declara captura/medição do site em 2026-12-04 e valores normativos.
+- **Decisão:** adotar o Brand Kit v2 como fonte de verdade para cores, tipografia, escalas, espaçamentos, componentes e logo nos materiais audiovisuais do 2ex-lab, incluindo Shorts compostos no HyperFrames.
+- **Cores:** brand-accent #1B5E41; brand-light #EFCD92; canvas #FFFFFF; ink #1D2321; surface #F6F7F5; ink-muted #555F59; accent #075C3B.
+- **Tipografia:** Inter 700 e Inter 400; aplicar os nove estilos, entrelinhas, tracking, cores e escalas relativas à largura do quadro registrados em docs/brand-guidelines.md.
+- **Composição:** gap 0.99%, pad edge 3.23%, gap tight 0.73%, pad region 1.3% da largura do vídeo; componentes medidos button-primary, card, button-primary-giant e nav-bar, com os limites de uso descritos no guia.
+- **Logo/ativos:** o kit declara o logo completo logo-dark.png; não afirmar que o arquivo já está no repositório até localizá-lo. O kit registra zero clipes de áudio e zero screenshots de produto. O dado canvas-0 · ink #111111 permanece sem interpretação até confirmação, não sendo promovido a token.
+- **Precedência:** D-018 substitui a paleta azul-marinho/azul-petróleo/âmbar anteriormente registrada como referência cromática. D-013 permanece apenas para critérios não cromáticos verificáveis e compatíveis. D-015 continua definindo Shorts como formato principal, linguagem minimalista e HyperFrames como centro de composição.
+- **Limites:** esta decisão atualiza documentação; não altera CSS do site, não realiza deploy e não autoriza publicação ou agendamento. Qualquer migração visual do portal exige mudança própria e validação.
+- **Referência normativa:** docs/brand-guidelines.md, docs/design-system.md e seção 15 de docs/audiovisual-editorial.md.
