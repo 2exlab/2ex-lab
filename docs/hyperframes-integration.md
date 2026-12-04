@@ -27,6 +27,12 @@ Na raiz do repositório, com Bash, Python 3, Node.js >=22.19.0, FFmpeg/FFprobe e
 bash scripts/render_hyperframes_short.sh
 ```
 
+Para usar uma gravação local como narração, informe primeiro a pasta de saída e depois o arquivo de áudio:
+
+```bash
+bash scripts/render_hyperframes_short.sh artifacts/hyperframes/short-001 /caminho/narracao.wav
+```
+
 Esse único comando gera o projeto, verifica dependências, executa lint/check de contraste e safe areas, captura snapshots, renderiza o MP4 e confirma dimensões/duração. O vídeo de revisão fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; o diretório é ignorado pelo Git. Não há upload, compartilhamento, preview público ou publicação.
 
 Para gerar apenas o projeto, sem renderizar:
