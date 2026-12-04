@@ -1,0 +1,120 @@
+"""Offline tests for metadata-only PubMed and Europe PMC adapters."""
+import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
+
+from scripts.research_adapters import discover_europe_pmc, discover_pubmed
+from scripts.research_records import contains_protected_content
+
+
+TOPIC = {
+    "id": "dupla-excepcionalidade-2e",
+    "label": "Dupla excepcionalidade (2e)",
+    "query": "twice exceptional 2e gifted",
+}
+
+
+class PubMedAdapterTests(unittest.TestCase):
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_searches_and_fetches_metadata_without_abstracts(self, get_json, _sleep):
+        get_json.side_effect = [
+            {"esearchresult": {"idlist": ["12345"]}},
+            {"result": {
+                "uids": ["12345"],
+                "12345": {
+                    "uid": "12345",
+                    "title": "A metadata-only study",
+                    "pubdate": "2025 Jan",
+                    "fulljournalname": "Journal of Example Research",
+                    "pubtype": ["Journal Article"],
+                    "authors": [{"name": "Ana Silva"}],
+                    "articleids": [
+                        {"idtype": "doi", "value": "10.1234/example"},
+                        {"idtype": "pmc", "value": "PMC9876"},
+                    ],
+                    "abstract": "must never persist",
+                },
+            }},
+        ]
+
+        records = discover_pubmed(TOPIC, "2025-01-01", "2025-12-31", 15)
+
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["pmid"], "12345")
+        self.assertEqual(record["pmcid"], "PMC9876")
+        self.assertEqual(record["doi"], "10.1234/example")
+        self.assertEqual(record["source_database"], "PubMed")
+        self.assertEqual(record["authors"], ["Ana Silva"])
+        self.assertFalse(contains_protected_content(record))
+        self.assertNotIn("abstract", record)
+        search_params = parse_qs(urlparse(get_json.call_args_list[0].args[0]).query)
+        self.assertEqual(search_params["tool"], ["2exlab"])
+        self.assertEqual(search_params["email"], ["2exlab.br@gmail.com"])
+        self.assertIn("Date - Publication", search_params["term"][0])
+        summary_params = parse_qs(urlparse(get_json.call_args_list[1].args[0]).query)
+        self.assertEqual(summary_params["version"], ["2.0"])
+        self.assertEqual(summary_params["id"], ["12345"])
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_empty_search_does_not_call_summary(self, get_json, _sleep):
+        get_json.return_value = {"esearchresult": {"idlist": []}}
+        self.assertEqual(discover_pubmed(TOPIC, "2025-01-01", "2025-12-31", 15), [])
+        get_json.assert_called_once()
+
+
+class EuropePmcAdapterTests(unittest.TestCase):
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_uses_lite_metadata_and_never_keeps_abstract_or_license(self, get_json, _sleep):
+        get_json.return_value = {
+            "resultList": {"result": [{
+                "id": "12345",
+                "source": "MED",
+                "pmid": "12345",
+                "pmcid": "PMC9876",
+                "doi": "10.1234/example",
+                "title": "A metadata-only study",
+                "authorString": "Ana Silva, Bruno Souza",
+                "firstPublicationDate": "2025-03-04",
+                "journalTitle": "Journal of Example Research",
+                "pubType": "research-article",
+                "isOpenAccess": "Y",
+                "abstractText": "must never persist",
+                "license": "CC BY 4.0",
+            }]},
+        }
+
+        records = discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15)
+
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["source_database"], "Europe PMC")
+        self.assertTrue(record["access"]["is_open_access"])
+        self.assertIsNone(record["access"]["license"])
+        self.assertFalse(contains_protected_content(record))
+        self.assertNotIn("abstractText", record)
+        params = parse_qs(urlparse(get_json.call_args.args[0]).query)
+        self.assertEqual(params["resultType"], ["lite"])
+        self.assertEqual(params["format"], ["json"])
+        self.assertEqual(params["pageSize"], ["15"])
+        self.assertIn("FIRST_PDATE", params["query"][0])
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_empty_result_is_valid(self, get_json, _sleep):
+        get_json.return_value = {"resultList": {"result": []}}
+        self.assertEqual(discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15), [])
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_provider_error_is_visible_to_caller(self, get_json, _sleep):
+        get_json.side_effect = RuntimeError("provider unavailable")
+        with self.assertRaisesRegex(RuntimeError, "provider unavailable"):
+            discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15)
+
+
+if __name__ == "__main__":
+    unittest.main()
