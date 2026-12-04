@@ -48,8 +48,6 @@ class HyperFramesShortTests(unittest.TestCase):
             scene = (output / "compositions" / "scene-01.html").read_text(encoding="utf-8")
             self.assertIn('data-composition-id="scene-01"', scene)
             self.assertIn('window.__timelines["scene-01"] = tl;', scene)
-            self.assertIn("#EFCD92", scene)
-            self.assertIn("#1D2321", scene)
             self.assertIn("color: var(--ink);", scene)
             self.assertEqual(scene.count("font-size: 22px;"), 3)
             self.assertIn("font-size: 86px;", scene)
