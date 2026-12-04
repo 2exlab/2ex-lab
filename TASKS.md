@@ -14,10 +14,10 @@
 - [x] Integrar a Fase B à `main` pelo PR #49 (merge `abb0e6b`); 27 testes offline, build do site e smoke test real dos dois provedores aprovados.
 - [x] Executar smoke test real controlado: PubMed 2 registros, Europe PMC 2 registros; sem conteúdo protegido, sem licença não verificada e sem persistência (0 registros gravados). Execução [#47245397621](https://github.com/2exlab/2exlab.github.io/actions/runs/47245397621).
 - [x] Ativar `additional_providers_enabled: true` após smoke test aprovado; adaptadores habilitados para a próxima execução agendada, mantendo limites e deduplicação.
-- [ ] Gerar pacote editorial Markdown por episódio com metadados, links, licenças verificadas, síntese autoral rastreável, limitações, roteiro e instruções de produção; nunca incorporar abstracts/textos integrais de terceiros.
-- [ ] Validar a inclusão de um único pacote no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
-- [ ] Garantir que o mesmo dossiê alimente artigo e vídeo, sem pesquisa manual repetida e sem exigir que o fundador organize várias fontes.
-- [ ] Manter revisão humana e autorização explícita antes de qualquer publicação.
+- [x] Implementar gerador de pacote editorial Markdown compartilhado por pauta, com metadados, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas distintas para artigo e vídeo; sem abstracts/textos integrais de terceiros (PR #50, integrado em 2026-12-04).
+- [ ] Validar a importação manual de um pacote real no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
+- [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
+- [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.
 
 
 ### P0 — Posicionamento editorial D-008

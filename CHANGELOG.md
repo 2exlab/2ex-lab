@@ -1,3 +1,12 @@
+## 2026-12-04 — Fases C/D: dossiês enriquecidos e pacote editorial integrado
+- Integradas pelo PR #50 (squash commit `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`) sobre a `main`, após aprovação dos testes científicos e do build do site.
+- Dossiês agora apresentam identificadores DOI/PMID/PMCID/OpenAlex, bases de origem, proveniência, estado de acesso/licença e conflitos bibliográficos; campos de leitura, métodos, resultados e limitações continuam reservados à consulta da publicação original.
+- Criado gerador de pacote Markdown único por pauta, reutilizável por artigo e vídeo, com seleção editorial explícita, matriz de afirmações rastreáveis e portões separados de revisão humana.
+- O workflow manual cria PR interno; preserva dossiês/pacotes já editados e não altera a coleção pública Astro, não publica e não agenda.
+- D-014 preservada: somente metadados, links e licenças verificadas; nenhum abstract/resumo ou texto integral de terceiros é copiado. Sem custo ou dependências novas.
+- CI científico: 7 novos testes editoriais mais a suíte existente aprovados em [execução #47247586280](https://github.com/2exlab/2exlab.github.io/actions/runs/47247586280); build aprovado em [execução #47247586516](https://github.com/2exlab/2exlab.github.io/actions/runs/47247586516).
+- A validação operacional de uma pauta real permanece pendente porque `data/discovery/inbox.json` ainda não existe na `main`; requer executar a descoberta, selecionar fontes e conferir o pacote com revisão humana.
+
 ## 2026-12-04 — Fase A integrada à main
 - Integrada pelo PR #46 no commit `f72308e5e25d838e2abb2ece9fadeeee060577d0`, diretamente sobre a `main` e sem duplicar a arquitetura/D-014.
 - CI de contrato científico aprovado (14 testes em Python 3.12) e build do site aprovado no PR #46.
