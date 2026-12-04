@@ -52,7 +52,7 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertEqual(scene.count("font-size: 28px;"), 3)
             self.assertIn('<section class="scene" data-hold>', scene)
             self.assertIn("font-size: 72px;", scene)
-            self.assertIn("bottom: 34%;", scene)
+            self.assertNotIn("class=\"signature\"", scene)
             self.assertIn("padding: 0 20% 18%;", scene)
             self.assertIn("window.__timelines = window.__timelines || {}", html)
             self.assertIn("1\n00:00:00,000 -->", srt)
