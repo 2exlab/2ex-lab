@@ -47,6 +47,7 @@ class PubMedAdapterTests(unittest.TestCase):
         self.assertEqual(record["doi"], "10.1234/example")
         self.assertEqual(record["source_database"], "PubMed")
         self.assertEqual(record["authors"], ["Ana Silva"])
+        self.assertEqual(record["publication_date"], "2025-01-01")
         self.assertFalse(contains_protected_content(record))
         self.assertNotIn("abstract", record)
         search_params = parse_qs(urlparse(get_json.call_args_list[0].args[0]).query)
@@ -101,6 +102,7 @@ class EuropePmcAdapterTests(unittest.TestCase):
         self.assertEqual(record["source_database"], "Europe PMC")
         self.assertTrue(record["access"]["is_open_access"])
         self.assertIsNone(record["access"]["license"])
+        self.assertNotIn("license", record)
         self.assertFalse(contains_protected_content(record))
         self.assertNotIn("abstractText", record)
         params = parse_qs(urlparse(get_json.call_args.args[0]).query)
@@ -122,9 +124,6 @@ class EuropePmcAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "provider unavailable"):
             discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15)
 
-
-if __name__ == "__main__":
-    unittest.main()
 
 class CrossProviderDeduplicationTests(unittest.TestCase):
     def test_pubmed_and_europe_pmc_records_merge_by_shared_identifiers(self):
