@@ -96,14 +96,14 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Integrar a arquitetura/D-014 do PR #44 à `main` (merge `bf7e6ac`).
 - [x] Integrar a Fase A pelo PR #46, baseado diretamente na `main` (merge `f72308e`).
 
-**Fase B — adaptadores PubMed e Europe PMC (implementados; ativação protegida até smoke test real)**
+**Fase B — adaptadores PubMed e Europe PMC (implementados, testados e ativados)**
 - [x] Implementar adaptador PubMed por ESearch + ESummary, sem EFetch, com lote limitado e identificação `tool`/`email`.
 - [x] Implementar adaptador Europe PMC usando exclusivamente `resultType=lite`, nunca `core`.
 - [x] Aplicar timeout, retry/backoff, cache em memória por URL/consulta, limites conservadores e avisos independentes por provedor.
 - [x] Integrar resultados ao fluxo existente e à deduplicação da Fase A; falha isolada não descarta os demais provedores.
 - [x] Validar testes simulados no CI, incluindo falhas HTTP, respostas vazias, cache e identificadores conflitantes.
-- [ ] Executar o workflow manual `Scientific provider live smoke test`, com limite de dois registros por provedor; conferir IDs e deduplicação sem persistência.
-- [ ] Ativar `additional_providers_enabled` somente após smoke test aprovado; até lá, os adaptadores permanecem instalados, mas inativos na descoberta agendada.
+- [x] Executar o workflow manual `Scientific provider live smoke test`: 2 registros PubMed e 2 Europe PMC; deduplicação, sem conteúdo protegido, sem licença não verificada e zero persistência (run #47245397621).
+- [x] Ativar `additional_providers_enabled: true` após smoke test aprovado; adaptadores habilitados na descoberta agendada.
 - Nenhuma publicação.
 
 **Fase C — dossiê enriquecido**
