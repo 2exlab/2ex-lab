@@ -299,3 +299,11 @@
 - HyperFrames validation #62 falhou antes da geração do projeto: o runner Ubuntu tinha índices APT desatualizados e o download de um pacote retornou HTTP 404.
 - A instalação do FFmpeg foi corrigida para atualizar os índices antes de instalar, com limite de tempo em cada etapa.
 - Build site #448 passou; a execução HyperFrames do head atual precisa confirmar a correção de provisionamento.
+
+
+## 2026-12-04 — Segunda correção de safe areas após auditoria
+
+- A execução HyperFrames validation #69 confirmou que a primeira correção (15% laterais/26% inferior) ainda deixava 19 avisos de safe area: títulos longos à direita e textos/assinatura na faixa inferior.
+- Nova adaptação vertical: margens horizontais de 20%, padding inferior de 18%, assinatura a 34% da borda inferior e display reduzido de 86 para 72 px para acomodar títulos dentro da área segura.
+- O Brand Kit v2 não foi alterado; as adaptações são específicas do quadro vertical 1080×1920 e precisam ser revalidadas por CI e revisão humana.
+- A prévia silenciosa continua sem áudio intencionalmente. O relatório de #69 apontou apenas esse aviso de craft além das 19 violações de safe area; lint, runtime, movimento e contraste ficaram sem erros/avisos.
