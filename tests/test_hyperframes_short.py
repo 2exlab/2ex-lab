@@ -62,7 +62,7 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertEqual(metadata["publication_status"], "internal-review-only")
             self.assertFalse(metadata["publish_authorized"])
             self.assertFalse(metadata["voiceover"]["included"])
-            self.assertEqual((output / "narration.txt").read_text(encoding="utf-8"), "\\n\\n".join(self.spoken) + "\\n")
+            self.assertEqual((output / "narration.txt").read_text(encoding="utf-8"), "\n\n".join(self.spoken) + "\n")
 
 
     def test_aligns_scene_boundaries_to_local_word_timestamps(self):
