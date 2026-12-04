@@ -44,7 +44,7 @@ Requisitos do render local: Node.js 22+, FFmpeg e navegador headless compatível
 - npx hyperframes lint
 - npx hyperframes check
 - npx hyperframes snapshot --at 0,3,8
-- npx hyperframes render --quality draft --output renders/short-001-review.mp4
+- npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
 
 A documentação oficial informa que o projeto pode ser composto por um index.html com uma composição HTML, que o CLI verifica com lint/check e que renderiza MP4 localmente. Consultar a versão instalada com npx hyperframes --help; não fixar comandos/flags sem validar a versão usada.
 
@@ -83,6 +83,10 @@ O diretório de saída é ignorado pelo Git e não integra o site Astro.
 ## Validação pendente
 
 A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. A validação autoritativa do HyperFrames ainda depende de executar doctor, lint, check, snapshot e render em uma máquina com Node.js/FFmpeg, seguida de inspeção em tela móvel. Não declarar o vídeo concluído antes disso.
+
+## CI sem preview público
+
+O workflow específico só roda quando arquivos do adaptador, do Short ou do Brand Kit mudam (ou por disparo manual). Usa runners padrão do GitHub Actions em repositório público, sem serviço adicional ou cobrança de runner; não faz upload de artefatos. Documentação de cobrança: https://docs.github.com/en/actions/concepts/billing-and-usage.
 
 ## Referências oficiais
 
