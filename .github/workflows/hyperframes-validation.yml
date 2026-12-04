@@ -65,7 +65,7 @@ jobs:
       - name: Check browser layout, motion and contrast
         run: |
           cd "$RUNNER_TEMP/hyperframes/short-001"
-          npx --yes hyperframes@0.10.15 check --json > "$RUNNER_TEMP/hyperframes-check.json"
+          npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$RUNNER_TEMP/hyperframes-check.json"
           cat "$RUNNER_TEMP/hyperframes-check.json"
           jq -e '.ok == true and .browserSkipped == false' "$RUNNER_TEMP/hyperframes-check.json" > /dev/null
 
