@@ -19,7 +19,7 @@ for command in python3 node npx ffmpeg ffprobe; do
   fi
 done
 
-if ! python3 -c 'import sys; sys.exit(sys.version_info >= (3, 10))'; then
+if ! python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)'; then
   printf 'Python >=3.10 required.\n' >&2
   exit 1
 fi
