@@ -99,3 +99,13 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 ## Direção de arte audiovisual — baseline confirmado (2026-12-03)
 
 A identidade visual dos vídeos deve manter continuidade a partir da imagem-mestra enviada pelo fundador: estética editorial científica moderna, minimalista e sofisticada; paleta azul-marinho profundo, azul-petróleo e âmbar; tipografia limpa; composição arejada; infográficos verificáveis; tom acolhedor e adulto. A gramática exata de contornos, formas, textura, proporções e códigos HEX depende da inspeção do arquivo original e não deve ser inventada. Norma: seção 13 de docs/audiovisual-editorial.md.
+
+## Decisões operacionais atuais — 2026-12-04
+
+- Shorts são o formato audiovisual principal do canal; documentários completos são complementares.
+- HyperFrames é o centro de produção/composição. O fundador obteve um Short satisfatório no Claude usando fundo bege claro monocromático, textos tipográficos, narração e legendas de alta qualidade. A descrição é a referência operacional disponível; o arquivo não foi inspecionado nesta sessão.
+- Padrão de Shorts: minimalismo editorial, legibilidade móvel, contraste, ritmo confortável, legendas revisadas e sincronizadas. Não inserir elementos visuais por decoração.
+- A identidade documental D-013 permanece separada; o fundo bege minimalista não substitui automaticamente a direção de arte dos documentários.
+- NotebookLM pausado por decisão do fundador. Integração e pacote já existentes são históricos, não etapas ativas; não remover nem executar sem nova decisão.
+- Operação: investimento financeiro zero, sem Vercel, baixa fricção, fundador individual com responsabilidades familiares prioritárias e disponibilidade fragmentada/assíncrona. Revisão humana e autorização explícita antes de publicar.
+- SEO/GEO: estratégia de cauda longa baseada em métricas reais e análise de SERP, com prioridade para demanda relevante, baixa dificuldade orgânica e intenção informacional alinhada ao projeto. Ver docs/seo-geo-strategy.md.
