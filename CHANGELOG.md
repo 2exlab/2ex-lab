@@ -1,3 +1,13 @@
+## 2026-12-04 — Narração e sincronização locais nativas do HyperFrames
+
+- Confirmado no código oficial do HyperFrames CLI 0.10.15 que `tts` usa Kokoro-82M local e `transcribe` produz timestamps por palavra; não é necessário contratar ou integrar um provedor de voz externo.
+- O runner do 2ex-lab agora prepara um ambiente Python isolado, gera a narração local com a voz feminina pt-BR `pf_dora` e velocidade inicial 0,95, transcreve localmente com Whisper tiny/pt e alinha as falas do roteiro às palavras reconhecidas.
+- O alinhamento exige pelo menos 80% de correspondência; abaixo disso, interrompe o render em vez de produzir legendas potencialmente dessincronizadas. As legendas usam o texto autoral do roteiro, não o texto reconhecido pelo ASR.
+- O runner aceita também uma gravação local como segundo argumento e automatiza transcrição/alinhamento do mesmo modo.
+- A TTS nativa substitui como prioridade o candidato externo tiny-voca-ptbr-kokoro, evitando mais uma dependência de modelo/projeto.
+- O workflow foi ampliado para executar testes offline e a cadeia TTS → ASR → alinhamento → render em runner efêmero, sem upload de artefatos, preview público ou publicação.
+- Estado no momento do registro: código e documentação atualizados na branch do PR #63; validação ponta a ponta ainda pendente. A voz não foi ouvida/aprovada por revisão humana; não declarar Short pronto para publicação.
+
 ## 2026-12-04 — Brand Kit v2 incorporado à documentação audiovisual (D-018)
 - Criado docs/brand-guidelines.md com os sete tokens de cor, nove estilos tipográficos, medidas relativas, componentes, logo e limites dos ativos informados pelo painel.
 - Atualizados docs/design-system.md, docs/audiovisual-editorial.md, MASTER_PROMPT.md, AGENTS.md, PROJECT_CONTEXT.md, DECISIONS.md e TASKS.md para adotar o Brand Kit v2.
