@@ -85,10 +85,13 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 
 ## 5. Sequência de implementação sugerida
 
-**Fase A — contrato e testes (primeiro PR de código)**
-- Definir fixture JSON representativa com DOI, PMID, PMCID, múltiplas fontes e campos ausentes.
-- Implementar normalização/deduplicação pura, com testes offline.
-- Garantir preservação de `editorial_status`, notas e dossiês já editados.
+**Fase A — contrato e testes (PR de código em andamento)**
+- [x] Implementar `scripts/research_records.py` com normalização de DOI, PMID, PMCID e OpenAlex ID.
+- [x] Implementar deduplicação por identificadores; fallback título/ano somente com sobreposição de autores e sem identificadores conflitantes.
+- [x] Remover campos de abstract/texto integral recursivamente antes de normalizar; não inferir licença a partir de flags OA.
+- [x] Preservar estado editorial humano, notas, proveniência e conflitos bibliográficos.
+- [x] Adicionar testes offline em `tests/test_research_records.py` e workflow CI dedicado, sem dependências externas.
+- [ ] Obter execução verde do workflow no PR e revisar eventuais falhas antes de integrar.
 
 **Fase B — adaptadores PubMed e Europe PMC**
 - Implementar chamadas REST sem dependências Python externas, reutilizando o padrão HTTP existente.
@@ -119,7 +122,7 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - Nenhum registro duplicado por DOI/PMID/PMCID/OpenAlex ID; correspondência por título é conservadora.
 - Nenhuma decisão editorial humana é sobrescrita pela sincronização.
 - Cada campo bibliográfico mantém proveniência ou estado explícito de não verificado.
-- Nenhum abstract/texto integral é copiado até decisão registrada e licença compatível verificada.
+- Nenhum abstract/texto integral é copiado até decisão registrada e licença compatível verificada; o contrato remove esses campos recursivamente.
 - Dossiês e pacotes não entram na coleção de conteúdo público Astro.
 - Build, validações e testes offline passam; consulta externa é pequena e controlada.
 - Revisão humana continua obrigatória; nenhum artigo/vídeo é publicado ou agendado automaticamente.
