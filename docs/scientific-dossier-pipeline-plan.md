@@ -71,7 +71,7 @@ Após seleção editorial, gerar um único Markdown autocontido e versionado, li
 - instruções para NotebookLM ou ferramenta escolhida, sem tratar sua saída como evidência;
 - direção de arte, plano visual, acessibilidade e checklist de revisão humana.
 
-O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega deve ocorrer por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A importação no NotebookLM permanece manual até existir API oficial, gratuita e autorizada.
+O pacote é material de trabalho, não página pública do site nem artigo pronto. A entrega deve ocorrer por PR/arquivo versionado no GitHub, sem ativar Pages, previews ou serviços externos. A Gemini Notebook API oficial está em Public Preview e é gratuita durante a prévia; o sincronizador local pode enviar o pacote Markdown autoral e o artigo autoral do 2ex-lab. Exige conta Google pessoal, projeto Cloud, OAuth com escopo notebook e cabeçalho x-goog-user-project. Não colocar tokens em GitHub Actions. A API ainda não gera Video Overview (geração de artefatos está no roadmap), portanto a criação do vídeo permanece na interface. Aplicar D-014: não ingerir URLs de artigos de terceiros, abstracts ou textos integrais como fontes no notebook; manter os links bibliográficos no pacote como referências externas. Ver docs/notebooklm-integration.md.
 
 ## 4. Política de abstracts, textos integrais e licenças — D-014 aprovada
 
