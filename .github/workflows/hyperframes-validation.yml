@@ -1,0 +1,78 @@
+name: HyperFrames validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build_hyperframes_short.py"
+      - "docs/shorts/**"
+      - "docs/brand-guidelines.md"
+      - "docs/hyperframes-integration.md"
+      - ".github/workflows/hyperframes-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Generate the local HyperFrames project
+        run: |
+          python scripts/build_hyperframes_short.py --output "$RUNNER_TEMP/hyperframes/short-001"
+
+      - name: Install pinned HyperFrames browser
+        run: |
+          cd "$RUNNER_TEMP/hyperframes/short-001"
+          npx --yes hyperframes@0.10.15 browser ensure
+
+      - name: Diagnose and lint composition
+        run: |
+          cd "$RUNNER_TEMP/hyperframes/short-001"
+          npx --yes hyperframes@0.10.15 doctor --json
+          npx --yes hyperframes@0.10.15 lint
+
+      - name: Check browser layout, motion and contrast
+        run: |
+          cd "$RUNNER_TEMP/hyperframes/short-001"
+          npx --yes hyperframes@0.10.15 check --json > "$RUNNER_TEMP/hyperframes-check.json"
+          cat "$RUNNER_TEMP/hyperframes-check.json"
+          jq -e '.ok == true and .browserSkipped == false' "$RUNNER_TEMP/hyperframes-check.json" > /dev/null
+
+      - name: Capture review frames (ephemeral)
+        run: |
+          cd "$RUNNER_TEMP/hyperframes/short-001"
+          npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
+
+      - name: Render silent draft and verify MP4
+        run: |
+          cd "$RUNNER_TEMP/hyperframes/short-001"
+          npx --yes hyperframes@0.10.15 render --quality draft --output "$RUNNER_TEMP/short-001-review.mp4"
+          test -s "$RUNNER_TEMP/short-001-review.mp4"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$RUNNER_TEMP/short-001-review.mp4")" = "1080x1920"
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$RUNNER_TEMP/short-001-review.mp4"
+          rm -f "$RUNNER_TEMP/short-001-review.mp4"
+
+      # No artifact upload: this job validates rendering without creating a public preview.
