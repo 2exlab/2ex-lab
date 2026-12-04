@@ -150,7 +150,37 @@ Pendente de leitura comparativa. Não contar registros duplicados como estudos i
 - **Plano visual/storyboard:** Pendente de criação com dados e elementos visuais rastreáveis.
 - **NotebookLM ou ferramenta auxiliar:** usar apenas como ferramenta de produção; inserir fontes originais e este pacote manualmente. Saídas geradas devem ser verificadas contra as fontes.
 - **Acessibilidade:** legendas revisadas, contraste, legibilidade móvel, ritmo compreensível e descrição verbal de informação visual.
-- **Direção de arte:** seguir docs/audiovisual-editorial.md e D-013; não inventar detalhes técnicos da imagem-mestra ausente.
+
+### Pacote SEO/GEO para YouTube — completar após leitura e decisão editorial
+- **Intenção de busca:** Pendente; formular a partir da pergunta central, não apenas do título do artigo.
+- **Palavra-chave principal:** Pendente.
+- **Termos relacionados/cauda longa (3–6):** Pendente.
+- **Título principal e alternativas honestas:** Pendente; sem clickbait ou promessas que excedam a evidência.
+- **Descrição:** Pendente; abrir com resposta direta, identificar estudo/autores/ano/periódico, apontar para artigo canônico e fontes originais, explicitar limites.
+- **Tags e hashtags:** Pendente; usar apenas termos realmente relacionados ao episódio.
+- **Capítulos:** Pendente até existir a edição final; não inventar timestamps.
+- **Transcrição:** Pendente; revisar nomes, siglas, números e links.
+- **GEO:** definir termos com precisão, responder à pergunta central de forma citável, identificar fontes e contexto, manter as mesmas ressalvas no vídeo, descrição e transcrição. Não fabricar FAQ, autoridade ou citações.
+
+### Thumbnail e embalagem visual
+- **Conceito:** Pendente de storyboard e da imagem-mestra.
+- **Texto curto:** Pendente; legível em tamanho móvel e sem exagero.
+- **Verificação:** conferir contraste, margens seguras, direitos e fidelidade científica; não inserir números sem denominador, contexto e fonte.
+
+### Direção de arte obrigatória
+- Seguir docs/audiovisual-editorial.md, seção 13, e D-013.
+- Paleta-base: azul-marinho profundo, azul-petróleo e âmbar, com neutros para respiro.
+- Uma ideia por quadro, composição arejada, tipografia legível e infográficos verificáveis.
+- Reproduzir a gramática visual da imagem-mestra; não inventar HEX, fonte específica, espessura de traço, geometria ou textura sem inspecionar o arquivo original.
+- Preferir diagramas a B-roll genérico; não usar estética infantil, 3D, clichês de neurodivergência ou imagens sem função narrativa.
+- Prever formato 16:9, área segura para legendas, ritmo confortável e descrição verbal de informação visual.
+
+### Pacote NotebookLM
+- Incluir neste Markdown um manifesto de fontes com metadados, DOI/PMID/PMCID, URLs originais, proveniência e estado de licença verificada.
+- O NotebookLM deve receber este pacote e as fontes originais por URLs quando a ferramenta permitir; não presumir que adicionar o pacote faça o NotebookLM importar automaticamente todos os links externos.
+- Para notebook pessoal, manter importação manual; somente API oficial, gratuita e autorizada pode automatizar a inclusão direta.
+- Prompt de produção: usar exclusivamente as fontes adicionadas e o brief; distinguir achados, interpretação, lacunas e limites; não inventar dados, citações, imagens ou depoimentos.
+- Saída do NotebookLM é rascunho e deve ser confrontada com as fontes originais.
 
 ## 6. Integridade científica e direitos — D-014
 
