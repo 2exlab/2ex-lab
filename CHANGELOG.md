@@ -161,3 +161,13 @@
 - Endurecidos formatos de entrada para identificadores, autores e tópicos; registrados conflitos entre licenças verificadas.
 - Suíte ampliada para 14 testes offline. GitHub Actions aprovou todos os 14 testes em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit de código testado `d132c36ddb2edc3f36c76af4b5d8cdba3471c4c0`.
 - PR #45 permanece aberto e baseado na branch documental do PR #44. Nenhuma integração à `main`, alteração no site, deploy, consulta externa ou publicação foi realizada. Próxima etapa: integrar PR #44, atualizar a base do PR #45 para `main` e revisar o diff final antes de integrar a Fase A.
+
+
+## 2026-12-03 — Primeira nota de pesquisa 2e preparada em revisão editorial
+- Criado `src/content/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e.md` como nota curta sobre Lesecq et al. (2026), DOI 10.1002/dys.70050.
+- A nota contextualiza a publicação com a revisão narrativa sistemática de Kranz, Serry e Snow (2024), DOI 10.1002/dys.1763.
+- O texto público candidato omite os percentuais e pontos de corte controversos; registra as divergências da publicação e não oferece orientação diagnóstica.
+- Metadados Astro permanecem em `editorialStatus: in-review`; a rota de produção só gera páginas para `published`. Nenhuma página pública, preview público ou deploy foi criado.
+- D-014 preservada: síntese autoral, atribuição e links; nenhum abstract/resumo, texto integral, tabela ou figura foi reproduzido. A licença específica de 2026 continua não verificada.
+- O suplemento DOCX está identificado no PubMed Central, mas não foi possível acessar seu conteúdo nesta etapa. A revisão humana e a aprovação do fundador permanecem pendentes.
+- A integração por GitHub Contents API não gerou execução de Actions associada ao novo commit; build e CI ainda não foram verificados neste SHA.
