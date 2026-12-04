@@ -35,17 +35,17 @@ Dupla excepcionalidade não é um diagnóstico único. Cada perfil é diferente.
 
 A composição deve permanecer tipográfica, sem imagens, B-roll, ícones ou gráficos. Usar fundo brand-light #EFCD92, texto principal ink #1D2321, Inter 700/400 e os tokens oficiais do Brand Kit v2 (docs/brand-guidelines.md); legendas sincronizadas e revisadas.
 
-| Unidade | Texto principal em tela | Função |
-|---|---|---|
-| 1 | ALTAS HABILIDADES E DIFICULDADES PODEM COEXISTIR | Gancho |
-| 2 | DUPLA EXCEPCIONALIDADE · 2e | Nomear o conceito |
-| 3 | HABILIDADES OU TALENTOS + UMA CONDIÇÃO QUE TAMBÉM PODE TRAZER DESAFIOS | Definição resumida |
-| 4 | UMA DIMENSÃO PODE TORNAR A OUTRA MENOS VISÍVEL | Ideia central |
-| 5 | UMA HABILIDADE PODE COMPENSAR PARTE DE UMA DIFICULDADE | Exemplo de interação |
-| 6 | UMA DIFICULDADE TAMBÉM PODE ESCONDER PARTE DO POTENCIAL | Contraponto |
-| 7 | UMA NOTA ISOLADA NÃO CONTA A HISTÓRIA TODA | Implicação |
-| 8 | 2e NÃO É UM DIAGNÓSTICO ÚNICO | Ressalva |
-| 9 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura |
+| Unidade | Texto principal em tela | Função | Fala correspondente |
+|---|---|---|---|
+| 1 | ALTAS HABILIDADES E DIFICULDADES PODEM COEXISTIR | Gancho | Altas habilidades e dificuldades podem coexistir na mesma pessoa. |
+| 2 | DUPLA EXCEPCIONALIDADE · 2e | Nomear o conceito | Isso faz parte do que a literatura chama de dupla excepcionalidade — ou 2e. |
+| 3 | HABILIDADES OU TALENTOS + UMA CONDIÇÃO QUE TAMBÉM PODE TRAZER DESAFIOS | Definição resumida | O termo é usado para descrever a coexistência de altas habilidades ou talentos com uma deficiência ou condição que pode afetar a aprendizagem e o desenvolvimento. |
+| 4 | UMA DIMENSÃO PODE TORNAR A OUTRA MENOS VISÍVEL | Ideia central | E existe um detalhe importante: uma dimensão pode tornar a outra menos visível. |
+| 5 | UMA HABILIDADE PODE COMPENSAR PARTE DE UMA DIFICULDADE | Exemplo de interação | Uma habilidade pode compensar parcialmente uma dificuldade. |
+| 6 | UMA DIFICULDADE TAMBÉM PODE ESCONDER PARTE DO POTENCIAL | Contraponto | E uma dificuldade pode esconder parte do potencial. |
+| 7 | UMA NOTA ISOLADA NÃO CONTA A HISTÓRIA TODA | Implicação | Por isso, uma nota ou um resultado isolado não conta a história toda. |
+| 8 | 2e NÃO É UM DIAGNÓSTICO ÚNICO | Ressalva | Dupla excepcionalidade não é um diagnóstico único. Cada perfil é diferente. |
+| 9 | 2ex-lab · CIÊNCIA, TECNOLOGIA E EXPERIÊNCIA HUMANA | Assinatura | 2ex-lab. Ciência, tecnologia e experiência humana. |
 
 O texto principal não substitui as legendas integrais. Manter uma ideia por tela, tempo suficiente de leitura, margens seguras e transições discretas. Não definir duração rígida antes da renderização e da revisão de ritmo.
 
