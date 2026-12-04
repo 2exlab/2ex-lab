@@ -14,7 +14,9 @@ tags:
   - "identificacao"
 sourceType: "original-study"
 evidenceStatus: "peer-reviewed"
-editorialStatus: "in-review"
+editorialStatus: "published"
+humanReviewedBy: "Rodolfo Calado"
+humanReviewedAt: "2026-12-03"
 editorialOrigin: "scientific-discovery"
 doi: "10.1002/dys.70050"
 sourceUrl: "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050"
@@ -80,4 +82,4 @@ Esta publicação é uma nota de descoberta científica e contextualização, n�
 
 ---
 
-*Nota editorial: texto autoral baseado na leitura das publicações originais e em metadados bibliográficos. Não reproduz abstracts/resumos, textos integrais, figuras ou tabelas de terceiros. A licença específica de reutilização da publicação de 2026 permanece não verificada. Conteúdo em revisão humana; ainda não publicado.*
+*Nota editorial: texto autoral baseado na leitura das publicações originais e em metadados bibliográficos. Não reproduz abstracts/resumos, textos integrais, figuras ou tabelas de terceiros. A licença específica de reutilização da publicação de 2026 permanece não verificada. As divergências de apresentação dos resultados e a análise do material suplementar permanecem pendentes; por isso, esta nota não divulga os percentuais nem os limiares exploratórios e não constitui orientação diagnóstica.*
