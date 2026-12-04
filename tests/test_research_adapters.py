@@ -91,6 +91,13 @@ class PubMedAdapterTests(unittest.TestCase):
 
     @patch("scripts.research_adapters.time.sleep")
     @patch("scripts.research_adapters._get_json")
+    def test_invalid_search_response_is_rejected(self, get_json, _sleep):
+        get_json.return_value = {"unexpected": []}
+        with self.assertRaisesRegex(ValueError, "invalid response"):
+            discover_pubmed(TOPIC, "2025-01-01", "2025-12-31", 15)
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
     def test_empty_search_does_not_call_summary(self, get_json, _sleep):
         get_json.return_value = {"esearchresult": {"idlist": []}}
         self.assertEqual(discover_pubmed(TOPIC, "2025-01-01", "2025-12-31", 15), [])
@@ -140,6 +147,13 @@ class EuropePmcAdapterTests(unittest.TestCase):
     def test_empty_result_is_valid(self, get_json, _sleep):
         get_json.return_value = {"resultList": {"result": []}}
         self.assertEqual(discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15), [])
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_invalid_response_is_rejected(self, get_json, _sleep):
+        get_json.return_value = {"unexpected": []}
+        with self.assertRaisesRegex(ValueError, "invalid response"):
+            discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15)
 
     @patch("scripts.research_adapters.time.sleep")
     @patch("scripts.research_adapters._get_json")
