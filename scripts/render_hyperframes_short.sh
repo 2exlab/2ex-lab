@@ -40,14 +40,14 @@ else
   python3 "$ROOT/scripts/build_hyperframes_short.py" --output "$OUTPUT"
 fi
 
-TEMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TEMP_DIR"' EXIT
+REPORT_DIR="$OUTPUT/reports"
+mkdir -p "$REPORT_DIR"
 
 cd "$OUTPUT"
 npx --yes hyperframes@0.10.15 browser ensure
-npx --yes hyperframes@0.10.15 doctor --json > "$TEMP_DIR/doctor.json"
+npx --yes hyperframes@0.10.15 doctor --json > "$REPORT_DIR/doctor.json"
 
-python3 - "$TEMP_DIR/doctor.json" <<'PY'
+python3 - "$REPORT_DIR/doctor.json" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -59,9 +59,9 @@ if missing:
     raise SystemExit("HyperFrames requirements failed: " + ", ".join(missing))
 PY
 
-npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$TEMP_DIR/check.json"
+npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$REPORT_DIR/check.json"
 
-python3 - "$TEMP_DIR/check.json" <<'PY'
+python3 - "$REPORT_DIR/check.json" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -69,6 +69,15 @@ from pathlib import Path
 report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 if report.get("ok") is not True or report.get("browserSkipped") is not False:
     raise SystemExit("HyperFrames check did not pass; inspect its JSON report.")
+for section in ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio"):
+    result = report.get(section)
+    if isinstance(result, dict):
+        print("  {}: errors={} warnings={} info={}".format(
+            section, result.get("errorCount", 0), result.get("warningCount", 0), result.get("infoCount", 0)
+        ))
+        for finding in result.get("findings", []):
+            if finding.get("severity") == "warning":
+                print("    warning[{}]: {}".format(finding.get("code", "unknown"), finding.get("message", "")))
 PY
 
 npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
