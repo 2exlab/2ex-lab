@@ -41,11 +41,17 @@ def _plain(value: str) -> str:
     return " ".join(value.split()).strip()
 
 
+def _normalize_for_match(value: str) -> str:
+    return re.sub(r"[^\\w]+", "", value.casefold(), flags=re.UNICODE)
+
+
 def parse_short(markdown: str) -> tuple[list[str], list[str]]:
     script_section = _section(markdown, "2.", "3.")
-    spoken = [_plain(p) for p in re.split(r"\n\s*\n", script_section) if _plain(p)]
+    script_paragraphs = [_plain(p) for p in re.split(r"\\n\\s*\\n", script_section) if _plain(p)]
     visual_section = _section(markdown, "3.", "4.")
     visual: list[str] = []
+    captions: list[str] = []
+    has_caption_column = False
     for line in visual_section.splitlines():
         if not line.strip().startswith("|"):
             continue
@@ -57,15 +63,34 @@ def parse_short(markdown: str) -> tuple[list[str], list[str]]:
         if re.fullmatch(r"[-: ]+", cells[1]):
             continue
         visual.append(_plain(cells[1]))
-    if not spoken:
-        raise ValueError("O roteiro falado está vazio.")
-    if len(spoken) != len(visual):
-        raise ValueError(
-            "Roteiro e storyboard precisam ter a mesma quantidade de unidades: "
-            f"{len(spoken)} falas e {len(visual)} textos em tela."
-        )
-    return spoken, visual
+        if len(cells) >= 4 and cells[3]:
+            has_caption_column = True
+            captions.append(_plain(cells[3]))
+        elif has_caption_column:
+            raise ValueError("Todas as linhas do storyboard precisam preencher Fala correspondente.")
 
+    if not script_paragraphs:
+        raise ValueError("O roteiro falado está vazio.")
+    if not visual:
+        raise ValueError("A tabela de storyboard não contém telas.")
+    if not has_caption_column:
+        if len(script_paragraphs) != len(visual):
+            raise ValueError(
+                "Roteiro e storyboard têm quantidades diferentes. Acrescente a coluna "
+                "Fala correspondente à tabela para mapear falas e telas sem inferência."
+            )
+        captions = script_paragraphs
+
+    source_text = _normalize_for_match(" ".join(script_paragraphs))
+    mapped_text = _normalize_for_match(" ".join(captions))
+    if source_text != mapped_text:
+        raise ValueError(
+            "A coluna Fala correspondente precisa preservar integralmente o roteiro falado, "
+            "na mesma ordem, sem omissões nem acréscimos."
+        )
+    if len(captions) != len(visual):
+        raise ValueError("Cada tela precisa ter exatamente uma Fala correspondente.")
+    return captions, visual
 
 def _probe_duration(path: Path) -> float:
     if not shutil.which("ffprobe"):
