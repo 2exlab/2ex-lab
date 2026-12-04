@@ -52,7 +52,7 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 
 - Quadro 1080×1920, 30 fps.
 - Fundo brand-light #EFCD92.
-- Texto ink #1D2321; apoio ink-muted #555F59.
+- Texto principal e legendas: ink #1D2321. O token ink-muted #555F59 tem contraste aproximado de 4,36:1 sobre brand-light, abaixo de 4,5:1 para texto comum; por isso não é usado nas legendas desta composição. brand-accent #1B5E41 tem contraste aproximado de 5,07:1.
 - Acento brand-accent #1B5E41.
 - Inter 700/400; o projeto usa Inter com fallback local.
 - Sem B-roll, imagens externas, textura ou ornamentos.
