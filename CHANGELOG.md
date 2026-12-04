@@ -1,3 +1,26 @@
+## 2026-12-04 — Nota curta de descoberta científica preparada
+- Criada `data/editorial-packages/nota-de-pesquisa-2e.md` como opção de atualização pública cautelosa, sem apresentar resultados numéricos ou recomendação de limiar.
+- A nota explicita o que a pesquisa investigou, a composição geral dos grupos e as limitações, além de informar a inconsistência editorial ainda sob análise.
+- Está pronta apenas para revisão humana final; não foi publicada nem autorizada para publicação.
+
+## 2026-12-04 — Leitura da fonte 2e e síntese preliminar concluídas (Fase E parcial)
+- A página integral da publicação de Lesecq et al. (2026), DOI 10.1002/dys.70050, foi consultada; métodos, resultados, discussão, limitações, conclusão, ética, financiamento e conflitos foram examinados.
+- O dossiê e o pacote foram atualizados com síntese autoral e resultados da amostra, sem copiar abstracts/resumos, texto integral, tabelas ou figuras.
+- Identificada uma inconsistência editorial relevante: a Tabela 4 e o texto corrido apresentam valores de especificidade diferentes; também há diferença entre os limiares CART da tabela e a formulação de limiar na conclusão. O material suplementar ainda precisa ser analisado e a divergência resolvida antes de publicar.
+- Rascunho avançado criado com ressalvas explícitas; não é publicável ainda. Não há conclusão sobre um novo ponto de corte nem recomendação diagnóstica.
+- Limitações registradas: amostra modesta, recrutamento e instrumentos heterogêneos, compreensão leitora não avaliada, possível viés socioeconômico e generalização linguística limitada.
+- D-014 preservada; acesso aberto não foi confundido com licença. Licença específica continua não verificada. Dados individuais não estão publicamente disponíveis segundo a declaração da publicação.
+- Fase E permanece parcial: executar workflow automatizado, analisar material suplementar, resolver inconsistências, fazer revisão humana e obter aprovação explícita antes de qualquer publicação.
+
+## 2026-12-04 — Primeira pauta 2e preparada para revisão (Fase E parcial)
+- Selecionado o estudo de Lesecq et al. (2026), DOI 10.1002/dys.70050, diretamente relacionado à identificação de transtornos específicos de aprendizagem em crianças com altas habilidades e dupla excepcionalidade.
+- Como a primeira publicação online ocorreu em 15/10/2026, fora da janela automatizada de 30 dias, foi incluído um backfill editorial manual de metadados no inbox (PR #53), com DOI/PMID/PMCID, links e proveniência.
+- Preparados dossiê metadata-only, pacote compartilhado artigo/vídeo e rascunho preliminar não publicável enquanto a leitura integral e avaliação crítica estiverem pendentes.
+- D-014 preservada: nenhum abstract/resumo ou texto integral foi copiado; acesso aberto não foi confundido com licença, que permanece não verificada.
+- Status de retratação, métodos, amostra, resultados, limitações, financiamento, conflitos e conclusão científica permanecem pendentes de verificação na publicação original.
+- Nenhuma página pública foi alterada; nenhum conteúdo foi publicado ou agendado. PR #53 está em draft e usa a branch de inbox do PR #52 como base.
+- A execução do workflow de Actions ainda não foi disparada pela integração; a preparação dos arquivos foi feita diretamente seguindo o contrato documentado dos geradores. Fase E permanece parcial.
+
 ## 2026-12-04 — Fases C/D: dossiês enriquecidos e pacote editorial integrado
 - Integradas pelo PR #50 (squash commit `c3af424c35a8e73e2eaf50d7628b0f61a7f2a08f`) sobre a `main`, após aprovação dos testes científicos e do build do site.
 - Dossiês agora apresentam identificadores DOI/PMID/PMCID/OpenAlex, bases de origem, proveniência, estado de acesso/licença e conflitos bibliográficos; campos de leitura, métodos, resultados e limitações continuam reservados à consulta da publicação original.
@@ -138,3 +161,13 @@
 - Endurecidos formatos de entrada para identificadores, autores e tópicos; registrados conflitos entre licenças verificadas.
 - Suíte ampliada para 14 testes offline. GitHub Actions aprovou todos os 14 testes em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit de código testado `d132c36ddb2edc3f36c76af4b5d8cdba3471c4c0`.
 - PR #45 permanece aberto e baseado na branch documental do PR #44. Nenhuma integração à `main`, alteração no site, deploy, consulta externa ou publicação foi realizada. Próxima etapa: integrar PR #44, atualizar a base do PR #45 para `main` e revisar o diff final antes de integrar a Fase A.
+
+
+## 2026-12-03 — Primeira nota de pesquisa 2e preparada em revisão editorial
+- Criado o candidato `src/content/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e.md` sobre Lesecq et al. (2026), DOI 10.1002/dys.70050, em PR #54 separado e baseado na `main`; PR #53 permanece dedicado aos dossiês e metadados internos.
+- A nota contextualiza a publicação com a revisão narrativa sistemática de Kranz, Serry e Snow (2024), DOI 10.1002/dys.1763.
+- O texto público candidato omite os percentuais e pontos de corte controversos; registra as divergências da publicação e não oferece orientação diagnóstica.
+- Metadados Astro permanecem em `editorialStatus: in-review`; a rota de produção só gera páginas para `published`. Nenhuma página pública, preview público ou deploy foi criado.
+- D-014 preservada: síntese autoral, atribuição e links; nenhum abstract/resumo, texto integral, tabela ou figura foi reproduzido. A licença específica de 2026 continua não verificada.
+- O suplemento DOCX está identificado no PubMed Central, mas não foi possível acessar seu conteúdo nesta etapa. A revisão humana e a aprovação do fundador permanecem pendentes.
+- A integração por GitHub Contents API não gerou execução de Actions associada ao novo commit; build e CI ainda não foram verificados neste SHA.

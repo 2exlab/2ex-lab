@@ -5,6 +5,8 @@
 ## Próximas ações
 
 ### P0 — Esteira científica integrada ao NotebookLM (D-011)
+
+**Estado Fase E (03/12/2026):** nota curta preparada em PR #54 (`editorialStatus: in-review`, base `main`) para validação isolada de build/CI. A rota de produção gera páginas apenas para itens `published`; itens `in-review` só entram em build isolado de PR preview. PR #53 permanece dedicado aos dossiês e metadados internos. Nenhum preview público ou deploy foi criado. Revisão humana, aprovação, análise do suplemento e verificação das divergências continuam pendentes.
 - [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
 - [x] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes — auditoria de 03/12/2026 consolidada; correções A–C integradas no PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`). Limites e lacunas remanescentes registrados no CHANGELOG.
 - [x] Revisar e aprovar a arquitetura da esteira e registrar a política conservadora D-014 (metadados, links e licenças verificadas; sem copiar abstracts/textos integrais) no PR #44.
@@ -17,7 +19,7 @@
 - [x] Implementar seleção editorial por DOI exato ou status humano `selected-for-synthesis`, sem seleção parcial quando houver DOI inválido/ausente.
 - [x] Enriquecer dossiês com DOI/PMID/PMCID/OpenAlex, proveniência, links, acesso/licença verificada e conflitos bibliográficos; preservar arquivos já editados e manter leitura, resultados e limitações como tarefas humanas.
 - [x] Implementar gerador de pacote editorial Markdown compartilhado por pauta, com metadados, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas distintas para artigo e vídeo; sem abstracts/textos integrais de terceiros (PR #50, integrado em 2026-12-04).
-- [ ] Executar a primeira geração de pacote com uma seleção real após o próximo inbox de descoberta e conferir links, proveniência e preservação de conteúdo protegido.
+- [ ] Executar e validar o workflow de geração com uma seleção real; conferir links, proveniência e preservação de conteúdo protegido. **Parcial:** pauta real preparada manualmente no PR #53; o workflow não foi executado por Actions e a geração automatizada ainda não está validada. **Parcial no PR #53:** backfill bibliográfico, leitura da página integral, dossiê, pacote, rascunho avançado e nota curta de descoberta preparados; falta executar o workflow, analisar o suplemento, resolver divergências internas dos limiares, revisão humana e aprovação.
 - [ ] Validar a importação manual de um pacote real no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
 - [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
 - [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.
