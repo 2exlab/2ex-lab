@@ -261,7 +261,7 @@ Projeto local gerado do roteiro Markdown do repositório. Não publica nem envia
 Com Bash, Python 3, Node.js >=22.19.0, FFmpeg/FFprobe e internet:
 bash scripts/render_hyperframes_short.sh
 
-O MP4 fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4. O comando não envia, compartilha nem publica.
+O MP4 fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4; os diagnósticos ficam em reports/doctor.json e reports/check.json. O comando não envia, compartilha nem publica.
 
 Para apenas gerar o projeto sem renderizar:
 python scripts/build_hyperframes_short.py
