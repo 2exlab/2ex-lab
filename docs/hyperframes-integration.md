@@ -1,0 +1,92 @@
+# Integração local HyperFrames — 2ex-lab
+
+**Estado:** adaptador inicial implementado em branch; renderização real ainda não validada.
+**Escopo:** YouTube Shorts, vertical 9:16, com o Brand Kit v2.
+**Decisões:** D-014, D-015, D-016 e D-018.
+
+## Objetivo
+
+Transformar o roteiro e a tabela de texto em tela do documento editorial de um Short em um projeto HyperFrames local. O pipeline científico continua sendo a fonte dos metadados, das fontes e da pauta; este adaptador só faz composição audiovisual. Não lê nem copia abstracts ou textos integrais de terceiros.
+
+## Caminho de menor fricção
+
+1. A esteira científica prepara o pacote editorial compartilhado.
+2. A revisão humana aprova o roteiro e o storyboard do Short.
+3. Um comando Python gera o projeto HyperFrames a partir do Markdown.
+4. HyperFrames abre, verifica e renderiza localmente.
+5. O fundador revisa o MP4, áudio, legendas, acessibilidade e metadados.
+6. Publicação só ocorre após autorização expressa.
+
+O adaptador inicial lê a seção 2 (roteiro falado) e a tabela da seção 3 (texto em tela) de docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. Exige a mesma quantidade de unidades faladas e visuais para evitar desalinhamento silencioso.
+
+## Execução
+
+Na raiz do repositório, com Python 3.10+:
+
+python scripts/build_hyperframes_short.py
+
+A saída padrão fica em artifacts/hyperframes/short-001/. Para gerar em outro local:
+
+python scripts/build_hyperframes_short.py --output caminho/para/projeto
+
+Para incorporar uma narração gravada localmente:
+
+python scripts/build_hyperframes_short.py --voiceover caminho/para/narracao.wav
+
+O adaptador não sintetiza voz. Sem arquivo de narração, a saída é uma prévia visual silenciosa. Com narração, ffprobe mede a duração e o script estima a distribuição das falas proporcionalmente ao texto; isso não equivale a alinhamento fonético e exige revisão/sincronização humana.
+
+## HyperFrames
+
+Requisitos do render local: Node.js 22+, FFmpeg e navegador headless compatível. O CLI oficial pode ser chamado sem dependência no Astro:
+
+- npx hyperframes doctor
+- npx hyperframes preview
+- npx hyperframes lint
+- npx hyperframes check
+- npx hyperframes snapshot --at 0,3,8
+- npx hyperframes render --quality draft --output renders/short-001-review.mp4
+
+A documentação oficial informa que o projeto pode ser composto por um index.html com uma composição HTML, que o CLI verifica com lint/check e que renderiza MP4 localmente. Consultar a versão instalada com npx hyperframes --help; não fixar comandos/flags sem validar a versão usada.
+
+## Identidade visual
+
+- Quadro 1080×1920, 30 fps.
+- Fundo brand-light #EFCD92.
+- Texto ink #1D2321; apoio ink-muted #555F59.
+- Acento brand-accent #1B5E41.
+- Inter 700/400; o projeto usa Inter com fallback local.
+- Sem B-roll, imagens externas, textura ou ornamentos.
+- Animação tipográfica curta e discreta, sem cortes rápidos.
+
+Para render determinístico, a fonte Inter precisa estar instalada no ambiente local ou ser disponibilizada como arquivo local com a licença SIL Open Font License. A primeira implementação não inclui binários de fonte; portanto, a correspondência tipográfica exata ainda não foi comprovada.
+
+## Saídas
+
+- index.html: composição HyperFrames.
+- captions.srt: legendas com tempos estimados.
+- production.json: dimensões, tokens, número de cenas, estado da narração e portão de publicação.
+- README.md: instruções locais.
+
+O diretório de saída é ignorado pelo Git e não integra o site Astro.
+
+## Limites e salvaguardas
+
+- Não instala HyperFrames como dependência do site.
+- Não cria preview público, deploy, serviço, conta, API key ou billing.
+- Não usa Vercel nem NotebookLM (D-016).
+- Não faz upload, agendamento ou publicação.
+- Não gera narração ou imagens por IA.
+- Tempos de legenda são estimativas, não sincronização final.
+- Revisão humana obrigatória; publicação não autorizada por padrão.
+- D-014 continua impedindo cópia de abstracts e textos integrais de terceiros.
+
+## Validação pendente
+
+A suíte offline verifica extração do roteiro/storyboard, estrutura vertical, tokens, SRT, escape de HTML e bloqueio de storyboard desalinhado. A validação autoritativa do HyperFrames ainda depende de executar doctor, lint, check, snapshot e render em uma máquina com Node.js/FFmpeg, seguida de inspeção em tela móvel. Não declarar o vídeo concluído antes disso.
+
+## Referências oficiais
+
+- https://github.com/heygen-com/hyperframes
+- https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx
+- https://github.com/heygen-com/hyperframes/blob/main/docs/concepts/compositions.mdx
+- https://github.com/heygen-com/hyperframes/blob/main/docs/guides/rendering.mdx
