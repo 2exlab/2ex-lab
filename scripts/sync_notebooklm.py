@@ -129,7 +129,7 @@ def main() -> int:
                         help="Existing resource name, e.g. notebooks/UUID.")
     parser.add_argument("--create-notebook", action="store_true",
                         help="Create a new notebook instead of using --notebook.")
-    parser.add_argument("--notebook-title", default="2ex-lab | Episódio 01 | Lesecq et al. (2026)")
+    parser.add_argument("--notebook-title", default="2ex-lab | Lesecq 2026 | Produção audiovisual")
     parser.add_argument("--article-url", default="https://2exlab.github.io/pesquisas/altas-habilidades-dificuldades-aprendizagem-2e/",
                         help="Optional 2ex-lab authored article URL; never pass third-party publisher URLs here.")
     parser.add_argument("--apply", action="store_true",
