@@ -72,7 +72,7 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 
 ## Direção de arte audiovisual
 
-Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thumbnail e material derivado. A imagem-mestra fornecida pelo fundador é a referência de continuidade. Manter azul-marinho profundo, azul-petróleo e âmbar, estética editorial científica minimalista, legibilidade móvel e consistência de contornos, formas e textura. Não inventar HEX ou atributos da imagem que não tenham sido extraídos do arquivo original. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
+Aplicar docs/brand-guidelines.md e a seção 15 de docs/audiovisual-editorial.md como referência cromática e tipográfica normativa (D-018). Não utilizar a paleta azul-marinho/azul-petróleo/âmbar como sistema vigente. Preservar estética editorial científica minimalista, legibilidade móvel e consistência apenas dos elementos não cromáticos que possam ser verificados. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
 
 ## Diretrizes vigentes adicionadas em 2026-12-04
 
@@ -82,3 +82,8 @@ Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thum
 - NotebookLM está pausado. Não executar sincronização, importação, autenticação ou Video Overview; preservar a implementação já existente como histórico até nova decisão.
 - SEO/GEO: priorizar cauda longa com demanda comprovada, intenção e dificuldade orgânica avaliadas na SERP. Competition de Ads não é concorrência orgânica. Não inventar métricas. Seguir docs/seo-geo-strategy.md.
 - Preservar o contexto do fundador: empreendedor individual, responsabilidades familiares prioritárias, tempo assíncrono e fragmentado, investimento financeiro zero. Reduzir fricção e não delegar tarefas técnicas evitáveis.
+
+
+## Brand Kit v2 — regra obrigatória
+
+Antes de criar ou revisar material audiovisual, consultar docs/brand-guidelines.md. Usar os HEX, estilos Inter, escalas relativas, espaçamentos, componentes e logo exatamente como documentados. Não inventar ativos ausentes nem reinterpretar canvas-0 · ink #111111. D-018 prevalece sobre paletas audiovisuais anteriores; D-015 mantém o fluxo minimalista de Shorts/HyperFrames. Esta diretriz documental não autoriza alterações no site nem publicação.
