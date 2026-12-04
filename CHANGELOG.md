@@ -276,3 +276,11 @@
 - Removido o comando lint redundante: o comando check oficial já executa o lint e as auditorias de runtime, layout, movimento e contraste. Isso reduz etapas e tempo sem perder cobertura.
 - A prévia silenciosa continua intencional; não foi adicionada trilha ou áudio artificial apenas para satisfazer o verificador.
 - A execução seguinte precisa confirmar a redução dos avisos; a revisão visual humana continua obrigatória.
+
+
+## 2026-12-04 — Correção de safe areas do YouTube Shorts
+
+- A inspeção do relatório detalhado de `check --safe-zone shorts` revelou avisos de sobreposição: assinatura na faixa inferior e títulos longos próximos da borda direita.
+- Ajustadas as margens horizontais para 15% e a assinatura para 26% da borda inferior, sem marcar colisões como permitidas.
+- Testes offline agora verificam esses limites, além do piso tipográfico de 28 px e dos holds intencionais.
+- A próxima execução HyperFrames precisa confirmar que os avisos de safe area foram eliminados; revisão humana permanece necessária.
