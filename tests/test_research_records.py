@@ -46,6 +46,18 @@ class ScientificRecordTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["source_databases"], ["Crossref", "OpenAlex"])
 
+    def test_pubmed_europe_pmc_identifiers_merge_without_losing_provenance(self):
+        result = deduplicate_records([
+            {"pmid": "12345", "doi": "10.1234/example", "title": "Study",
+             "source_database": "PubMed", "source_databases": ["PubMed"]},
+            {"pmid": "PMID:12345", "pmcid": "PMC9876",
+             "doi": "https://doi.org/10.1234/EXAMPLE", "title": "Study",
+             "source_database": "Europe PMC", "source_databases": ["Europe PMC"]},
+        ])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["pmcid"], "PMC9876")
+        self.assertEqual(result[0]["source_databases"], ["Europe PMC", "PubMed"])
+
     def test_pmid_and_pmcid_are_identity_keys(self):
         result = deduplicate_records([
             {"pmid": "123", "title": "A"},

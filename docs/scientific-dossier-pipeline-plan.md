@@ -1,7 +1,7 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
 **Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
-**Baseline verificada:** `main` após integração da arquitetura/D-014 pelo PR #44: `bf7e6ac02475f57deb467639402e87558208a909`.
+**Baseline verificada:** `main` após integração da Fase A pelo PR #46: `f72308e5e25d838e2abb2ece9fadeeee060577d0`.
 
 ## 1. Objetivo
 
@@ -85,7 +85,7 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 
 ## 5. Sequência de implementação sugerida
 
-**Fase A — contrato e testes (implementada e validada; integração final por PR baseado diretamente na `main`)**
+**Fase A — contrato e testes (integrada à `main` pelo PR #46; CI e build aprovados)**
 - [x] Implementar `scripts/research_records.py` com normalização de DOI, PMID, PMCID e OpenAlex ID.
 - [x] Implementar deduplicação por identificadores; fallback título/ano somente com sobreposição de autores e sem identificadores conflitantes.
 - [x] Remover campos de abstract/texto integral recursivamente antes de normalizar; não inferir licença a partir de flags OA.
@@ -94,13 +94,17 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - [x] Obter execução verde do workflow no PR: 14 testes offline aprovados em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit testado `d132c36`.
 - [x] Corrigir as falhas encontradas durante a validação: fixture de teste, escapes das expressões regulares e ordenação determinística das fontes; ampliar cobertura para formatos inesperados, autores/tópicos textuais e licenças não verificadas/conflitantes.
 - [x] Integrar a arquitetura/D-014 do PR #44 à `main` (merge `bf7e6ac`).
-- [ ] Integrar a Fase A por PR isolado baseado diretamente na `main`, evitando dependência de histórico empilhado.
+- [x] Integrar a Fase A pelo PR #46, baseado diretamente na `main` (merge `f72308e`).
 
-**Fase B — adaptadores PubMed e Europe PMC**
-- Implementar chamadas REST sem dependências Python externas, reutilizando o padrão HTTP existente.
-- Timeout, retry/backoff, limites conservadores, cache por consulta e aviso por provedor.
-- Testar respostas simuladas, falhas HTTP, respostas vazias e identificadores conflitantes.
-- Só depois executar uma consulta real pequena e manual; nenhuma publicação.
+**Fase B — adaptadores PubMed e Europe PMC (implementados, testados e ativados)**
+- [x] Implementar adaptador PubMed por ESearch + ESummary, sem EFetch, com lote limitado e identificação `tool`/`email`.
+- [x] Implementar adaptador Europe PMC usando exclusivamente `resultType=lite`, nunca `core`.
+- [x] Aplicar timeout, retry/backoff, cache em memória por URL/consulta, limites conservadores e avisos independentes por provedor.
+- [x] Integrar resultados ao fluxo existente e à deduplicação da Fase A; falha isolada não descarta os demais provedores.
+- [x] Validar testes simulados no CI, incluindo falhas HTTP, respostas vazias, cache e identificadores conflitantes.
+- [x] Executar o workflow manual `Scientific provider live smoke test`: 2 registros PubMed e 2 Europe PMC; deduplicação, sem conteúdo protegido, sem licença não verificada e zero persistência (run #47245397621).
+- [x] Ativar `additional_providers_enabled: true` após smoke test aprovado; adaptadores habilitados na descoberta agendada.
+- Nenhuma publicação.
 
 **Fase C — dossiê enriquecido**
 - Acrescentar campos de proveniência, links, status de acesso/licença e verificações editoriais.

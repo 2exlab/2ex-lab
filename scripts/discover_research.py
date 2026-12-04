@@ -10,6 +10,13 @@ import urllib.request
 from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
 
+try:
+    from scripts.research_adapters import discover_europe_pmc, discover_pubmed
+    from scripts.research_records import deduplicate_records
+except ModuleNotFoundError:  # Direct execution via the existing GitHub Actions command.
+    from research_adapters import discover_europe_pmc, discover_pubmed
+    from research_records import deduplicate_records
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "research-topics.json"
 INBOX_PATH = ROOT / "data" / "discovery" / "inbox.json"
@@ -145,6 +152,11 @@ def discover_crossref(topic: dict, since: str, today: str, limit: int) -> list[d
         if (record := normalize_crossref(item, topic)) is not None
     ]
 
+def additional_providers_enabled(config: dict) -> bool:
+    """Require an explicit boolean opt-in before external providers are activated."""
+    return config.get("additional_providers_enabled") is True
+
+
 def main() -> None:
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     lookback = int(config.get("lookback_days", 30))
@@ -176,8 +188,15 @@ def main() -> None:
             if key:
                 by_key[key] = record
 
+    existing_unique_count = len({id(record) for record in by_key.values()})
     added = 0
     openalex_errors = []
+    pubmed_errors = []
+    europe_pmc_errors = []
+    pubmed_candidates = []
+    europe_pmc_candidates = []
+    pubmed_successful_queries = 0
+    europe_pmc_successful_queries = 0
     for topic in config["topics"]:
         params = {
             "search": topic["query"],
@@ -223,8 +242,51 @@ def main() -> None:
             added += 1
         time.sleep(0.15)
 
-    if openalex_errors and len(openalex_errors) == len(config["topics"]):
-        raise SystemExit("OpenAlex failed for every topic; inbox left unchanged.")
+    enable_additional_providers = additional_providers_enabled(config)
+    if enable_additional_providers:
+        # PubMed and Europe PMC are complementary metadata discovery sources.
+        # Their adapters request only bibliographic summaries and normalize before storage.
+        for topic in config["topics"]:
+            try:
+                found = discover_pubmed(topic, since, today, limit)
+                pubmed_successful_queries += 1
+                pubmed_candidates.extend(found)
+                for record in found:
+                    for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
+                        if key and key not in by_key:
+                            by_key[key] = record
+            except Exception as error:
+                pubmed_errors.append(f"PubMed {topic['id']}: {error}")
+                print(f"PubMed lookup failed for {topic['id']}: {error}")
+            # NCBI's public limit is three requests per second without an API key.
+            time.sleep(0.34)
+    
+        for topic in config["topics"]:
+            try:
+                found = discover_europe_pmc(topic, since, today, limit)
+                europe_pmc_successful_queries += 1
+                europe_pmc_candidates.extend(found)
+                for record in found:
+                    for key in (record.get("doi"), record.get("pmid"), record.get("pmcid"), record.get("openalex_id")):
+                        if key and key not in by_key:
+                            by_key[key] = record
+            except Exception as error:
+                europe_pmc_errors.append(f"Europe PMC {topic['id']}: {error}")
+                print(f"Europe PMC lookup failed for {topic['id']}: {error}")
+            finally:
+                time.sleep(0.25)
+    
+    else:
+        print("PubMed and Europe PMC are installed but remain disabled pending a live smoke test.")
+
+    if (
+        len(openalex_errors) == len(config["topics"])
+        and (
+            not enable_additional_providers
+            or (pubmed_successful_queries == 0 and europe_pmc_successful_queries == 0)
+        )
+    ):
+        raise SystemExit("All enabled discovery providers failed; inbox left unchanged.")
 
     crossref_matched_dois: set[str] = set()
     crossref_unmatched_ignored = 0
@@ -264,25 +326,31 @@ def main() -> None:
             crossref_matched_dois.add(record["doi"])
         time.sleep(0.2)
 
-    # DOI and OpenAlex ID are aliases for the same work; emit each object once.
-    unique_records = {id(record): record for record in by_key.values()}
+    # Collapse aliases and cross-provider matches while preserving editorial state.
+    unique_records = {id(record): record for record in [*by_key.values(), *pubmed_candidates, *europe_pmc_candidates]}
     records = sorted(
-        unique_records.values(),
+        deduplicate_records(list(unique_records.values())),
         key=lambda item: (item.get("publication_date") or "", item.get("title") or ""),
         reverse=True
     )
+    source_description = "OpenAlex discovery with Crossref DOI enrichment"
+    if enable_additional_providers:
+        source_description = "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata"
+
     output = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "OpenAlex discovery with Crossref DOI enrichment",
+        "source": source_description,
         "lookback_days": lookback,
         "records_total": len(records),
-        "records_added_this_run": added,
+        "records_added_this_run": max(0, len(records) - existing_unique_count),
         "records_added_openalex": added,
+        "records_returned_pubmed": len(pubmed_candidates),
+        "records_returned_europe_pmc": len(europe_pmc_candidates),
         "records_added_crossref": 0,
         "records_enriched_crossref": len(crossref_matched_dois),
         "crossref_unmatched_ignored": crossref_unmatched_ignored,
-        "source_warnings": openalex_errors + crossref_errors,
+        "source_warnings": openalex_errors + pubmed_errors + europe_pmc_errors + crossref_errors,
         "editorial_notice": "Discovery metadata only. Records are not peer-reviewed by 2ex-lab and must not be treated as endorsed or published content.",
         "records": records
     }

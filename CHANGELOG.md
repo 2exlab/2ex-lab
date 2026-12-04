@@ -1,3 +1,23 @@
+## 2026-12-04 — Fase A integrada à main
+- Integrada pelo PR #46 no commit `f72308e5e25d838e2abb2ece9fadeeee060577d0`, diretamente sobre a `main` e sem duplicar a arquitetura/D-014.
+- CI de contrato científico aprovado (14 testes em Python 3.12) e build do site aprovado no PR #46.
+- Normalização, deduplicação conservadora, remoção preventiva de conteúdo protegido e preservação de decisões editoriais passam a fazer parte da base principal.
+
+## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC validados e ativados
+- Implementados adaptadores PubMed (ESearch + ESummary, sem EFetch) e Europe PMC REST em `resultType=lite` (nunca `core`), sem dependências externas.
+- Integração com OpenAlex/Crossref e deduplicação da Fase A; timeout, retry/backoff, cache em memória por URL, lotes limitados, throttling conservador e avisos independentes.
+- Testes offline cobrem respostas simuladas, resultados vazios, falhas, payloads inválidos, cache, retry HTTP, datas e reconciliação de identificadores.
+- Smoke test real aprovado em [execução #47245397621](https://github.com/2exlab/2exlab.github.io/actions/runs/47245397621): 2 registros PubMed + 2 Europe PMC; 4 após deduplicação; nenhum abstract/texto integral, nenhuma licença não verificada e zero registros persistidos.
+- Após a validação real, `additional_providers_enabled` foi alterado para `true`. A descoberta agendada passa a consultar os dois provedores, sob limites conservadores e com falha isolada.
+- Nenhuma publicação, dependência, chave, cobrança ou alteração de conteúdo Astro.
+
+## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC em implementação isolada
+- Criado módulo `scripts/research_adapters.py` com consultas PubMed via ESearch/ESummary e Europe PMC via REST `resultType=lite`; nenhum EFetch ou resposta `core` é utilizado.
+- Mapeamento limitado a metadados bibliográficos, identificadores, links, proveniência e indicador OA; licença não é inferida e nenhum abstract/texto integral é encaminhado.
+- Integrados os adaptadores ao fluxo existente OpenAlex/Crossref com deduplicação pelo contrato da Fase A, avisos por provedor e proteção do inbox quando todos os provedores de descoberta falham.
+- Adicionados testes simulados para respostas, ausência de resultados, falhas de provedor, cache e reconciliação PubMed/Europe PMC. CI e consulta real controlada ainda pendentes.
+- Implementação em branch `feat/pubmed-europepmc-adapters`; sem publicação, dependências, segredos ou custos novos.
+
 ## 2026-12-04 — Fase A da integração científica implementada em branch isolada
 - Criado `scripts/research_records.py`: normalização de DOI/PMID/PMCID/OpenAlex ID, proveniência, fontes, estado de acesso/licença e deduplicação conservadora.
 - A normalização remove campos de abstracts/resumos e texto integral recursivamente; flags de acesso aberto não inferem licença.

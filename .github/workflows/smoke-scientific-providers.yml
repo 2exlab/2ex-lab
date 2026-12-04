@@ -1,0 +1,23 @@
+name: Scientific provider live smoke test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/smoke_scientific_providers.py"
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query PubMed and Europe PMC with a two-record limit
+        run: python scripts/smoke_scientific_providers.py
