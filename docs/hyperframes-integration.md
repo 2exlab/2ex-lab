@@ -60,7 +60,7 @@ A documentação oficial informa que o projeto pode ser composto por um index.ht
 - Assinatura posicionada a 18% da borda inferior para respeitar a faixa de interface do Shorts.
 - Animação tipográfica curta e discreta, sem cortes rápidos.
 
-Inter 400/700 é fornecida pelo runtime HyperFrames. O GSAP é carregado por um único script CDN com versão fixada em 3.14.2, requisito verificado pelo lint oficial; não há chamadas a Google Fonts. Essa dependência exige rede no render, mas não conta, chave ou pagamento. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"]. Cada tela é uma subcomposição em compositions/, com o id do host, data-composition-id interno e chave de timeline coincidentes, conforme o contrato oficial.
+Inter 400/700 é fornecida pelo runtime HyperFrames. O GSAP é carregado por um único script CDN com versão fixada em 3.14.2, requisito verificado pelo lint oficial; não há chamadas a Google Fonts. Essa dependência exige rede no render, mas não conta, chave ou pagamento. O root da composição usa id="short-001" igual a data-composition-id e à chave window.__timelines["short-001"]. Cada tela é uma subcomposição em compositions/, com o id do host, data-composition-id interno e chave de timeline coincidentes, conforme o contrato oficial. O GSAP é carregado uma única vez no index.html por CDN com versão fixada porque o lint oficial exige o script explícito; a composição não duplica a biblioteca por cena.
 
 ## Saídas
 
