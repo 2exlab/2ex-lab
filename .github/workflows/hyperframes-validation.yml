@@ -52,11 +52,15 @@ jobs:
       - name: Run the same one-command workflow used locally
         run: bash scripts/render_hyperframes_short.sh "$RUNNER_TEMP/hyperframes/short-001"
 
-      - name: Confirm and discard ephemeral review project
+      - name: Confirm rendered MP4
+        if: success()
         run: |
           VIDEO="$RUNNER_TEMP/hyperframes/short-001/renders/short-001-review.mp4"
           test -s "$VIDEO"
           test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$VIDEO")" = "1080x1920"
-          rm -rf "$RUNNER_TEMP/hyperframes"
+
+      - name: Remove ephemeral review project
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hyperframes"
 
       # No artifact upload: this job validates the exact local runner without creating a public preview.
