@@ -6,6 +6,7 @@ and full-text fields before records can be persisted or passed downstream.
 from __future__ import annotations
 
 from copy import deepcopy
+import json
 import re
 import unicodedata
 from typing import Any
@@ -53,7 +54,7 @@ def normalize_doi(value: object) -> str | None:
     if not value:
         return None
     doi = str(value).strip()
-    doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\\s*)", "", doi, flags=re.I)
+    doi = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", doi, flags=re.I)
     doi = doi.strip().rstrip(".,;")
     return doi.casefold() or None
 
@@ -61,13 +62,13 @@ def normalize_doi(value: object) -> str | None:
 def normalize_pmid(value: object) -> str | None:
     if value is None or str(value).strip() == "":
         return None
-    return re.sub(r"^pmid:\\s*", "", str(value).strip(), flags=re.I)
+    return re.sub(r"^pmid:\s*", "", str(value).strip(), flags=re.I)
 
 
 def normalize_pmcid(value: object) -> str | None:
     if value is None or str(value).strip() == "":
         return None
-    value = re.sub(r"^pmcid:\\s*", "", str(value).strip(), flags=re.I)
+    value = re.sub(r"^pmcid:\s*", "", str(value).strip(), flags=re.I)
     return value.upper()
 
 
@@ -90,7 +91,7 @@ def _year(record: dict) -> str | None:
     value = record.get("publication_date") or record.get("year")
     if not value:
         return None
-    match = re.match(r"^(\\d{4})", str(value).strip())
+    match = re.match(r"^(\d{4})", str(value).strip())
     return match.group(1) if match else None
 
 
@@ -194,13 +195,13 @@ def _merge_records(existing: dict, incoming: dict) -> dict:
         merged[key] = list(dict.fromkeys(value for value in values if value))
 
     provenance = list(merged.get("provenance") or []) + list(incoming.get("provenance") or [])
-    merged["provenance"] = list(dict.fromkeys(
-        tuple(sorted(item.items())) if isinstance(item, dict) else item for item in provenance
-    ))
-    # Convert provenance dictionaries back from stable deduplication keys.
-    merged["provenance"] = [
-        dict(item) if isinstance(item, tuple) else item for item in merged["provenance"]
-    ]
+    seen_provenance = set()
+    merged["provenance"] = []
+    for item in provenance:
+        marker = json.dumps(item, ensure_ascii=False, sort_keys=True, default=str)
+        if marker not in seen_provenance:
+            seen_provenance.add(marker)
+            merged["provenance"].append(item)
 
     # Preserve a human editorial decision over automated discovery state.
     old_status = existing.get("editorial_status")
