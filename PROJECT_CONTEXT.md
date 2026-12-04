@@ -98,7 +98,7 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 
 ## Direção de arte audiovisual — baseline confirmado (2026-12-03)
 
-A identidade visual dos vídeos deve manter continuidade a partir da imagem-mestra enviada pelo fundador: estética editorial científica moderna, minimalista e sofisticada; paleta azul-marinho profundo, azul-petróleo e âmbar; tipografia limpa; composição arejada; infográficos verificáveis; tom acolhedor e adulto. A gramática exata de contornos, formas, textura, proporções e códigos HEX depende da inspeção do arquivo original e não deve ser inventada. Norma: seção 13 de docs/audiovisual-editorial.md.
+A identidade visual audiovisual é regida pelo Brand Kit v2 medido a partir do site em 2026-12-04: sete tokens cromáticos, Inter 700/400, nove estilos tipográficos, quatro medidas de espaçamento, quatro componentes e logo logo-dark.png. A paleta anterior azul-marinho/azul-petróleo/âmbar foi substituída pela D-018. Especificação: docs/brand-guidelines.md; aplicação audiovisual: seção 15 de docs/audiovisual-editorial.md.
 
 ## Decisões operacionais atuais — 2026-12-04
 
@@ -109,3 +109,10 @@ A identidade visual dos vídeos deve manter continuidade a partir da imagem-mest
 - NotebookLM pausado por decisão do fundador. Integração e pacote já existentes são históricos, não etapas ativas; não remover nem executar sem nova decisão.
 - Operação: investimento financeiro zero, sem Vercel, baixa fricção, fundador individual com responsabilidades familiares prioritárias e disponibilidade fragmentada/assíncrona. Revisão humana e autorização explícita antes de publicar.
 - SEO/GEO: estratégia de cauda longa baseada em métricas reais e análise de SERP, com prioridade para demanda relevante, baixa dificuldade orgânica e intenção informacional alinhada ao projeto. Ver docs/seo-geo-strategy.md.
+
+
+## Brand Kit v2 — estado confirmado (D-018, 2026-12-04)
+
+O fundador compartilhou o conteúdo do painel Brand guidelines v2, que declara valores medidos a partir de 2exlab.github.io e normativos. O guia foi transcrito em docs/brand-guidelines.md. Para audiovisual, o fundo padrão dos Shorts é brand-light #EFCD92; tipografia Inter 700/400; texto ink #1D2321, texto secundário ink-muted #555F59, fundos alternativos canvas #FFFFFF e surface #F6F7F5, acentos brand-accent #1B5E41 e accent #075C3B. Os estilos, escalas, espaçamentos e componentes completos estão no guia.
+
+O painel identifica o logo logo-dark.png, mas esta referência não comprova que o arquivo esteja no repositório. Registra zero clipes de áudio e zero screenshots de produto. O item canvas-0 · ink #111111 permanece sem interpretação até confirmação. A documentação não alterou o CSS do site, não fez deploy e não publicou conteúdo.
