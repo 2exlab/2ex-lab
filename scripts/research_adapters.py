@@ -13,7 +13,10 @@ import urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-from scripts.research_records import normalize_record
+try:
+    from scripts.research_records import normalize_record
+except ModuleNotFoundError:  # Direct execution via `python scripts/discover_research.py`.
+    from research_records import normalize_record
 
 NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 EUROPE_PMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
@@ -229,8 +232,8 @@ def _europe_pmc_record(item: dict, topic: dict, query: str, retrieved_at: str) -
         "provenance": _provenance("Europe PMC", query, landing_url, retrieved_at),
         **_topic_fields(topic),
     }
-    # Defensive normalization strips protected fields even if a provider changes its response.
-    return normalize_record(item | record)
+    # Whitelist mapped metadata only; never pass provider payload fields downstream.
+    return normalize_record(record)
 
 
 def discover_europe_pmc(topic: dict, since: str, today: str, limit: int) -> list[dict]:
