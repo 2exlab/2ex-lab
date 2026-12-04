@@ -14,6 +14,13 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="hI-rH9iJBXBiHNyEXKdB6pMLddEDftsmcfVlzDz-8wE" />
+    {!isPreviewBuild && <script async src="https://www.googletagmanager.com/gtag/js?id=G-GG6S038SX0"></script>}
+    {!isPreviewBuild && <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GG6S038SX0');
+    </script>}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="2ex-lab — Pesquisas" href={`${base}rss.xml`} />
