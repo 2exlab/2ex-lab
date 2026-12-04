@@ -267,3 +267,12 @@
 - Ajustada a documentação gerada para distinguir Inter (runtime HyperFrames) de GSAP 3.14.2 (CDN com versão fixada).
 - Build site #432 passou após as correções anteriores. HyperFrames validation #46 foi iniciada antes das últimas correções e permanece em execução na revisão desta atualização; ainda não comprova o runner corrigido.
 - NotebookLM continua pausado por D-016; as antigas tarefas de importação foram harmonizadas no quadro operacional.
+
+
+## 2026-12-04 — Ajuste de legibilidade e validação HyperFrames
+
+- O relatório anterior confirmou 17/17 amostras de contraste, sem erros de runtime ou lint; identificou três textos a 22 px abaixo do piso móvel de 28 px e pausas estáticas nas telas tipográficas.
+- O template vertical agora usa 28 px para eyebrow, legenda e assinatura (adaptação de legibilidade ao mobile; o Brand Kit v2 original permanece intacto) e marca a permanência deliberada de cada tela com data-hold.
+- Removido o comando lint redundante: o comando check oficial já executa o lint e as auditorias de runtime, layout, movimento e contraste. Isso reduz etapas e tempo sem perder cobertura.
+- A prévia silenciosa continua intencional; não foi adicionada trilha ou áudio artificial apenas para satisfazer o verificador.
+- A execução seguinte precisa confirmar a redução dos avisos; a revisão visual humana continua obrigatória.
