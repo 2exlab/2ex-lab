@@ -12,6 +12,8 @@ import json
 import re
 import shutil
 import subprocess
+import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +127,86 @@ def _timings(spoken: list[str], target_duration: float | None) -> list[tuple[flo
     return result
 
 
+
+def _tokens(value: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKD", value.casefold())
+    normalized = "".join(char for char in normalized if not unicodedata.combining(char))
+    return re.findall(r"\w+", normalized, flags=re.UNICODE)
+
+
+def _transcript_timings(spoken: list[str], transcript_file: Path, duration: float) -> tuple[list[tuple[float, float]], float]:
+    try:
+        payload = json.loads(transcript_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Transcrição local inválida: {transcript_file}") from exc
+    if not isinstance(payload, list):
+        raise ValueError("A transcrição precisa ser uma lista normalizada de palavras.")
+
+    expected: list[str] = []
+    ranges: list[tuple[int, int]] = []
+    for line in spoken:
+        line_tokens = _tokens(line)
+        if not line_tokens:
+            raise ValueError("Uma fala do roteiro não contém palavras alinháveis.")
+        start = len(expected)
+        expected.extend(line_tokens)
+        ranges.append((start, len(expected)))
+
+    observed: list[tuple[str, float, float]] = []
+    for item in payload:
+        if not isinstance(item, dict):
+            continue
+        try:
+            start, end = float(item["start"]), float(item["end"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (0 <= start <= end <= duration + 0.5):
+            continue
+        for token in _tokens(str(item.get("text", ""))):
+            observed.append((token, start, end))
+
+    if not observed:
+        raise ValueError("A transcrição não contém palavras com tempos válidos.")
+
+    matcher = SequenceMatcher(
+        a=expected, b=[item[0] for item in observed], autojunk=False
+    )
+    matches: dict[int, int] = {}
+    for block in matcher.get_matching_blocks():
+        for offset in range(block.size):
+            matches[block.a + offset] = block.b + offset
+    coverage = len(matches) / len(expected)
+    if coverage < 0.80:
+        raise ValueError(
+            f"Alinhamento fala/transcrição insuficiente ({coverage:.0%}); "
+            "renderização interrompida para evitar legendas fora de sincronia."
+        )
+
+    line_spans: list[tuple[float, float]] = []
+    for line_index, (first, last) in enumerate(ranges, start=1):
+        actual = [observed[matches[i]] for i in range(first, last) if i in matches]
+        if not actual:
+            raise ValueError(f"A fala {line_index} não pôde ser localizada na transcrição.")
+        line_spans.append((min(word[1] for word in actual), max(word[2] for word in actual)))
+
+    # Put each visual transition midway through the pause between adjacent lines.
+    # The first and last scenes cover the full audio so no blank visual gap is introduced.
+    boundaries = [0.0]
+    for index in range(len(line_spans) - 1):
+        boundary = (line_spans[index][1] + line_spans[index + 1][0]) / 2
+        minimum = boundaries[-1] + 0.25
+        maximum = duration - 0.25 * (len(line_spans) - index - 1)
+        if maximum < minimum:
+            raise ValueError("Áudio curto demais para distribuir as cenas com pausas legíveis.")
+        boundaries.append(max(minimum, min(boundary, maximum)))
+    boundaries.append(duration)
+    timings = [
+        (boundaries[i], boundaries[i + 1] - boundaries[i])
+        for i in range(len(line_spans))
+    ]
+    return timings, coverage
+
+
 def _srt_time(seconds: float) -> str:
     milliseconds = round(seconds * 1000)
     hours, milliseconds = divmod(milliseconds, 3_600_000)
@@ -133,7 +215,7 @@ def _srt_time(seconds: float) -> str:
     return f"{hours:02}:{minutes:02}:{secs:02},{milliseconds:03}"
 
 
-def render_project(spoken: list[str], visual: list[str], output: Path, voiceover: Path | None = None) -> dict:
+def render_project(spoken: list[str], visual: list[str], output: Path, voiceover: Path | None = None, transcript_file: Path | None = None) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     assets = output / "assets"
     assets.mkdir(exist_ok=True)
@@ -142,15 +224,24 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
     if voiceover and not voiceover.is_file():
         raise FileNotFoundError(f"Arquivo de narração não encontrado: {voiceover}")
     voice_duration = _probe_duration(voiceover) if voiceover else None
-    timings = _timings(spoken, voice_duration)
-    total_duration = sum(duration for _, duration in timings)
+    if transcript_file and not voiceover:
+        raise ValueError("A transcrição só pode ser usada junto com o arquivo de narração correspondente.")
+    alignment_coverage = None
+    if transcript_file:
+        timings, alignment_coverage = _transcript_timings(spoken, transcript_file, voice_duration)
+    else:
+        timings = _timings(spoken, voice_duration)
+    total_duration = voice_duration if transcript_file else sum(duration for _, duration in timings)
+    (output / "narration.txt").write_text("\n\n".join(spoken) + "\n", encoding="utf-8")
 
     audio_markup = ""
     voiceover_name = None
     if voiceover:
         suffix = voiceover.suffix.lower() or ".wav"
         voiceover_name = f"voiceover{suffix}"
-        shutil.copy2(voiceover, assets / voiceover_name)
+        destination = assets / voiceover_name
+        if voiceover.resolve() != destination.resolve():
+            shutil.copy2(voiceover, destination)
         audio_markup = (
             f'<audio id="voiceover" class="clip" data-start="0" '
             f'data-duration="{voice_duration:.3f}" data-track-index="1" '
@@ -247,8 +338,9 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
         "composition": {"width": 1080, "height": 1920, "fps": 30, "duration_seconds": round(total_duration, 3)},
         "brand_tokens": COLORS,
         "scene_count": len(spoken),
-        "voiceover": {"included": bool(voiceover), "file": voiceover_name, "duration_seconds": voice_duration},
-        "caption_timing": "estimated-proportional; requires human synchronization review" if voiceover else "estimated-from-reading-rate; no narration audio supplied",
+        "voiceover": {"included": bool(voiceover), "file": voiceover_name, "duration_seconds": voice_duration, "source": "local-audio-file" if voiceover else None},
+        "caption_timing": "word-aligned-from-local-asr; human review required" if transcript_file else ("estimated-proportional; human synchronization review required" if voiceover else "estimated-from-reading-rate; no narration audio supplied"),
+        "transcript_alignment_coverage": round(alignment_coverage, 3) if alignment_coverage is not None else None,
         "publication_status": "internal-review-only",
         "publish_authorized": False,
     }
@@ -283,10 +375,9 @@ npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
 npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
 
 ## Narração
-Para incluir uma gravação local, gere novamente o projeto com --voiceover caminho/para/narracao.wav.
-O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente ao texto. Isso é apenas uma estimativa inicial: sincronização, pausas, pronúncia e cortes precisam de revisão humana.
+Por padrão, o runner gera narração local com o comando nativo `hyperframes tts` (Kokoro-82M), voz brasileira feminina `pf_dora`, sem API nem envio de áudio. Em seguida, `hyperframes transcribe` usa Whisper local em português para produzir palavras com marcação temporal; o adaptador alinha as falas do roteiro às palavras reconhecidas e cria captions.srt e transições de cena. Os modelos são baixados uma vez e armazenados no cache local. A primeira execução exige internet e espaço em disco.
 
-Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
+Também é possível fornecer uma gravação local como segundo argumento do runner. A transcrição e o alinhamento continuam automáticos. O alinhamento é interrompido se a correspondência com o roteiro ficar abaixo de 80%, evitando renderizar legendas evidentemente dessincronizadas. Pronúncia, entonação, pausas e sincronização continuam sujeitos à revisão humana. Use HYPERFRAMES_NO_TELEMETRY=1 para desativar telemetria.
 
 ## Tipografia
 Inter 400/700 é fornecida pelo runtime HyperFrames. GSAP 3.14.2 é carregado uma única vez pelo CDN fixado, requisito do lint oficial. Não há dependência externa para fontes.
@@ -311,10 +402,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=Path("artifacts/hyperframes/short-001"))
-    parser.add_argument("--voiceover", type=Path, help="Arquivo local de narração; não é gerado pelo script.")
+    parser.add_argument("--voiceover", type=Path, help="Arquivo local de narração.")
+    parser.add_argument("--transcript-file", type=Path, help="JSON normalizado de palavras/tempos produzido por hyperframes transcribe.")
     args = parser.parse_args()
     spoken, visual = parse_short(args.source.read_text(encoding="utf-8"))
-    metadata = render_project(spoken, visual, args.output, args.voiceover)
+    metadata = render_project(spoken, visual, args.output, args.voiceover, args.transcript_file)
     print(json.dumps({"output": str(args.output), **metadata}, ensure_ascii=False, indent=2))
 
 
