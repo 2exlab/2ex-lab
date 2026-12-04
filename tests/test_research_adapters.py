@@ -1,9 +1,10 @@
 """Offline tests for metadata-only PubMed and Europe PMC adapters."""
+import io
 import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
-from scripts.research_adapters import discover_europe_pmc, discover_pubmed
+from scripts.research_adapters import _RESPONSE_CACHE, _get_json, discover_europe_pmc, discover_pubmed
 from scripts.research_records import contains_protected_content, deduplicate_records
 
 
@@ -12,6 +13,16 @@ TOPIC = {
     "label": "Dupla excepcionalidade (2e)",
     "query": "twice exceptional 2e gifted",
 }
+
+
+class HttpCacheTests(unittest.TestCase):
+    @patch("scripts.research_adapters.urllib.request.urlopen")
+    def test_successful_json_response_is_cached_per_url(self, urlopen):
+        _RESPONSE_CACHE.clear()
+        urlopen.return_value = io.BytesIO(b'{"count": 1}')
+        self.assertEqual(_get_json("https://example.org/metadata"), {"count": 1})
+        self.assertEqual(_get_json("https://example.org/metadata"), {"count": 1})
+        urlopen.assert_called_once()
 
 
 class PubMedAdapterTests(unittest.TestCase):
