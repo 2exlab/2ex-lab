@@ -1,0 +1,22 @@
+name: Temporary live scientific provider smoke test
+
+on:
+  push:
+    branches:
+      - feat/pubmed-europepmc-adapters-ci
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run one small metadata-only query per provider
+        run: python scripts/smoke_scientific_providers.py
