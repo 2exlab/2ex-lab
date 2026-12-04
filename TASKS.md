@@ -165,10 +165,10 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Adicionar testes offline para extração, alinhamento entre falas e telas, tokens do Brand Kit v2, dimensões, SRT, escape de HTML e portão de publicação.
 - [x] Documentar fluxo local, requisitos, comandos e limites em docs/hyperframes-integration.md.
 - [x] Criar workflow .github/workflows/hyperframes-validation.yml: usa CLI 0.10.15, Node 22.23.4, FFmpeg e Chrome fixado; desativa telemetria, executa lint/check/snapshot/render em runner efêmero e apaga o MP4 sem publicar artefato.
-- [x] Confirmar HyperFrames validation #30: doctor, lint, check de layout/contraste/safe areas/transições, snapshots e render concluídos. MP4 silencioso de 53,2 s, 1080×1920, verificado e removido do runner; nenhum artefato publicado.
+- [x] Confirmar HyperFrames validation #30: doctor, check integrado (inclui lint, layout/contraste/safe areas/transições), snapshots e render concluídos. MP4 silencioso de 53,2 s, 1080×1920, verificado e removido do runner; nenhum artefato publicado.
 - [x] Criar scripts/render_hyperframes_short.sh para executar geração, dependências, lint/check, snapshots e render em um único comando local, mantendo o MP4 apenas na pasta ignorada pelo Git; CI executa o mesmo runner em pasta temporária e apaga o projeto após validar o MP4.
 - [x] Corrigir o teste de versão mínima do Python e a verificação de FFmpeg sob pipefail; as correções aguardam validação no próximo ciclo de CI.
-- [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática reportou avisos de tipografia abaixo do piso genérico de 28 px e pausas estáticas intencionais, que precisam de avaliação humana sem contrariar silenciosamente as escalas do Brand Kit v2.
+- [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática reportou avisos de tipografia abaixo do piso genérico de 28 px e pausas estáticas intencionais; o template foi ajustado para 28 px e data-hold, que precisam de avaliação humana sem contrariar silenciosamente as escalas do Brand Kit v2.
 - [ ] Validar o mesmo runner local em um computador do fundador; CI verifica a execução equivalente em runner efêmero e apaga o MP4 ao final.
 - [x] Confirmar Build site #416, #418 e #432: 43 testes offline, Astro diagnostics, build e links internos aprovados.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
