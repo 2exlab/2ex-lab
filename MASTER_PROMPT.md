@@ -485,7 +485,7 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 
 ## 19. DIREÇÃO DE ARTE AUDIOVISUAL
 
-A direção de arte do 2ex-lab é normativa para todos os vídeos e imagens derivados. Siga a seção 13 de docs/audiovisual-editorial.md e o guia específico do episódio. Preserve a paleta azul-marinho profundo, azul-petróleo e âmbar, a linguagem editorial científica minimalista e a continuidade da imagem-mestra fornecida pelo fundador. Não invente detalhes técnicos da referência (HEX, traços, geometria, textura ou fonte) sem inspeção do arquivo original. Cada cena deve usar a mesma gramática visual; evitar B-roll genérico e clichês visuais sobre neurodivergência.
+A direção de arte do 2ex-lab é normativa para todos os vídeos e imagens derivados. Siga a seção 13 de docs/audiovisual-editorial.md e o guia específico do episódio. Aplique o Brand Kit v2 como referência cromática e tipográfica normativa, conforme docs/brand-guidelines.md e D-018. Preserve a linguagem editorial científica minimalista e apenas os elementos não cromáticos da imagem-mestra que sejam verificáveis e compatíveis com o kit. Não invente detalhes técnicos da referência (HEX, traços, geometria, textura ou fonte) sem inspeção do arquivo original. Cada cena deve usar a mesma gramática visual; evitar B-roll genérico e clichês visuais sobre neurodivergência.
 
 # 18. DIRETRIZES VIGENTES — AUDIOVISUAL, NOTEBOOKLM, SEO E GEO (2026-12-04)
 
@@ -500,3 +500,12 @@ A estratégia deve priorizar palavras-chave de cauda longa com demanda comprovad
 
 ## 18.4 Contexto humano e operacional
 O fundador é empreendedor individual com responsabilidades familiares prioritárias, tempo fragmentado/assíncrono e orçamento financeiro zero. Reduzir carga cognitiva, evitar tarefas manuais desnecessárias, não exigir acompanhamento síncrono e preservar decisões já aprovadas. A revisão humana e a autorização explícita continuam obrigatórias para publicação. Sem Vercel e sem ferramentas pagas.
+
+
+## 20. BRAND KIT V2 — IDENTIDADE VISUAL NORMATIVA
+
+O Brand Kit v2 medido a partir do site em 2026-12-04 é a fonte normativa para a identidade audiovisual do 2ex-lab. Antes de compor imagens, cenas, thumbnails ou Shorts, consulte docs/brand-guidelines.md. Não use a paleta azul-marinho/azul-petróleo/âmbar anteriormente registrada: ela foi substituída pela D-018.
+
+Tokens normativos: brand-accent #1B5E41, brand-light #EFCD92, canvas #FFFFFF, ink #1D2321, surface #F6F7F5, ink-muted #555F59 e accent #075C3B. Tipografia audiovisual: Inter 700 para títulos e Inter 400 para leitura, respeitando os nove estilos e escalas relativas do kit. Aplicar os quatro valores de espaçamento, os quatro componentes medidos e o logo original logo-dark.png conforme o guia. Não inventar interpretações para canvas-0 · ink #111111; não presumir áudio ou screenshots, pois o kit registra zero desses ativos.
+
+D-015 continua definindo Shorts como formato principal e HyperFrames como centro de composição. A atualização documental não altera o CSS do site, não publica conteúdo e não autoriza upload/agendamento.
