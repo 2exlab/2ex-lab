@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.build_hyperframes_short import parse_short, render_project
+from scripts.build_hyperframes_short import _transcript_timings, parse_short, render_project
 
 SOURCE = Path(__file__).parent.parent / "docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md"
 
@@ -62,6 +62,42 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertEqual(metadata["publication_status"], "internal-review-only")
             self.assertFalse(metadata["publish_authorized"])
             self.assertFalse(metadata["voiceover"]["included"])
+            self.assertEqual((output / "narration.txt").read_text(encoding="utf-8"), "\\n\\n".join(self.spoken) + "\\n")
+
+
+    def test_aligns_scene_boundaries_to_local_word_timestamps(self):
+        with tempfile.TemporaryDirectory() as temp:
+            transcript = Path(temp) / "transcript.json"
+            transcript.write_text(
+                """[
+                  {"text":"Olá","start":0.2,"end":0.5},
+                  {"text":"mundo","start":0.55,"end":0.9},
+                  {"text":"Como","start":1.2,"end":1.4},
+                  {"text":"você","start":1.42,"end":1.7},
+                  {"text":"está","start":1.75,"end":2.0}
+                ]""",
+                encoding="utf-8",
+            )
+            timings, coverage = _transcript_timings(
+                ["Olá, mundo.", "Como você está?"], transcript, 2.4
+            )
+            self.assertEqual(coverage, 1.0)
+            self.assertEqual(timings[0][0], 0.0)
+            self.assertAlmostEqual(timings[0][1], 1.05)
+            self.assertAlmostEqual(timings[1][0], 1.05)
+            self.assertAlmostEqual(sum(duration for _, duration in timings), 2.4)
+
+    def test_rejects_transcript_with_insufficient_script_match(self):
+        with tempfile.TemporaryDirectory() as temp:
+            transcript = Path(temp) / "transcript.json"
+            transcript.write_text(
+                """[{"text":"palavras","start":0.1,"end":0.4}]""",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "insuficiente"):
+                _transcript_timings(
+                    ["Uma frase longa que não corresponde."], transcript, 3.0
+                )
 
     def test_html_escapes_source_text(self):
         with tempfile.TemporaryDirectory() as temp:
