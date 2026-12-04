@@ -170,7 +170,7 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Corrigir o teste de versão mínima do Python e a verificação de FFmpeg sob pipefail; as correções aguardam validação no próximo ciclo de CI.
 - [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática reportou avisos de tipografia abaixo do piso genérico de 28 px e pausas estáticas intencionais; o template foi ajustado para 28 px, data-hold e margens seguras (15% laterais, 26% inferior), que precisam de avaliação humana sem contrariar silenciosamente as escalas do Brand Kit v2.
 - [ ] Validar o mesmo runner local em um computador do fundador; CI verifica a execução equivalente em runner efêmero e apaga o MP4 ao final.
-- [x] Confirmar Build site #416, #418, #432 e #442: 43 testes offline, Astro diagnostics, build e links internos aprovados.
+- [x] Confirmar Build site #416, #418, #432, #442 e #448: 43 testes offline, Astro diagnostics, build e links internos aprovados.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
 - [ ] Incorporar narração gravada ou aprovar uma solução gratuita específica; não sintetizar voz nem chamar APIs automaticamente.
 - [ ] Revisar sincronização real de narração/legendas, legibilidade, safe areas e duração; obter aprovação específica do fundador antes de publicar.
