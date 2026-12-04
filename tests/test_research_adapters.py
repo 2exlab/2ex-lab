@@ -4,7 +4,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 from scripts.research_adapters import discover_europe_pmc, discover_pubmed
-from scripts.research_records import contains_protected_content
+from scripts.research_records import contains_protected_content, deduplicate_records
 
 
 TOPIC = {
@@ -56,6 +56,13 @@ class PubMedAdapterTests(unittest.TestCase):
         summary_params = parse_qs(urlparse(get_json.call_args_list[1].args[0]).query)
         self.assertEqual(summary_params["version"], ["2.0"])
         self.assertEqual(summary_params["id"], ["12345"])
+
+    @patch("scripts.research_adapters.time.sleep")
+    @patch("scripts.research_adapters._get_json")
+    def test_provider_error_is_visible_to_caller(self, get_json, _sleep):
+        get_json.side_effect = RuntimeError("NCBI unavailable")
+        with self.assertRaisesRegex(RuntimeError, "NCBI unavailable"):
+            discover_pubmed(TOPIC, "2025-01-01", "2025-12-31", 15)
 
     @patch("scripts.research_adapters.time.sleep")
     @patch("scripts.research_adapters._get_json")
@@ -114,6 +121,35 @@ class EuropePmcAdapterTests(unittest.TestCase):
         get_json.side_effect = RuntimeError("provider unavailable")
         with self.assertRaisesRegex(RuntimeError, "provider unavailable"):
             discover_europe_pmc(TOPIC, "2025-01-01", "2025-12-31", 15)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+class CrossProviderDeduplicationTests(unittest.TestCase):
+    def test_pubmed_and_europe_pmc_records_merge_by_shared_identifiers(self):
+        records = deduplicate_records([
+            {
+                "pmid": "12345",
+                "doi": "10.1234/example",
+                "title": "A metadata-only study",
+                "authors": ["Ana Silva"],
+                "source_database": "PubMed",
+                "source_databases": ["PubMed"],
+            },
+            {
+                "pmid": "PMID:12345",
+                "pmcid": "PMC9876",
+                "doi": "https://doi.org/10.1234/EXAMPLE",
+                "title": "A metadata-only study",
+                "authors": ["Ana Silva", "Bruno Souza"],
+                "source_database": "Europe PMC",
+                "source_databases": ["Europe PMC"],
+            },
+        ])
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["pmcid"], "PMC9876")
+        self.assertEqual(records[0]["source_databases"], ["Europe PMC", "PubMed"])
 
 
 if __name__ == "__main__":
