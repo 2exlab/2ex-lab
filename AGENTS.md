@@ -73,3 +73,12 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 ## Direção de arte audiovisual
 
 Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thumbnail e material derivado. A imagem-mestra fornecida pelo fundador é a referência de continuidade. Manter azul-marinho profundo, azul-petróleo e âmbar, estética editorial científica minimalista, legibilidade móvel e consistência de contornos, formas e textura. Não inventar HEX ou atributos da imagem que não tenham sido extraídos do arquivo original. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
+
+## Diretrizes vigentes adicionadas em 2026-12-04
+
+- Shorts são o formato audiovisual principal; documentários completos são complementares. HyperFrames é o centro de composição audiovisual.
+- Padrão de Shorts: fundo bege claro monocromático, tipografia hierárquica, narração e legendas sincronizadas de alta qualidade; minimalismo e legibilidade móvel prevalecem. Não adicionar complexidade visual decorativa.
+- A diretriz acima vale para Shorts e não substitui automaticamente a direção de arte específica dos documentários (D-013).
+- NotebookLM está pausado. Não executar sincronização, importação, autenticação ou Video Overview; preservar a implementação já existente como histórico até nova decisão.
+- SEO/GEO: priorizar cauda longa com demanda comprovada, intenção e dificuldade orgânica avaliadas na SERP. Competition de Ads não é concorrência orgânica. Não inventar métricas. Seguir docs/seo-geo-strategy.md.
+- Preservar o contexto do fundador: empreendedor individual, responsabilidades familiares prioritárias, tempo assíncrono e fragmentado, investimento financeiro zero. Reduzir fricção e não delegar tarefas técnicas evitáveis.
