@@ -20,3 +20,6 @@ pnpm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Local HyperFrames render projects (never publish from the repository)
+artifacts/hyperframes/
