@@ -1,5 +1,28 @@
 # TASKS — Quadro operacional do 2ex-lab
 
+
+## Prioridades vigentes — atualização 2026-12-04
+
+### P0 — Estratégia de descoberta SEO/GEO
+- [x] Configurar o contexto compartilhado do projeto 2ex-lab no OpenSEO (posicionamento, objetivo, linguagem e restrições).
+- [x] Executar pesquisa inicial de palavras-chave no Brasil/português para dupla excepcionalidade, autismo + altas habilidades e TDAH + altas habilidades.
+- [x] Consultar Search Console: propriedade conectada; não foram retornadas consultas no intervalo 2026-09-01 a 2026-12-01.
+- [x] Inspecionar SERPs móveis para cinco consultas prioritárias e registrar oportunidades/limitações em docs/seo-geo-strategy.md.
+- [ ] Expandir pesquisa para perguntas específicas e subtemas; avaliar SERPs e consolidar clusters/páginas de destino antes de produzir novos conteúdos.
+- [ ] Integrar SEO/GEO aos briefs de artigos, Shorts, títulos, descrições, legendas, transcrições e links entre site/YouTube.
+- [ ] Reavaliar Search Console após acumular impressões; não salvar listas de keywords sem confirmação do fundador.
+
+### P0 — Fluxo audiovisual HyperFrames
+- [x] Registrar HyperFrames como centro de produção audiovisual e Shorts como formato principal.
+- [x] Registrar linguagem minimalista de Shorts: fundo bege claro monocromático, tipografia, narração e legendas de alta qualidade.
+- [ ] Formalizar template reutilizável no HyperFrames a partir do Short já produzido pelo fundador; validar renderização, proporção vertical, safe areas, legendas e exportação.
+- [ ] Preparar o primeiro pacote de roteiro/produção para HyperFrames, mantendo D-014 e a revisão humana.
+- [ ] Validar a primeira peça final com o fundador; não publicar/agendar sem autorização explícita.
+
+### P1 — NotebookLM (PAUSADO — D-016)
+- [ ] Não executar autenticação, sincronização, importação de fontes ou geração de Video Overview até nova decisão do fundador. Preservar código e documentação existentes como histórico.
+
+
 **Regra:** status deve refletir evidência atual. Não marcar como concluído apenas porque foi discutido ou planejado.
 
 ## Próximas ações
