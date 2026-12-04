@@ -215,6 +215,7 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 (function () {{
   const tl = gsap.timeline({{ paused: true }});
   {chr(10).join(timeline_entries)}
+  window.__timelines = window.__timelines || {};
   window.__timelines["short-001"] = tl;
   tl.seek(0);
 }})();
