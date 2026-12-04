@@ -37,6 +37,8 @@ class HyperFramesShortTests(unittest.TestCase):
             srt = (output / "captions.srt").read_text(encoding="utf-8")
             self.assertIn('id="short-001" data-composition-id="short-001"', html)
             self.assertIn('data-width="1080" data-height="1920"', html)
+            self.assertIn("#EFCD92", html)
+            self.assertIn("#1D2321", html)
             self.assertEqual(html.count('class="clip"'), 9)
             self.assertEqual(html.count('data-composition-src="compositions/scene-'), 9)
             self.assertIn("gsap@3.14.2", html)
