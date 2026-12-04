@@ -3,12 +3,12 @@
 - CI de contrato científico aprovado (14 testes em Python 3.12) e build do site aprovado no PR #46.
 - Normalização, deduplicação conservadora, remoção preventiva de conteúdo protegido e preservação de decisões editoriais passam a fazer parte da base principal.
 
-## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC implementados, ativação protegida
+## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC validados e ativados
 - Implementados adaptadores PubMed (ESearch + ESummary, sem EFetch) e Europe PMC REST em `resultType=lite` (nunca `core`), sem dependências externas.
 - Integração com OpenAlex/Crossref e deduplicação da Fase A; timeout, retry/backoff, cache em memória por URL, lotes limitados, throttling conservador e avisos independentes.
 - Testes offline cobrem respostas simuladas, resultados vazios, falhas, payloads inválidos, cache, retry HTTP, datas e reconciliação de identificadores.
-- Por segurança, `additional_providers_enabled` permanece `false` até uma consulta real pequena por provedor. Criado workflow manual `Scientific provider live smoke test`; ele não persiste registros e imprime apenas identificadores bibliográficos.
-- Nenhuma consulta externa real foi executada neste ambiente, que não dispõe de acesso de rede/DNS de saída. A ativação automática fica bloqueada até o smoke test manual.
+- Smoke test real aprovado em [execução #47245397621](https://github.com/2exlab/2exlab.github.io/actions/runs/47245397621): 2 registros PubMed + 2 Europe PMC; 4 após deduplicação; nenhum abstract/texto integral, nenhuma licença não verificada e zero registros persistidos.
+- Após a validação real, `additional_providers_enabled` foi alterado para `true`. A descoberta agendada passa a consultar os dois provedores, sob limites conservadores e com falha isolada.
 - Nenhuma publicação, dependência, chave, cobrança ou alteração de conteúdo Astro.
 
 ## 2026-12-04 — Fase B: adaptadores PubMed e Europe PMC em implementação isolada
