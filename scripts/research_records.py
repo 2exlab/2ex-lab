@@ -197,7 +197,10 @@ def _merge_records(existing: dict, incoming: dict) -> dict:
 
     for key in ("authors", "topic_ids", "source_databases"):
         values = _as_list(merged.get(key)) + _as_list(incoming.get(key))
-        merged[key] = list(dict.fromkeys(value for value in values if value))
+        if key == "source_databases":
+            merged[key] = sorted({str(value) for value in values if value})
+        else:
+            merged[key] = list(dict.fromkeys(value for value in values if value))
 
     provenance = _as_list(merged.get("provenance")) + _as_list(incoming.get("provenance"))
     seen_provenance = set()
