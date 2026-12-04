@@ -73,7 +73,7 @@ if [[ -z "$VOICEOVER" ]]; then
     --output "$VOICEOVER" --json > "$REPORT_DIR/tts.json"
 else
   if [[ ! -f "$VOICEOVER" ]]; then
-    printf 'Voiceover file not found: %s\\n' "$VOICEOVER" >&2
+    printf 'Voiceover file not found: %s\n' "$VOICEOVER" >&2
     exit 1
   fi
 fi
