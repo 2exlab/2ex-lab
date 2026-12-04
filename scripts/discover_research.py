@@ -183,6 +183,7 @@ def main() -> None:
             if key:
                 by_key[key] = record
 
+    existing_unique_count = len({id(record) for record in by_key.values()})
     added = 0
     openalex_errors = []
     pubmed_errors = []
@@ -324,10 +325,10 @@ def main() -> None:
         "source": "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata",
         "lookback_days": lookback,
         "records_total": len(records),
-        "records_added_this_run": added + len(pubmed_candidates) + len(europe_pmc_candidates),
+        "records_added_this_run": max(0, len(records) - existing_unique_count),
         "records_added_openalex": added,
-        "records_added_pubmed": len(pubmed_candidates),
-        "records_added_europe_pmc": len(europe_pmc_candidates),
+        "records_returned_pubmed": len(pubmed_candidates),
+        "records_returned_europe_pmc": len(europe_pmc_candidates),
         "records_added_crossref": 0,
         "records_enriched_crossref": len(crossref_matched_dois),
         "crossref_unmatched_ignored": crossref_unmatched_ignored,
