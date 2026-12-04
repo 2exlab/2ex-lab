@@ -17,7 +17,7 @@
 - [x] Implementar seleção editorial por DOI exato ou status humano `selected-for-synthesis`, sem seleção parcial quando houver DOI inválido/ausente.
 - [x] Enriquecer dossiês com DOI/PMID/PMCID/OpenAlex, proveniência, links, acesso/licença verificada e conflitos bibliográficos; preservar arquivos já editados e manter leitura, resultados e limitações como tarefas humanas.
 - [x] Implementar gerador de pacote editorial Markdown compartilhado por pauta, com metadados, identificadores, proveniência, links, licenças verificadas, matriz de afirmações rastreáveis e estruturas distintas para artigo e vídeo; sem abstracts/textos integrais de terceiros (PR #50, integrado em 2026-12-04).
-- [ ] Executar a primeira geração de pacote com uma seleção real após o próximo inbox de descoberta e conferir links, proveniência e preservação de conteúdo protegido.
+- [ ] Executar e validar o workflow de geração com uma seleção real; conferir links, proveniência e preservação de conteúdo protegido. **Pré-etapa concluída no PR #53:** backfill bibliográfico manual de um estudo 2e e preparação preliminar de dossiê/pacote/rascunho; ainda falta executar o workflow, ler integralmente a fonte e completar a avaliação crítica.
 - [ ] Validar a importação manual de um pacote real no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
 - [x] Garantir que o mesmo conjunto de dossiês e fontes alimente artigo e vídeo por meio de um pacote Markdown único, sem duplicar a pesquisa.
 - [x] Manter revisão humana e autorização explícita antes de qualquer publicação; o pacote e o workflow não publicam nem agendam conteúdo.
