@@ -168,3 +168,14 @@
 - Endurecidos formatos de entrada para identificadores, autores e tópicos; registrados conflitos entre licenças verificadas.
 - Suíte ampliada para 14 testes offline. GitHub Actions aprovou todos os 14 testes em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit de código testado `d132c36ddb2edc3f36c76af4b5d8cdba3471c4c0`.
 - PR #45 permanece aberto e baseado na branch documental do PR #44. Nenhuma integração à `main`, alteração no site, deploy, consulta externa ou publicação foi realizada. Próxima etapa: integrar PR #44, atualizar a base do PR #45 para `main` e revisar o diff final antes de integrar a Fase A.
+
+
+## 2026-12-04 — Adaptador local HyperFrames para Shorts
+
+- Adicionado scripts/build_hyperframes_short.py: transforma roteiro e tabela de telas do Short 001 em composição HTML HyperFrames 1080×1920, 30 fps, com transições tipográficas discretas, legendas SRT e manifesto de produção.
+- Adicionados testes offline e docs/hyperframes-integration.md; o workflow Build site já executa a descoberta de testes em tests/.
+- A narração é opcional e deve ser fornecida como arquivo local; sem áudio, o resultado é uma prévia visual silenciosa. O script não sintetiza voz, não usa APIs e não copia fontes científicas.
+- A temporização de legendas é estimada e ainda exige sincronização humana. Inter local e renderização real do HyperFrames ainda não foram validados.
+- Saída local em artifacts/hyperframes/ ignorada pelo Git. Sem dependência no Astro, custo, preview público, deploy, upload ou publicação.
+- Implementação preparada na branch docs/hyperframes-shorts-seo-geo-2026-12-04; aguarda CI e validação real do render antes de ser considerada concluída.
+
