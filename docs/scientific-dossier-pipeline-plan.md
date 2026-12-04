@@ -1,7 +1,7 @@
 # Plano técnico — dossiês científicos e pacotes editoriais (D-011)
 
 **Estado:** arquitetura aprovada para implementação incremental após decisão D-014; não autoriza publicação de conteúdo científico.  
-**Baseline verificada:** `main` em `f9bf5814e2f35bf933444cff7bab0bfaaba402bf` (PR #43 integrado; build #314 e deploy #91 aprovados).
+**Baseline verificada:** `main` após integração da arquitetura/D-014 pelo PR #44: `bf7e6ac02475f57deb467639402e87558208a909`.
 
 ## 1. Objetivo
 
@@ -85,10 +85,16 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 
 ## 5. Sequência de implementação sugerida
 
-**Fase A — contrato e testes (primeiro PR de código)**
-- Definir fixture JSON representativa com DOI, PMID, PMCID, múltiplas fontes e campos ausentes.
-- Implementar normalização/deduplicação pura, com testes offline.
-- Garantir preservação de `editorial_status`, notas e dossiês já editados.
+**Fase A — contrato e testes (implementada e validada; integração final por PR baseado diretamente na `main`)**
+- [x] Implementar `scripts/research_records.py` com normalização de DOI, PMID, PMCID e OpenAlex ID.
+- [x] Implementar deduplicação por identificadores; fallback título/ano somente com sobreposição de autores e sem identificadores conflitantes.
+- [x] Remover campos de abstract/texto integral recursivamente antes de normalizar; não inferir licença a partir de flags OA.
+- [x] Preservar estado editorial humano, notas, proveniência e conflitos bibliográficos.
+- [x] Adicionar testes offline em `tests/test_research_records.py` e workflow CI dedicado, sem dependências externas.
+- [x] Obter execução verde do workflow no PR: 14 testes offline aprovados em Python 3.12 na execução [#47243598657](https://github.com/2exlab/2exlab.github.io/actions/runs/47243598657), commit testado `d132c36`.
+- [x] Corrigir as falhas encontradas durante a validação: fixture de teste, escapes das expressões regulares e ordenação determinística das fontes; ampliar cobertura para formatos inesperados, autores/tópicos textuais e licenças não verificadas/conflitantes.
+- [x] Integrar a arquitetura/D-014 do PR #44 à `main` (merge `bf7e6ac`).
+- [ ] Integrar a Fase A por PR isolado baseado diretamente na `main`, evitando dependência de histórico empilhado.
 
 **Fase B — adaptadores PubMed e Europe PMC**
 - Implementar chamadas REST sem dependências Python externas, reutilizando o padrão HTTP existente.
@@ -119,7 +125,7 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - Nenhum registro duplicado por DOI/PMID/PMCID/OpenAlex ID; correspondência por título é conservadora.
 - Nenhuma decisão editorial humana é sobrescrita pela sincronização.
 - Cada campo bibliográfico mantém proveniência ou estado explícito de não verificado.
-- Nenhum abstract/texto integral é copiado até decisão registrada e licença compatível verificada.
+- Nenhum abstract/texto integral é copiado até decisão registrada e licença compatível verificada; o contrato remove esses campos recursivamente.
 - Dossiês e pacotes não entram na coleção de conteúdo público Astro.
 - Build, validações e testes offline passam; consulta externa é pequena e controlada.
 - Revisão humana continua obrigatória; nenhum artigo/vídeo é publicado ou agendado automaticamente.
@@ -143,6 +149,6 @@ Qualquer revisão dessa política exige nova decisão expressa do fundador e an�
 - OpenAlex — API e autenticação: https://help.openalex.org/api/authentication/
 
 ---
-**Próximo portão:** implementar a Fase A (contrato, normalização, deduplicação e testes offline) em branch isolada. A aprovação D-014 não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
+**Próximo portão:** integrar a Fase A por PR limpo baseado na `main`; em seguida, implementar os adaptadores PubMed e Europe PMC (Fase B). A implementação e seus 14 testes offline já passaram no CI; esta conclusão não autoriza ingestão de texto, publicação científica automática ou alteração direta da produção.
 
 **Controle de revisão:** proposta submetida no PR #44; validação automatizada deve considerar a revisão final de todos os arquivos desse PR.
