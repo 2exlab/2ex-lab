@@ -344,3 +344,9 @@
 
 - Build site #472 falhou em um único teste: o assert ainda esperava três textos de 28 px por cena, incluindo a assinatura removida. Os demais 42 testes passaram.
 - O assert foi atualizado para contar apenas eyebrow e legenda (dois elementos). Nova execução do Build site aguarda CI.
+
+
+## 2026-12-04 — Build site após correção de teste
+
+- Build site #475 passou: 43 testes offline, diagnósticos Astro/TypeScript, build Astro e validação de páginas/links internos aprovados.
+- O teste ajustado agora confirma dois textos auxiliares por cena (eyebrow e legenda), sem contar a assinatura removida.
