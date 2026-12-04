@@ -108,3 +108,17 @@ https://2exlab.github.io/pesquisas/dupla-excepcionalidade-identificacao-e-mascar
 ## 8. Fontes e limites
 
 Este roteiro é uma adaptação original da página publicada “Dupla excepcionalidade: conceitos, perfis e mascaramento cognitivo”, que referencia quatro trabalhos científicos. A página informa que três fontes foram sintetizadas a partir dos resumos públicos, enquanto o texto integral disponível foi consultado para Kranz, Serry e Snow (2024). Portanto, o Short não acrescenta detalhes metodológicos ou números não presentes na síntese. A D-014 continua vigente: não copiar abstracts nem textos integrais de terceiros.
+
+
+### Matriz de rastreabilidade para revisão humana
+
+| Afirmação do roteiro | Fonte relacionada | Alcance e limite |
+|---|---|---|
+| Coexistência de altas habilidades/talentos e deficiência | Maki et al. (2026), [DOI](https://doi.org/10.1177/01623532261459140); Ozturk & Tan (2026), [DOI](https://doi.org/10.1177/1932202X251387416) | As revisões trabalham com a definição de 2e envolvendo giftedness e disabilities; a expressão mais ampla “ou condição” precisa ser conferida contra a definição adotada pela página editorial. |
+| Uma dimensão pode mascarar a outra | Maki et al. (2026), [DOI](https://doi.org/10.1177/01623532261459140); Atmaca & Baloğlu (2022), [DOI](https://doi.org/10.1177/00169862221110875) | Maki revisa o efeito de mascaramento em estudos de identificação; Atmaca e Baloğlu discutem como o QI pode mascarar forças ou dificuldades. Não generalizar para todos os perfis 2e. |
+| Uma habilidade pode compensar parcialmente uma dificuldade | Nenhuma das sínteses públicas citadas demonstra diretamente esta formulação | É uma interpretação editorial plausível, mas não deve ser apresentada como resultado direto desses estudos. Manter “pode” e verificar a frase na síntese publicada e nas fontes antes da aprovação; se necessário, reformular para “uma dimensão pode tornar a outra menos visível”. |
+| Uma dificuldade pode esconder parte do potencial | Atmaca & Baloğlu (2022), [DOI](https://doi.org/10.1177/00169862221110875); Kranz, Serry & Snow (2024), [DOI](https://doi.org/10.1002/dys.1763) | Atmaca e Baloğlu discutem mascaramento de forças/dificuldades em escores de QI; Kranz et al. tratam especificamente de dificuldades de leitura e ortografia que podem ficar mascaradas em crianças gifted e disléxicas. Não estender o caso de dislexia a todos os perfis. |
+| Uma nota ou resultado isolado não conta a história toda | Ozturk & Tan (2026), [DOI](https://doi.org/10.1177/1932202X251387416); Atmaca & Baloğlu (2022), [DOI](https://doi.org/10.1177/00169862221110875) | Ozturk e Tan concluem que nenhum critério isolado deve definir a identificação; Atmaca e Baloğlu alertam que um único escore de QI pode ser enganoso. |
+| 2e não é um diagnóstico único | Exige conferência terminológica na síntese editorial e nas fontes | A formulação é uma ressalva editorial; confirmar se “não é um diagnóstico único” é a expressão mais clara e rigorosa antes da gravação. |
+
+Esta matriz resume evidência e limites a partir das informações públicas das fontes; não reproduz abstracts nem textos de terceiros. A revisão final deve consultar o dossiê editorial e registrar a versão aprovada do roteiro.
