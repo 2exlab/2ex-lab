@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-04T02:06:13+00:00",
-  "source": "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata",
+  "source": "OpenAlex discovery, Crossref enrichment, PubMed and Europe PMC metadata; one manually curated editorial backfill from publisher and PubMed metadata",
   "lookback_days": 30,
-  "records_total": 229,
+  "records_total": 230,
   "records_added_this_run": 229,
   "records_added_openalex": 142,
   "records_returned_pubmed": 54,
@@ -11474,6 +11474,88 @@
         "license_url": null,
         "license_verified": null
       }
+    },
+    {
+      "doi": "10.1002/dys.70050",
+      "pmid": "42878111",
+      "pmcid": "PMC13670182",
+      "title": "Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC). A Comparison of Three Groups: Twice-Exceptional (TE) Children, GC Without SLD and Non-GC With SLD",
+      "publication_date": "2026-10-15",
+      "publication_date_note": "First published online by Wiley on 2026-10-15; PubMed indexes the issue publication as 2026 Nov. Preserve both dates; do not treat them as a contradiction.",
+      "type": [
+        "Journal Article",
+        "Comparative Study"
+      ],
+      "authors": [
+        "Laurent Lesecq",
+        "Laurent Querne",
+        "Julie Gornes",
+        "Laura Buffo",
+        "Louise Corbel",
+        "Loïse Perrais",
+        "Maëlys Kartner",
+        "Anne Gaelle Le Moing",
+        "Beatrice Bourdin",
+        "Patrick Berquin"
+      ],
+      "venue": "Dyslexia, Volume 32, Issue 4, article e70050",
+      "landing_page_url": "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050",
+      "doi_url": "https://doi.org/10.1002/dys.70050",
+      "is_open_access": true,
+      "cited_by_count": null,
+      "is_retracted": false,
+      "topic_id": "dupla-excepcionalidade-2e",
+      "topic_label": "Dupla excepcionalidade (2e)",
+      "topic_ids": [
+        "dupla-excepcionalidade-2e",
+        "altas-habilidades-superdotacao",
+        "dislexia-e-aprendizagem",
+        "identificacao-avaliacao-e-diagnostico"
+      ],
+      "discovered_at": "2026-12-03T23:59:00-03:00",
+      "editorial_status": "selected-for-synthesis",
+      "source_database": "PubMed",
+      "source_databases": [
+        "PubMed",
+        "Wiley Online Library"
+      ],
+      "identifiers": {
+        "doi": "10.1002/dys.70050",
+        "pmid": "42878111",
+        "pmcid": "PMC13670182"
+      },
+      "schema_version": 1,
+      "provenance": [
+        {
+          "source": "Wiley Online Library (publisher record)",
+          "query": "DOI 10.1002/dys.70050",
+          "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/dys.70050",
+          "retrieved_at": "2026-12-03T23:59:00-03:00"
+        },
+        {
+          "source": "PubMed",
+          "query": "PMID 42878111",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42878111/",
+          "retrieved_at": "2026-12-03T23:59:00-03:00"
+        }
+      ],
+      "access": {
+        "is_open_access": true,
+        "license": null,
+        "license_url": null,
+        "license_verified": null
+      },
+      "metadata_conflicts": [
+        {
+          "field": "publication_date",
+          "values": [
+            "2026-10-15 (Wiley first published online)",
+            "2026-11 (PubMed issue publication date)"
+          ],
+          "note": "Different publication-date conventions; retain both with explicit labels."
+        }
+      ],
+      "editorial_note": "Manual editorial backfill because this directly relevant 2e study fell outside the 30-day discovery window. Metadata only. No abstract or full text stored. Selection authorizes internal dossier preparation only, not scientific endorsement or publication."
     }
   ]
 }
