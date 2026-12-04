@@ -114,3 +114,27 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Consequências técnicas:** campos de abstracts e full text não serão persistidos nem enviados a geradores; flags OA são apenas indicadores de acesso, não licença. Testes devem garantir ausência de conteúdo textual protegido no armazenamento e nos artefatos gerados.
 - **Revisão:** qualquer mudança exige nova decisão explícita do fundador e análise de direitos por fonte/conteúdo.
 - **Referência:** PR #44 e `docs/scientific-dossier-pipeline-plan.md`.
+
+
+### D-015 — HyperFrames e linguagem minimalista para Shorts
+- **Data:** 2026-12-04.
+- **Estado:** aprovada expressamente pelo fundador.
+- **Decisão:** Shorts passam a ser o formato audiovisual principal do canal 2ex-lab; documentários completos permanecem como formato complementar. HyperFrames é o centro de composição e produção audiovisual, com adoção do fluxo já testado pelo fundador no Claude.
+- **Linguagem padrão dos Shorts:** fundo bege claro monocromático, textos com hierarquia tipográfica, narração e legendas sincronizadas de alta qualidade. Priorizar clareza, ritmo de leitura, contraste, legibilidade móvel e transições discretas. Não adicionar imagens, B-roll, animações ou complexidade visual sem benefício explicativo claro.
+- **Escopo:** esta decisão define o padrão de Shorts; não apaga nem substitui a direção de arte documental D-013. Documentários podem usar linguagem visual mais elaborada quando a narrativa justificar.
+- **Restrições:** investimento financeiro zero; sem Vercel; NotebookLM pausado; revisão humana e autorização explícita antes de publicar/agendar. O resultado HyperFrames foi descrito pelo fundador, mas não foi inspecionado diretamente nesta sessão; os detalhes visuais registrados acima são os relatados pelo fundador.
+- **Referência:** docs/audiovisual-editorial.md, seção 14.
+
+### D-016 — NotebookLM pausado
+- **Data:** 2026-12-04.
+- **Estado:** vigente até nova decisão expressa.
+- **Decisão:** interromper por enquanto o uso do NotebookLM na esteira audiovisual. Não incluir importação, sincronização, autenticação ou geração de Video Overview como etapa operacional ativa. A integração técnica já existente permanece documentada como histórico e não deve ser removida nem executada sem nova decisão.
+- **Justificativa:** reduzir fricção e concentrar a produção no fluxo que já entregou resultado satisfatório com HyperFrames.
+
+### D-017 — SEO e GEO orientados por oportunidades de cauda longa
+- **Data:** 2026-12-04.
+- **Estado:** aprovada como diretriz de estratégia e pesquisa.
+- **Decisão:** priorizar consultas específicas de cauda longa que combinem demanda mensurável, intenção alinhada ao escopo 2ex-lab e dificuldade orgânica/concorrência plausivelmente baixa após análise de SERP. Não perseguir volume isolado nem confundir competição de anúncios com concorrência orgânica.
+- **Método:** combinar métricas de palavras-chave, Search Console, análise de SERP, clusters temáticos, intenção, autoridade temática e qualidade científica. Métricas ausentes permanecem “não disponível”; volumes de variantes agrupadas não devem ser somados.
+- **GEO:** estruturar páginas e materiais para respostas de mecanismos generativos com definições claras, respostas diretas, entidades e terminologia consistentes, autoria/editoria identificável, datas, fontes primárias rastreáveis, limitações, FAQs genuínas, links internos e dados estruturados apropriados. GEO não substitui SEO nem justifica conteúdo superficial ou repetitivo.
+- **Referência:** docs/seo-geo-strategy.md.
