@@ -171,13 +171,13 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
         scene_html = f'''<template>
 <style>
   #root {{ position: absolute; inset: 0; background: var(--brand-light); }}
-  .scene {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 15%; background: var(--brand-light); color: var(--ink); }}
+  .scene {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 20% 18%; background: var(--brand-light); color: var(--ink); }}
   .copy {{ width: 100%; text-align: left; }}
   .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 28px; line-height: 1.6; font-weight: 700; letter-spacing: .08em; }}
   .eyebrow span {{ padding: 0 10px; }}
-  h1 {{ margin: 0; max-width: 100%; font-size: 86px; line-height: 1; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
+  h1 {{ margin: 0; max-width: 100%; font-size: 72px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
   .caption {{ margin: 70px 0 0; max-width: 100%; color: var(--ink); font-size: 28px; line-height: 1.75; font-weight: 400; }}
-  .signature {{ position: absolute; left: 15%; right: 15%; bottom: 26%; margin: 0; color: var(--brand-accent); font-size: 28px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
+  .signature {{ position: absolute; left: 20%; right: 20%; bottom: 34%; margin: 0; color: var(--brand-accent); font-size: 28px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
 </style>
 <div id="root" data-composition-id="{scene_id}" data-width="1080" data-height="1920">
   <section class="scene" data-hold>
