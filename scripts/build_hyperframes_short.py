@@ -238,28 +238,33 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
 Projeto local gerado do roteiro Markdown do repositório. Não publica nem envia arquivos.
 
 ## Requisitos
-- Node.js 22+
+- Node.js >=22.19.0 (o padrão do repositório é 22.23.4)
 - FFmpeg (inclui ffprobe se fornecer narração)
-- HyperFrames CLI, executado via npx sem instalar dependências no site Astro
+- HyperFrames CLI 0.10.15, executada via npx sem instalar dependências no site Astro
 
 ## Abrir e validar
-npx hyperframes doctor
-npx hyperframes preview
-npx hyperframes lint
-npx hyperframes check
-npx hyperframes snapshot --at 0,3,8
+export HYPERFRAMES_NO_TELEMETRY=1
+npx --yes hyperframes@0.10.15 browser ensure
+npx --yes hyperframes@0.10.15 doctor --json
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --json
+npx --yes hyperframes@0.10.15 snapshot --at 0,3,8
 
 ## Renderizar um vídeo de revisão
-npx hyperframes render --quality draft --output renders/short-001-review.mp4
+npx --yes hyperframes@0.10.15 render --quality draft --output renders/short-001-review.mp4
 
 ## Narração
 Para incluir uma gravação local, gere novamente o projeto com --voiceover caminho/para/narracao.wav.
 O gerador mede a duração com ffprobe e distribui as legendas proporcionalmente ao texto. Isso é apenas uma estimativa inicial: sincronização, pausas, pronúncia e cortes precisam de revisão humana.
 
-Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs.
+Sem arquivo de voz, o projeto é uma prévia visual silenciosa. Não sintetiza voz nem chama APIs. A CLI pode enviar telemetria de uso; use HYPERFRAMES_NO_TELEMETRY=1 para desativá-la.
 
 ## Tipografia
 O CSS usa Inter com fallback local. Para render determinístico em máquinas sem Inter instalado, disponibilize os arquivos Inter 400/700 localmente e acrescente @font-face apontando para assets/fonts/; preserve a licença SIL Open Font License.
+
+## Validação automatizada
+
+O workflow .github/workflows/hyperframes-validation.yml executa browser ensure, doctor, lint, check, snapshot e render em runner efêmero. O MP4 é validado e apagado ao final; nenhum artefato é enviado ou disponibilizado como preview público. A telemetria fica desativada por HYPERFRAMES_NO_TELEMETRY=1.
 
 ## Salvaguardas
 - Fonte editorial: {DEFAULT_SOURCE.name}.
