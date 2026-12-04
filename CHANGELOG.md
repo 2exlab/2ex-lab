@@ -241,3 +241,12 @@
 - O MP4 foi apagado no runner efêmero após a verificação. Nenhum vídeo ou screenshot foi enviado como artefato, preview ou publicação.
 - Build site #416 passou com 43 testes, Astro diagnostics, build e checagem de páginas/links.
 - Pendência restante: inspeção humana dos frames/vídeo em tela móvel, seguida de inclusão de narração real e sincronização fina das legendas. A validação automatizada não equivale a aprovação editorial.
+
+
+## 2026-12-04 — Execução local em um comando
+
+- Criado scripts/render_hyperframes_short.sh: verifica pré-requisitos, gera o projeto, instala/usa CLI e navegador fixados, executa doctor/lint/check/snapshot/render e valida MP4 1080×1920.
+- Aceita narração local opcional como segundo argumento; não sintetiza voz.
+- O MP4 permanece somente em artifacts/hyperframes/short-001/renders/, diretório ignorado pelo Git. Nenhum upload, share, preview público, deploy ou publicação.
+- Telemetria HyperFrames é desativada; CLI 0.10.15 e GSAP 3.14.2 permanecem fixados.
+- A sintaxe Bash é verificada no workflow HyperFrames validation.
