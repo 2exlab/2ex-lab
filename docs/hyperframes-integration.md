@@ -30,7 +30,7 @@ O runner usa por padrão:
 - **Velocidade inicial:** 0,95; ajuste técnico reversível por `HYPERFRAMES_TTS_SPEED`.
 - **ASR/alinhamento:** `hyperframes transcribe`, Whisper `tiny`, idioma `pt`, execução local.
 - **Privacidade:** não usa API, chave, conta ou upload; os modelos e o áudio ficam no computador/runner em que o comando é executado.
-- **Cache:** os modelos ficam no cache local do HyperFrames. A primeira execução exige internet e espaço em disco. Kokoro-82M baixa um modelo de aproximadamente 326 MB e um pacote de vozes de aproximadamente 28 MB; Whisper tiny baixa aproximadamente 78 MB. O runtime Python `kokoro-onnx` e `soundfile` é instalado em um ambiente virtual dentro da pasta de saída, sem alterar o Python do sistema nem as dependências do site Astro.
+- **Cache:** os modelos ficam no cache local do HyperFrames. A primeira execução exige internet e espaço em disco. Kokoro-82M baixa um modelo de aproximadamente 326 MB e um pacote de vozes de aproximadamente 28 MB; Whisper tiny baixa aproximadamente 78 MB. O runtime Python `kokoro-onnx` e `soundfile` é instalado em um ambiente virtual dentro da pasta de saída, sem alterar o Python do sistema nem as dependências do site Astro. O runner verifica se a biblioteca confirmou a aplicação do fonemizador pt-BR (`langApplied=true`); se não confirmar, interrompe o render para não produzir fala com pronúncia potencialmente incorreta.
 
 A voz `pf_dora` é uma escolha inicial para o teste automatizado, não uma aprovação editorial de qualidade. Não declarar a narração final aprovada sem escuta humana. A opção `HYPERFRAMES_TTS_VOICE` permite substituir a voz em uma execução local, sem alterar o código.
 
