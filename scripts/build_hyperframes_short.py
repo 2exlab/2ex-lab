@@ -257,7 +257,16 @@ Projeto local gerado do roteiro Markdown do repositório. Não publica nem envia
 - FFmpeg (inclui ffprobe se fornecer narração)
 - HyperFrames CLI 0.10.15, executada via npx sem instalar dependências no site Astro
 
-## Abrir e validar
+## Execução local simplificada
+Com Bash, Python 3, Node.js >=22.19.0, FFmpeg/FFprobe e internet:
+bash scripts/render_hyperframes_short.sh
+
+O MP4 fica em artifacts/hyperframes/short-001/renders/short-001-review.mp4. O comando não envia, compartilha nem publica.
+
+Para apenas gerar o projeto sem renderizar:
+python scripts/build_hyperframes_short.py
+
+## Comandos manuais
 export HYPERFRAMES_NO_TELEMETRY=1
 npx --yes hyperframes@0.10.15 browser ensure
 npx --yes hyperframes@0.10.15 doctor --json
