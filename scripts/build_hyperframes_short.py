@@ -2,7 +2,7 @@
 """Build a local HyperFrames project from a 2ex-lab Short Markdown brief.
 
 Uses only Python's standard library. It does not publish, upload, call paid APIs,
-fetch media, or generate narration. Narration can be supplied as a local file.
+or fetch media. The runner supplies local narration and word-level timestamps.
 """
 from __future__ import annotations
 
