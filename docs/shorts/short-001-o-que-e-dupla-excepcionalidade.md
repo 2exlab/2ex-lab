@@ -1,6 +1,6 @@
 # Short 001 — O que é dupla excepcionalidade?
 
-**Estado:** roteiro editorial inicial; não renderizado, não revisado pelo fundador e não publicado.  
+**Estado:** roteiro editorial inicial; prévia visual silenciosa renderizada e validada automaticamente em CI; ainda não revisada pelo fundador, sem narração final e não publicada.  
 **Formato:** YouTube Shorts · vertical 9:16 · linguagem minimalista HyperFrames.  
 **Cluster SEO/GEO:** fundamentos da dupla excepcionalidade.  
 **Consulta principal:** o que é dupla excepcionalidade.  
