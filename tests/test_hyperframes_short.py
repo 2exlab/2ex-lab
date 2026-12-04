@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.build_hyperframes_short import _transcript_timings, parse_short, render_project
 
@@ -86,6 +87,42 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertAlmostEqual(timings[0][1], 1.05)
             self.assertAlmostEqual(timings[1][0], 1.05)
             self.assertAlmostEqual(sum(duration for _, duration in timings), 2.4)
+
+
+    def test_renders_audio_and_script_captions_from_transcript_alignment(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "short"
+            voiceover = root / "voiceover.wav"
+            voiceover.write_bytes(b"test audio placeholder")
+            transcript = root / "transcript.json"
+            transcript.write_text(
+                """[
+                  {"text":"Olá","start":0.2,"end":0.5},
+                  {"text":"mundo","start":0.55,"end":0.9},
+                  {"text":"Como","start":1.2,"end":1.4},
+                  {"text":"você","start":1.42,"end":1.7},
+                  {"text":"está","start":1.75,"end":2.0}
+                ]""",
+                encoding="utf-8",
+            )
+            with patch("scripts.build_hyperframes_short._probe_duration", return_value=2.4):
+                metadata = render_project(
+                    ["Olá, mundo.", "Como você está?"],
+                    ["OLÁ", "COMO VOCÊ ESTÁ"],
+                    output,
+                    voiceover,
+                    transcript,
+                )
+            html = (output / "index.html").read_text(encoding="utf-8")
+            srt = (output / "captions.srt").read_text(encoding="utf-8")
+            self.assertIn('id="voiceover" class="clip"', html)
+            self.assertIn("data-duration=\\"2.400\\"", html)
+            self.assertIn("00:00:00,000 --> 00:00:01,050", srt)
+            self.assertIn("00:00:01,050 --> 00:00:02,400", srt)
+            self.assertEqual(metadata["caption_timing"], "word-aligned-from-local-asr; human review required")
+            self.assertEqual(metadata["transcript_alignment_coverage"], 1.0)
+            self.assertEqual((output / "assets" / "voiceover.wav").read_bytes(), b"test audio placeholder")
 
     def test_rejects_transcript_with_insufficient_script_match(self):
         with tempfile.TemporaryDirectory() as temp:
