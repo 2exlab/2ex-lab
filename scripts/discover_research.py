@@ -276,16 +276,17 @@ def main() -> None:
             finally:
                 time.sleep(0.25)
     
-        if (
-            len(openalex_errors) == len(config["topics"])
-            and pubmed_successful_queries == 0
-            and europe_pmc_successful_queries == 0
-        ):
-            raise SystemExit("All discovery providers failed; inbox left unchanged.")
-    
-    
     else:
         print("PubMed and Europe PMC are installed but remain disabled pending a live smoke test.")
+
+    if (
+        len(openalex_errors) == len(config["topics"])
+        and (
+            not enable_additional_providers
+            or (pubmed_successful_queries == 0 and europe_pmc_successful_queries == 0)
+        )
+    ):
+        raise SystemExit("All enabled discovery providers failed; inbox left unchanged.")
 
     crossref_matched_dois: set[str] = set()
     crossref_unmatched_ignored = 0
