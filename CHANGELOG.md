@@ -232,3 +232,12 @@
 - O lint também recomendou subcomposições para cenas com conteúdo aninhado. O gerador agora cria compositions/scene-*.html, monta cada uma pelo host com data-composition-src e mantém timelines isoladas.
 - Os testes foram ajustados para inspecionar o HTML da subcomposição, onde estilos e conteúdo ficam encapsulados.
 - Uma execução intermediária falhou em dois asserts que ainda procuravam CSS/texto no index.html; a correção foi aplicada, mas o Build site precisa confirmar novamente.
+
+
+## 2026-12-04 — Primeira renderização HyperFrames validada
+
+- HyperFrames validation #30 concluiu com sucesso: doctor, lint, check de layout/contraste/safe areas/transições, snapshots e render.
+- Renderizou um MP4 silencioso de 53,2 s; ffprobe confirmou 1080×1920 e duração de 53,2 s.
+- O MP4 foi apagado no runner efêmero após a verificação. Nenhum vídeo ou screenshot foi enviado como artefato, preview ou publicação.
+- Build site #416 passou com 43 testes, Astro diagnostics, build e checagem de páginas/links.
+- Pendência restante: inspeção humana dos frames/vídeo em tela móvel, seguida de inclusão de narração real e sincronização fina das legendas. A validação automatizada não equivale a aprovação editorial.
