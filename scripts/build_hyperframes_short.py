@@ -196,11 +196,11 @@ def render_project(spoken: list[str], visual: list[str], output: Path, voiceover
   #stage {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--brand-light); }}
   .scene {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 11%; background: var(--brand-light); }}
   .copy {{ width: 100%; text-align: left; }}
-  .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 28px; font-weight: 700; letter-spacing: .08em; }}
+  .eyebrow {{ margin: 0 0 70px; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .08em; }}
   .eyebrow span {{ padding: 0 10px; }}
-  h1 {{ margin: 0; max-width: 100%; font-size: 76px; line-height: 1.05; letter-spacing: -.045em; font-weight: 700; overflow-wrap: anywhere; }}
-  .caption {{ margin: 78px 0 0; max-width: 100%; color: var(--ink); font-size: 29px; line-height: 1.42; font-weight: 400; }}
-  .signature {{ position: absolute; left: 11%; right: 11%; bottom: 7%; margin: 0; color: var(--brand-accent); font-size: 28px; font-weight: 700; letter-spacing: .07em; }}
+  h1 {{ margin: 0; max-width: 100%; font-size: 86px; line-height: 1; letter-spacing: -.02em; font-weight: 700; overflow-wrap: anywhere; }}
+  .caption {{ margin: 70px 0 0; max-width: 100%; color: var(--ink); font-size: 22px; line-height: 1.75; font-weight: 400; }}
+  .signature {{ position: absolute; left: 11%; right: 11%; bottom: 18%; margin: 0; color: var(--brand-accent); font-size: 22px; line-height: 1.6; font-weight: 700; letter-spacing: .07em; }}
 </style>
 </head>
 <body>
