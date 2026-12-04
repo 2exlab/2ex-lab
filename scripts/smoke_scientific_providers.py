@@ -7,8 +7,12 @@ from datetime import date, timedelta
 import json
 import time
 
-from scripts.research_adapters import discover_europe_pmc, discover_pubmed
-from scripts.research_records import contains_protected_content, deduplicate_records
+try:
+    from scripts.research_adapters import discover_europe_pmc, discover_pubmed
+    from scripts.research_records import contains_protected_content, deduplicate_records
+except ModuleNotFoundError:
+    from research_adapters import discover_europe_pmc, discover_pubmed
+    from research_records import contains_protected_content, deduplicate_records
 
 
 def main() -> None:
