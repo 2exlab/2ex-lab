@@ -1,3 +1,12 @@
+## 2026-12-04 — Primeiro render com narração e alinhamento real
+
+- HyperFrames validation #110 concluiu com sucesso a cadeia TTS → ASR → alinhamento → MP4.
+- A TTS Kokoro gerou narração pt-BR local; Whisper tiny transcreveu 41,28 s de áudio e a correspondência entre roteiro e transcrição atingiu 91,6%, acima do limite de 80%.
+- O render final foi MP4 1080×1920/30 fps, 41,3 s e 2,8 MB; HyperFrames reportou zero erros/avisos em lint, runtime, layout, movimento, contraste, craft e áudio.
+- O runner confirmou as dimensões e apagou o projeto efêmero. Nenhum artefato foi enviado; não houve preview público, deploy, publicação ou agendamento.
+- A execução #110 antecede a proteção adicional que exige `langApplied=true`; a execução #113 foi iniciada para validar também essa checagem de fonemização pt-BR.
+- Resultado automatizado não substitui a avaliação auditiva da voz nem a revisão humana do vídeo e das legendas.
+
 ## 2026-12-04 — Narração e sincronização locais nativas do HyperFrames
 
 - Confirmado no código oficial do HyperFrames CLI 0.10.15 que `tts` usa Kokoro-82M local e `transcribe` produz timestamps por palavra; não é necessário contratar ou integrar um provedor de voz externo.
