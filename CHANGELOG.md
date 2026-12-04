@@ -1,3 +1,10 @@
+## 2026-12-03 — Aprovação da política conservadora de conteúdo científico (D-014)
+- O fundador aprovou armazenar apenas metadados bibliográficos, identificadores, links e informações de acesso/licença quando verificadas.
+- Fica vedado copiar, armazenar ou republicar abstracts/resumos de terceiros e textos integrais; acesso aberto/gratuito não equivale a licença de reprodução.
+- Sínteses originais do 2ex-lab continuam permitidas após leitura e verificação humana, com atribuição e links rastreáveis.
+- A decisão foi registrada em `DECISIONS.md`; o plano D-011 e as tarefas P0 foram atualizados no PR #44.
+- Próxima etapa técnica: Fase A em branch isolada, com testes offline de contrato, normalização e deduplicação; sem publicação ou alteração direta da produção.
+
 ## 2026-12-03 — Proposta técnica para evolução da esteira científica (D-011)
 - Preparada proposta documental em `docs/scientific-dossier-pipeline-plan.md`, baseada na inspeção dos adaptadores OpenAlex/Crossref, do workflow de descoberta e do gerador atual de dossiês.
 - Define fases para normalização/proveniência, integração complementar de PubMed e Europe PMC, deduplicação, dossiê enriquecido e pacote editorial único por pauta/episódio.
