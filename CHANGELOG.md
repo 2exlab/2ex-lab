@@ -307,3 +307,11 @@
 - Nova adaptação vertical: margens horizontais de 20%, padding inferior de 18%, assinatura a 34% da borda inferior e display reduzido de 86 para 72 px para acomodar títulos dentro da área segura.
 - O Brand Kit v2 não foi alterado; as adaptações são específicas do quadro vertical 1080×1920 e precisam ser revalidadas por CI e revisão humana.
 - A prévia silenciosa continua sem áudio intencionalmente. O relatório de #69 apontou apenas esse aviso de craft além das 19 violações de safe area; lint, runtime, movimento e contraste ficaram sem erros/avisos.
+
+
+## 2026-12-04 — Remoção de assinatura redundante nas cenas
+
+- HyperFrames validation #74 confirmou zero avisos de tipografia, movimento, contraste, runtime ou lint, mas detectou uma colisão de conteúdo e nove avisos de safe area inferior.
+- A causa era a assinatura institucional repetida em todas as nove cenas, embora o storyboard já a apresente como texto principal no quadro final.
+- Removida a assinatura redundante das cenas intermediárias; preservada apenas no quadro final, conforme storyboard. Não foi usado nenhum marcador para ignorar a auditoria.
+- Nova execução HyperFrames pendente para confirmar zero erros/avisos de layout. A prévia continua silenciosa e a revisão humana segue obrigatória.
