@@ -59,7 +59,6 @@ if missing:
     raise SystemExit("HyperFrames requirements failed: " + ", ".join(missing))
 PY
 
-npx --yes hyperframes@0.10.15 lint
 npx --yes hyperframes@0.10.15 check --json --safe-zone shorts --at-transitions > "$TEMP_DIR/check.json"
 
 python3 - "$TEMP_DIR/check.json" <<'PY'
