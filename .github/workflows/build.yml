@@ -20,6 +20,8 @@ jobs:
         run: |
           python -m py_compile scripts/*.py
           python -m json.tool config/research-topics.json > /dev/null
+      - name: Run offline editorial and research tests
+        run: python -m unittest discover -s tests -v
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
