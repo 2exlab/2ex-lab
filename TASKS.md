@@ -8,7 +8,7 @@
 - [x] Recuperar e confirmar o fluxo previamente acordado: Crossref/OpenAlex/PubMed/Europe PMC → seleção e deduplicação → dossiê científico → roteiro/prompt/fontes/direção visual → pacote único para NotebookLM → revisão humana.
 - [x] Inspecionar e consolidar o estado real da automação de descoberta de literatura já existente, sem duplicar componentes — auditoria de 03/12/2026 consolidada; correções A–C integradas no PR #42 (merge commit `23672f525b5b8891b07a68bf8d9fe57ca753e669`). Limites e lacunas remanescentes registrados no CHANGELOG.
 - [x] Revisar e aprovar a arquitetura da esteira e registrar a política conservadora D-014 (metadados, links e licenças verificadas; sem copiar abstracts/textos integrais) no PR #44.
-- [ ] Implementar incrementalmente a Fase A da proposta: contrato normalizado, normalização/deduplicação pura e testes offline, preservando decisões editoriais e sem armazenar abstracts/textos integrais.
+- [ ] Concluir a Fase A no PR de código: executar e aprovar CI dos testes offline de contrato, normalização/deduplicação, remoção de abstracts/textos integrais e preservação de decisões editoriais.
 - [ ] Gerar pacote editorial Markdown por episódio com metadados, links, licenças verificadas, síntese autoral rastreável, limitações, roteiro e instruções de produção; nunca incorporar abstracts/textos integrais de terceiros.
 - [ ] Validar a inclusão de um único pacote no NotebookLM pessoal; automatizar inclusão direta somente se existir API oficial, gratuita e autorizada.
 - [ ] Garantir que o mesmo dossiê alimente artigo e vídeo, sem pesquisa manual repetida e sem exigir que o fundador organize várias fontes.
