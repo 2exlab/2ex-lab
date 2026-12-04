@@ -224,3 +224,11 @@
 - A assinatura foi elevada de bottom 7% para bottom 18%, evitando a faixa inferior ocupada pela interface de plataformas móveis.
 - Testes offline agora verificam escala e posição da assinatura.
 - CI verifica explicitamente safe area Shorts e fronteiras de transição.
+
+
+## 2026-12-04 — Correção após lint oficial HyperFrames
+
+- O lint oficial 0.10.15 identificou que GSAP precisa ser carregado explicitamente; foi reintroduzido um único script CDN com versão fixada 3.14.2. Inter continua fornecida pelo runtime, sem Google Fonts.
+- O lint também recomendou subcomposições para cenas com conteúdo aninhado. O gerador agora cria compositions/scene-*.html, monta cada uma pelo host com data-composition-src e mantém timelines isoladas.
+- Os testes foram ajustados para inspecionar o HTML da subcomposição, onde estilos e conteúdo ficam encapsulados.
+- Uma execução intermediária falhou em dois asserts que ainda procuravam CSS/texto no index.html; a correção foi aplicada, mas o Build site precisa confirmar novamente.
