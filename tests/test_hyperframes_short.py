@@ -38,6 +38,7 @@ class HyperFramesShortTests(unittest.TestCase):
             self.assertIn('data-width="1080" data-height="1920"', html)
             self.assertIn("#EFCD92", html)
             self.assertIn("#1D2321", html)
+            self.assertIn("color: var(--ink);", html)
             self.assertEqual(html.count('class="clip scene"'), 9)
             self.assertIn("gsap@3.14.2", html)
             self.assertIn("window.__timelines = window.__timelines || {}", html)
