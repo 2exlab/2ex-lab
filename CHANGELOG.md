@@ -329,3 +329,12 @@
 - HyperFrames validation #74 encontrou uma colisão de texto e nove avisos de safe area, todos relacionados à assinatura institucional repetida em todas as cenas.
 - A assinatura já existe como texto principal na unidade final do storyboard; a repetição foi removida das oito cenas anteriores e mantida apenas no quadro final.
 - HyperFrames validation #79 está verificando a nova composição. Nenhum aviso foi silenciado por exceção de layout.
+
+
+## 2026-12-04 — Auditoria limpa de layout e correção do primeiro frame
+
+- HyperFrames validation #79 passou: zero erros/avisos em layout, movimento, contraste, runtime e lint; MP4 1080×1920 de 53,2 s validado e apagado do runner.
+- Permaneceram dois avisos de craft: `first_frame_empty` (o primeiro quadro era apenas o fundo) e `film_silent` (prévia sem áudio por intenção).
+- Corrigido o primeiro frame: a primeira tela agora já está visível em 0 s para formar a thumbnail; as demais cenas mantêm entrada tipográfica discreta.
+- A prévia continua sem narração; o aviso `film_silent` só será reavaliado quando houver gravação real, sem adicionar áudio artificial.
+- Nova validação HyperFrames pendente para confirmar o primeiro frame visível. Revisão humana continua obrigatória.
