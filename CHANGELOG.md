@@ -350,3 +350,11 @@
 
 - Build site #475 passou: 43 testes offline, diagnósticos Astro/TypeScript, build Astro e validação de páginas/links internos aprovados.
 - O teste ajustado agora confirma dois textos auxiliares por cena (eyebrow e legenda), sem contar a assinatura removida.
+
+
+## 2026-12-04 — Primeiro frame aprovado automaticamente
+
+- HyperFrames validation #86 passou com zero erros/avisos de lint, runtime, layout, movimento e contraste.
+- O título da primeira cena está visível em 0 s; o aviso `first_frame_empty` desapareceu.
+- Permanece somente `film_silent`, esperado porque a prévia é deliberadamente sem narração/áudio. A gravação final continua pendente.
+- O runner verificou o MP4 e removeu o projeto temporário; nenhum artefato foi enviado.
