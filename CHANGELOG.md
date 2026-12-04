@@ -315,3 +315,17 @@
 - A causa era a assinatura institucional repetida em todas as nove cenas, embora o storyboard já a apresente como texto principal no quadro final.
 - Removida a assinatura redundante das cenas intermediárias; preservada apenas no quadro final, conforme storyboard. Não foi usado nenhum marcador para ignorar a auditoria.
 - Nova execução HyperFrames pendente para confirmar zero erros/avisos de layout. A prévia continua silenciosa e a revisão humana segue obrigatória.
+
+
+## 2026-12-04 — Rastreabilidade científica do Short 001
+
+- Adicionada matriz de afirmações e fontes ao roteiro do Short 001, distinguindo apoio direto, alcance e limites.
+- A matriz registra que a formulação “uma habilidade pode compensar parcialmente uma dificuldade” é interpretação editorial e não está demonstrada diretamente nas sínteses públicas citadas; exige revisão humana e pode ser reformulada.
+- As revisões de Ozturk & Tan (2026) e Maki et al. (2026), a meta-análise de Atmaca & Baloğlu (2022) e a revisão de Kranz et al. (2024) foram conferidas em suas páginas públicas; nenhuma parte de abstracts ou textos integrais foi copiada para o repositório.
+- O estado do Short foi atualizado: existe prévia visual silenciosa em CI, mas ainda não há narração final nem aprovação humana.
+
+## 2026-12-04 — Correção de assinatura redundante
+
+- HyperFrames validation #74 encontrou uma colisão de texto e nove avisos de safe area, todos relacionados à assinatura institucional repetida em todas as cenas.
+- A assinatura já existe como texto principal na unidade final do storyboard; a repetição foi removida das oito cenas anteriores e mantida apenas no quadro final.
+- HyperFrames validation #79 está verificando a nova composição. Nenhum aviso foi silenciado por exceção de layout.
