@@ -9,112 +9,104 @@ source_count: 1
 
 # Pacote editorial — Dupla excepcionalidade e identificação de transtornos específicos de aprendizagem
 
-> **Documento interno de trabalho.** Não é artigo pronto, roteiro aprovado, página pública ou autorização de publicação. A leitura integral da fonte ainda está pendente; nenhuma conclusão científica foi aprovada.
+> **Documento interno.** Síntese preliminar baseada na leitura da publicação original. Requer revisão editorial humana e conferência independente antes de qualquer publicação. Não constitui orientação diagnóstica.
 
 ## 1. Brief editorial
 
-- **Pergunta central:** Como a coexistência de altas habilidades e transtornos específicos de aprendizagem pode afetar a identificação de dificuldades, e quais limites existem nos critérios de avaliação usados?
+- **Pergunta central:** Como a coexistência de altas habilidades e transtornos específicos de aprendizagem pode afetar a identificação de dificuldades de leitura e escrita?
 - **Público:** Pessoas 2e e neurodivergentes, familiares, educadores e leitores interessados em evidências científicas.
 - **Pilar editorial:** Dupla excepcionalidade (2e), identificação e avaliação, dislexia e diferenças de aprendizagem.
-- **Promessa editorial e limites:** Apresentar o que a pesquisa investiga, o que seus dados realmente sustentam e o que ainda não pode ser concluído. Não oferecer diagnóstico, prescrição ou recomendação clínica individual.
-- **Formatos previstos:** Artigo e vídeo.
-- **Responsável pela pauta:** Pendente de confirmação editorial.
+- **Promessa:** Explicar o que um estudo francês encontrou sobre limiares de identificação de SLD em crianças 2e, distinguindo achados exploratórios de critérios validados.
+- **Limite:** Não oferecer diagnóstico, prescrição, protocolo clínico ou recomendação individual.
+- **Formatos:** Artigo e vídeo.
 
 ## 2. Fonte selecionada
 
-### Fonte 1 — Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC). A Comparison of Three Groups: Twice-Exceptional (TE) Children, GC Without SLD and Non-GC With SLD
+### Lesecq et al. (2026) — *Revisiting Identification Thresholds of Specific Learning Disorders (SLD) in Gifted Children (GC)*
 
-- **Autores:** Laurent Lesecq, Laurent Querne, Julie Gornes, Laura Buffo, Louise Corbel, Loïse Perrais, Maëlys Kartner, Anne Gaelle Le Moing, Beatrice Bourdin e Patrick Berquin.
-- **Publicação:** *Dyslexia*, volume 32, número 4, e70050 · primeira publicação online em 15/10/2026; PubMed registra fascículo em novembro de 2026.
-- **Tipo:** Artigo de periódico; estudo comparativo conforme PubMed.
-- **Identificadores:** DOI: 10.1002/dys.70050 · PMID: 42878111 · PMCID: PMC13670182.
-- **Link persistente:** [Abrir fonte primária na editora](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/42878111/) · [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13670182/)
-- **Bases de origem:** PubMed; Wiley Online Library; backfill editorial manual.
-- **Acesso aberto indicado:** Sim.
+- **Periódico:** *Dyslexia*, 32(4), e70050.
+- **Primeira publicação online:** 15/10/2026; fascículo de novembro de 2026.
+- **DOI:** [10.1002/dys.70050](https://doi.org/10.1002/dys.70050)
+- **PMID:** [42878111](https://pubmed.ncbi.nlm.nih.gov/42878111/)
+- **PMCID:** [PMC13670182](https://pmc.ncbi.nlm.nih.gov/articles/PMC13670182/)
+- **Fonte primária:** [Wiley Online Library](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050)
+- **Tipo:** Research Article; estudo comparativo prospectivo.
+- **Acesso:** Open Access indicado na página da editora.
 - **Licença:** Não verificada; não presumir permissão de reprodução.
-- **Dossiê individual:** [Abrir dossiê](../synthesis/10-1002-dys-70050.md)
+- **Dossiê:** [10-1002-dys-70050.md](../synthesis/10-1002-dys-70050.md)
 
-**Proveniência:**
-- Wiley Online Library; consulta do DOI em 03/12/2026; [registro da editora](https://onlinelibrary.wiley.com/doi/10.1002/dys.70050).
-- PubMed; consulta do PMID em 03/12/2026; [registro PubMed](https://pubmed.ncbi.nlm.nih.gov/42878111/).
+## 3. Síntese científica autoral
 
-**Leitura da publicação original:** pendente. Metadados não substituem a leitura. O artigo foi incluído manualmente porque a publicação ficou fora da janela de 30 dias do inbox automatizado.
+O estudo comparou 301 crianças em três grupos: altas habilidades sem SLD (71), altas habilidades com SLD (114) e SLD sem altas habilidades (116). A pesquisa analisou desempenho em tarefas de linguagem oral e escrita, com instrumentos utilizados na França, e explorou limiares alternativos por meio de árvores de classificação e regressão (CART).
 
-## 3. Leitura e dossiê científico consolidado — não automatizar
+No grupo 2e, o limiar convencional abaixo do 7º percentil apresentou sensibilidade de 60,9% para precisão de leitura de texto e 77,8% para ortografia. Os limiares exploratórios de CART elevaram esses valores para 97,7% e 96,3%, respectivamente. A especificidade no grupo de altas habilidades sem SLD foi de 69,0% para leitura de texto e 88,6% para ortografia.
 
-### Pergunta de pesquisa e contexto
-O título indica uma comparação de grupos para reconsiderar critérios de identificação de transtornos específicos de aprendizagem em crianças com altas habilidades, incluindo participantes 2e. Objetivo preciso, contexto e justificativa teórica: pendentes de leitura integral.
+**Interpretação proporcional:** os resultados sugerem que um corte padronizado para a população geral pode não sinalizar todas as dificuldades em crianças com altas habilidades. Mas os limiares exploratórios foram derivados de uma amostra específica e não constituem normas diagnósticas universais.
 
-### Métodos, populações e contextos
-Pendente de leitura da publicação original. Não inferir desenho, instrumentos, critérios de seleção ou representatividade a partir do título ou de metadados.
+### Limitações que devem aparecer no conteúdo
 
-### Resultados observados
-Pendente de leitura das tabelas e figuras originais. Nenhum resultado numérico foi incluído neste pacote.
-
-### Limitações, vieses e validade externa
-Pendente de leitura e avaliação crítica.
-
-### Financiamento, conflitos, correções e retratações
-Pendente de verificação nas fontes oficiais.
-
-### Convergências, divergências e lacunas
-Pendente de comparação com estudos prévios e revisões sistemáticas. Não contar versões ou indexações duplicadas como estudos independentes.
+- Amostra relativamente modesta.
+- Recrutamento diferente entre os grupos e possível viés socioeconômico.
+- Baterias de avaliação não idênticas entre todos os participantes.
+- Compreensão leitora não avaliada.
+- Estudo conduzido em francês; generalização ao português brasileiro não demonstrada.
+- O estudo trata de altas habilidades combinadas com SLD, não de todas as configurações de 2e.
+- Os autores pedem replicação; dados individuais não são públicos por razões éticas/privacidade.
 
 ### Matriz de afirmações rastreáveis
 
-| Afirmação proposta | Fonte(s) e localização | Evidência observada | Limite/ressalva | Revisão humana |
+| Afirmação | Fonte e seção | Evidência | Limite | Revisão |
 | --- | --- | --- | --- | --- |
-| Existe uma pesquisa comparativa diretamente relacionada à identificação de SLD em crianças com altas habilidades, incluindo grupo 2e. | Título e registro bibliográfico da editora; DOI 10.1002/dys.70050. | Metadados editoriais e indexação PubMed. | Não informa por si só se os métodos ou resultados sustentam mudanças em critérios de identificação. | Pendente |
+| A amostra incluiu três grupos, totalizando 301 crianças. | Wiley, Methods 2.1. | Descrição de participantes. | Contexto francês e recrutamento não uniforme. | Pendente |
+| O limiar convencional apresentou sensibilidade menor no grupo 2e para leitura de texto e ortografia. | Wiley, Results 4.3.1; Table 4. | 60,9% e 77,8%. | Não interpretar como probabilidade individual ou diagnóstico. | Pendente |
+| CART elevou a sensibilidade nesses dois testes. | Wiley, Results 4.3.2; Table 4. | 97,7% e 96,3%; especificidades 69,0% e 88,6%. | Limiar exploratório; precisa replicação e validação externa. | Pendente |
+| Resultados não podem ser generalizados diretamente ao português brasileiro. | Wiley, Limitations 6. | Os autores discutem limites de transferência entre línguas. | Exige estudos em português e instrumentos locais. | Pendente |
 
-## 4. Entregável artigo — estrutura de trabalho
+## 4. Entregável artigo — rascunho em revisão
 
-1. **Resposta inicial à pergunta:** Pendente de leitura e síntese autoral.
-2. **Contexto e conceitos:** Explicar 2e, altas habilidades e transtornos específicos de aprendizagem com fontes de referência adicionais.
-3. **O que a fonte investigou:** Pendente de leitura integral.
-4. **Resultados e qualidade da evidência:** Pendente; conferir tabelas, medidas e análises.
-5. **Limitações e o que não se pode concluir:** Pendente.
-6. **Implicações proporcionais:** Não converter achados em recomendação diagnóstica individual ou protocolo universal.
-7. **Relação entre ciência e tecnologia/UX/acessibilidade:** Só incluir se houver pertinência demonstrável; não presumir ferramenta ou solução tecnológica.
-8. **Referências verificáveis:** Conferir todos os links e acrescentar literatura de contexto após busca específica.
-9. **SEO/GEO:** Título e descrição finais após a síntese; evitar prometer mudança de diagnóstico ou descoberta definitiva.
+**Título de trabalho:** Quando altas habilidades podem dificultar a identificação de dificuldades de aprendizagem?
+
+Estrutura:
+1. O que significa 2e neste estudo: altas habilidades + SLD.
+2. Por que um desempenho dentro da média pode não contar toda a história.
+3. Como os grupos e testes foram organizados.
+4. O que os limiares convencionais e a análise CART mostraram.
+5. Por que sensibilidade e especificidade precisam ser lidas juntas.
+6. Limitações: recrutamento, instrumentos, compreensão leitora, idioma e replicação.
+7. O que ainda não sabemos para o contexto brasileiro.
+8. Conclusão proporcional, referências e links originais.
 
 ## 5. Entregável vídeo — estrutura de trabalho
 
-- **Pergunta narrativa:** Por que reconhecer altas habilidades não deve encerrar a investigação de dificuldades de aprendizagem?
-- **Público e promessa:** Mesmo público do brief; explicar o tema sem simplificar a evidência.
-- **Tese proporcional às fontes:** Ainda não definida.
-- **Arco narrativo:** pergunta → contexto da 2e → o que o estudo comparou → resultados confirmados → limitações → o que permanece em aberto.
-- **Roteiro falado autoral:** Pendente da leitura e validação.
-- **Plano visual/storyboard:** Pendente; usar elementos visuais próprios e dados rastreáveis.
-- **NotebookLM ou ferramenta auxiliar:** Importação manual de fontes originais e deste pacote; qualquer saída auxiliar deverá ser verificada.
-- **Acessibilidade:** Legendas revisadas, contraste, legibilidade móvel, ritmo compreensível e descrição verbal de informação visual.
-- **Direção de arte:** Seguir os arquivos audiovisuais operacionais e D-013; não inventar especificações de imagem-mestra ausente.
+- **Pergunta narrativa:** Uma criança pode ter altas habilidades e, ao mesmo tempo, ter dificuldades de aprendizagem que passam despercebidas?
+- **Tese provisória:** A identificação da 2e pode exigir olhar para discrepâncias e necessidades específicas, sem transformar um estudo isolado em regra.
+- **Arco:** questão humana → definição da população estudada → desenho do estudo → resultados → limitações → o que falta pesquisar no Brasil.
+- **Roteiro falado:** Pendente de revisão humana do artigo.
+- **Plano visual:** representar os três grupos e a diferença entre sensibilidade e especificidade; não usar gráfico sem revisão dos números.
+- **NotebookLM:** inserir manualmente o artigo original e este pacote; validar toda saída contra a publicação.
+- **Acessibilidade:** legendas revisadas, contraste, ritmo compreensível e descrição verbal dos gráficos.
 
-## 6. Integridade científica e direitos — D-014
+## 6. D-014 e direitos
 
-- Este pacote contém metadados bibliográficos, identificadores, links e proveniência.
-- Não armazena nem reproduz abstract/resumo ou texto integral de terceiros.
-- Acesso aberto não equivale a licença de reprodução. Licença ausente ou não verificada permanece desconhecida.
-- Síntese original substantiva só será incorporada após leitura e verificação humana.
-- Não declarar eficácia clínica nem propor critérios diagnósticos individuais.
+- Nenhum abstract/resumo ou texto integral foi armazenado ou reproduzido.
+- Acesso aberto não equivale a licença verificada.
+- Licença específica permanece desconhecida; não reutilizar figuras, tabelas ou material suplementar.
+- A síntese é redação original, com atribuição e link para a fonte primária.
 
-## 7. Revisão humana e portões independentes
+## 7. Revisão e portões
 
-- [x] Fonte primária identificada por DOI e link da editora.
-- [ ] Leitura integral da publicação concluída.
-- [ ] Métodos, população, resultados e limitações registrados a partir da fonte.
-- [ ] Retratações, correções, financiamento e conflitos verificados.
-- [ ] Cada afirmação do artigo ligada a uma fonte e localização.
-- [ ] Artigo revisado por pessoa humana.
-- [ ] Roteiro revisado separadamente por pessoa humana.
-- [ ] Vídeo, áudio, imagens, legendas, thumbnail e descrição revisados separadamente.
-- [ ] Direitos, privacidade, consentimento e acessibilidade conferidos.
-- [ ] Aprovação explícita do fundador para publicação/agendamento.
+- [x] Publicação original consultada e seções de métodos, resultados, limitações e conclusão examinadas.
+- [x] Metadados, identificadores e links conferidos.
+- [x] Resultados e ressalvas registrados em síntese autoral.
+- [ ] Revisão editorial humana e conferência independente das interpretações.
+- [ ] Comparação com revisões sistemáticas e estudos adicionais.
+- [ ] Verificação final de correções/retratação e licença específica.
+- [ ] Revisão final do artigo.
+- [ ] Revisão separada do roteiro e dos recursos visuais.
+- [ ] Aprovação explícita para publicar/agendar.
 
-**Revisor humano:** Pendente.  
-**Data:** Pendente.  
-**Decisão editorial:** Seleção para preparação; conclusão científica pendente.  
+**Estado:** rascunho avançado, ainda não publicável.  
 **Autorização de publicação:** Não concedida.
 
 ---
-*Gerado pelo 2ex-lab como espaço interno de pesquisa e produção. A seleção editorial não valida a pesquisa nem autoriza publicação.*
+*Pacote de trabalho do 2ex-lab. Não é página pública nem autorização de publicação.*
