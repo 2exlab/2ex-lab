@@ -9,7 +9,7 @@ source_count: 1
 
 # Pacote editorial — Dupla excepcionalidade e identificação de transtornos específicos de aprendizagem
 
-> **Documento interno.** Síntese preliminar baseada na leitura da publicação original. Requer revisão editorial humana e conferência independente antes de qualquer publicação. Não constitui orientação diagnóstica.
+> **Documento interno.** Síntese preliminar baseada na leitura da publicação original. Requer revisão editorial humana, análise do suplemento e resolução de inconsistências antes de qualquer publicação. Não constitui orientação diagnóstica.
 
 ## 1. Brief editorial
 
@@ -37,13 +37,13 @@ source_count: 1
 
 ## 3. Síntese científica autoral
 
-O estudo comparou 301 crianças em três grupos: altas habilidades sem SLD (71), altas habilidades com SLD (114) e SLD sem altas habilidades (116). A pesquisa analisou desempenho em tarefas de linguagem oral e escrita, com instrumentos utilizados na França, e explorou limiares alternativos por meio de árvores de classificação e regressão (CART).
+O estudo comparou 301 crianças em três grupos: altas habilidades sem SLD (71), altas habilidades com SLD (114) e SLD sem altas habilidades (116). A pesquisa analisou avaliações cognitivas e de linguagem utilizadas na França e explorou limiares alternativos por meio de CART.
 
-No grupo 2e, o limiar convencional abaixo do 7º percentil apresentou sensibilidade de 60,9% para precisão de leitura de texto e 77,8% para ortografia. Os limiares exploratórios de CART elevaram esses valores para 97,7% e 96,3%, respectivamente. A especificidade no grupo de altas habilidades sem SLD foi de 69,0% para leitura de texto e 88,6% para ortografia.
+No grupo 2e, o limiar convencional abaixo do 7º percentil apresentou sensibilidade de 60,9% para precisão de leitura de texto e 77,8% para ortografia. Os limiares CART elevaram esses valores para 97,7% e 96,3%, respectivamente.
 
-**Interpretação proporcional:** os resultados sugerem que um corte padronizado para a população geral pode não sinalizar todas as dificuldades em crianças com altas habilidades. Mas os limiares exploratórios foram derivados de uma amostra específica e não constituem normas diagnósticas universais.
+**Ressalva crítica:** os valores de especificidade divergem entre a Tabela 4 e o texto corrido. A tabela apresenta 68,1% e 87,3%; o parágrafo de resultados informa 69,0% e 88,6%; a discussão arredonda para 69% e 89%. Há também uma diferença entre os limiares CART apresentados na tabela (62º e 38º percentis) e a formulação da conclusão sobre um limiar abaixo do 20º percentil. Não publicar recomendação de ponto de corte até conferir o material suplementar e esclarecer a inconsistência.
 
-### Limitações que devem aparecer no conteúdo
+### Limitações que devem aparecer
 
 - Amostra relativamente modesta.
 - Recrutamento diferente entre os grupos e possível viés socioeconômico.
@@ -58,9 +58,9 @@ No grupo 2e, o limiar convencional abaixo do 7º percentil apresentou sensibilid
 | Afirmação | Fonte e seção | Evidência | Limite | Revisão |
 | --- | --- | --- | --- | --- |
 | A amostra incluiu três grupos, totalizando 301 crianças. | Wiley, Methods 2.1. | Descrição de participantes. | Contexto francês e recrutamento não uniforme. | Pendente |
-| O limiar convencional apresentou sensibilidade menor no grupo 2e para leitura de texto e ortografia. | Wiley, Results 4.3.1; Table 4. | 60,9% e 77,8%. | Não interpretar como probabilidade individual ou diagnóstico. | Pendente |
-| CART elevou a sensibilidade nesses dois testes. | Wiley, Results 4.3.2; Table 4. | 97,7% e 96,3%; especificidades 69,0% e 88,6%. | Limiar exploratório; precisa replicação e validação externa. | Pendente |
-| Resultados não podem ser generalizados diretamente ao português brasileiro. | Wiley, Limitations 6. | Os autores discutem limites de transferência entre línguas. | Exige estudos em português e instrumentos locais. | Pendente |
+| O limiar convencional apresentou sensibilidade de 60,9% para leitura de texto e 77,8% para ortografia no grupo 2e. | Wiley, Results 4.3.1; Table 4. | Valores apresentados na tabela e no texto. | Não interpretar como probabilidade individual ou diagnóstico. | Pendente |
+| CART elevou a sensibilidade para 97,7% e 96,3%. | Wiley, Results 4.3.2; Table 4. | Valores apresentados na tabela e no texto. | Especificidade e formulação do limiar final divergem entre tabela e prosa. | Pendente |
+| O estudo não autoriza aplicação direta dos limiares ao português brasileiro. | Wiley, Limitations 6. | Os autores discutem limites de transferência entre línguas. | Exige replicação e validação local. | Pendente |
 
 ## 4. Entregável artigo — rascunho em revisão
 
@@ -72,17 +72,18 @@ Estrutura:
 3. Como os grupos e testes foram organizados.
 4. O que os limiares convencionais e a análise CART mostraram.
 5. Por que sensibilidade e especificidade precisam ser lidas juntas.
-6. Limitações: recrutamento, instrumentos, compreensão leitora, idioma e replicação.
-7. O que ainda não sabemos para o contexto brasileiro.
-8. Conclusão proporcional, referências e links originais.
+6. A inconsistência entre os valores de especificidade e os limiares descritos.
+7. Limitações: recrutamento, instrumentos, compreensão leitora, idioma e replicação.
+8. O que ainda não sabemos para o contexto brasileiro.
+9. Conclusão proporcional, referências e links originais.
 
 ## 5. Entregável vídeo — estrutura de trabalho
 
 - **Pergunta narrativa:** Uma criança pode ter altas habilidades e, ao mesmo tempo, ter dificuldades de aprendizagem que passam despercebidas?
 - **Tese provisória:** A identificação da 2e pode exigir olhar para discrepâncias e necessidades específicas, sem transformar um estudo isolado em regra.
-- **Arco:** questão humana → definição da população estudada → desenho do estudo → resultados → limitações → o que falta pesquisar no Brasil.
-- **Roteiro falado:** Pendente de revisão humana do artigo.
-- **Plano visual:** representar os três grupos e a diferença entre sensibilidade e especificidade; não usar gráfico sem revisão dos números.
+- **Arco:** questão humana → definição da população estudada → desenho do estudo → resultados → discrepâncias → limitações → o que falta pesquisar no Brasil.
+- **Roteiro falado:** Pendente de revisão humana e resolução da inconsistência dos limiares.
+- **Plano visual:** representar os três grupos e a diferença entre sensibilidade e especificidade; não usar gráfico de especificidade até resolver os valores divergentes.
 - **NotebookLM:** inserir manualmente o artigo original e este pacote; validar toda saída contra a publicação.
 - **Acessibilidade:** legendas revisadas, contraste, ritmo compreensível e descrição verbal dos gráficos.
 
@@ -95,14 +96,15 @@ Estrutura:
 
 ## 7. Revisão e portões
 
-- [x] Publicação original consultada e seções de métodos, resultados, limitações e conclusão examinadas.
+- [x] Publicação original consultada; métodos, resultados, discussão, limitações e conclusão examinados.
 - [x] Metadados, identificadores e links conferidos.
 - [x] Resultados e ressalvas registrados em síntese autoral.
+- [ ] Material suplementar (método CART e tabelas adicionais) analisado.
+- [ ] Divergências numéricas e de limiar esclarecidas.
 - [ ] Revisão editorial humana e conferência independente das interpretações.
 - [ ] Comparação com revisões sistemáticas e estudos adicionais.
 - [ ] Verificação final de correções/retratação e licença específica.
-- [ ] Revisão final do artigo.
-- [ ] Revisão separada do roteiro e dos recursos visuais.
+- [ ] Revisão final do artigo e do roteiro.
 - [ ] Aprovação explícita para publicar/agendar.
 
 **Estado:** rascunho avançado, ainda não publicável.  
