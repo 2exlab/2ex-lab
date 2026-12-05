@@ -1,6 +1,6 @@
 # Integração local HyperFrames — 2ex-lab
 
-**Estado:** composição visual validada anteriormente em CI (#89); integração de narração local e alinhamento por transcrição adicionada nesta branch; validação ponta a ponta ainda pendente.
+**Estado:** validação ponta a ponta concluída com sucesso na execução HyperFrames #140 (2026-12-05): TTS pt-BR `pf_dora`, Whisper tiny/pt, alinhamento 91,6%, HyperFrames check sem erros/avisos e MP4 1080×1920/30 fps, 41,3 s. O runner remove o MP4 após a verificação; transferência privada e revisão humana continuam pendentes.
 **Escopo:** YouTube Shorts, vertical 9:16, com Brand Kit v2.
 **Decisões:** D-014, D-015, D-016 e D-018.
 
