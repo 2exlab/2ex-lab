@@ -6,26 +6,30 @@ O workflow `.github/workflows/youtube-private-upload.yml` renderiza o Short 001 
 
 O OAuth usa dois escopos mínimos: `https://www.googleapis.com/auth/youtube.upload` para enviar vídeos e `https://www.googleapis.com/auth/youtube.readonly` para confirmar que a conta autorizada corresponde ao canal 2ex-lab antes do upload. O refresh token e o segredo do cliente ficam exclusivamente nos GitHub Actions Secrets. Nunca cole tokens neste repositório, em issues, logs ou nesta conversa.
 
-## Configuração única no Google Cloud
+## Configuração única — Google Cloud em Personal mode
 
-1. Abra [Google Cloud Console — APIs & Services](https://console.cloud.google.com/apis/dashboard).
-2. Selecione ou crie um projeto Google Cloud sem ativar faturamento.
-3. Em **APIs & Services → Library**, habilite **YouTube Data API v3**.
-4. Em **Google Auth Platform → Branding**, configure o nome do app como `2ex-lab YouTube uploader`, e-mail de suporte e contato do desenvolvedor.
-5. Em **Audience**, selecione **External** e adicione a conta Google proprietária/administradora do canal `@2exlab` como usuário de teste durante a configuração.
-6. Em **Data Access**, solicite estes dois escopos: `https://www.googleapis.com/auth/youtube.upload` e `https://www.googleapis.com/auth/youtube.readonly`. O primeiro permite enviar vídeos; o segundo permite conferir que a conta autorizada aponta para o canal correto antes de qualquer upload.
-7. Em **Clients**, crie um OAuth Client ID do tipo **Web application** com URI de redirecionamento autorizado exatamente `https://developers.google.com/oauthplayground`.
-8. Copie Client ID e Client Secret diretamente para o formulário de segredos do GitHub. Não os envie pelo chat.
+**Escolha técnica já definida:** usar **Personal mode**, pois esta integração serve exclusivamente ao canal do próprio fundador. Esse modo dispensa verificação OAuth, aviso de app não verificado e expiração de sete dias do modo Testing. A limitação é importante: somente a mesma conta Google que criou o app pode autorizar o OAuth. Portanto, faça todo o procedimento conectado à conta Google que administra o canal `@2exlab`. Não crie o projeto em outra conta; Personal mode não pode ser convertido depois para External ou Internal. [Documentação oficial do Google](https://support.google.com/cloud/answer/15544987).
 
-> Para operação contínua, o app precisa estar em produção (não permanecer no modo Testing, cujos refresh tokens expiram em sete dias para esses escopos). A publicação em produção pode exibir o aviso de app não verificado e está sujeita aos limites/requisitos do Google. O modo Testing não serve para a automação contínua: refresh tokens de projetos externos em teste expiram em sete dias quando usam esses escopos. Não solicite verificação nem ative faturamento para este teste. Se o Google bloquear a autorização ou exigir verificação/faturamento, pare e não tente contornar a proteção.
+1. Abra [Google Cloud — criação de app Personal mode](https://console.cloud.google.com/auth/overview/personal), conectado à conta Google que administra `@2exlab`.
+2. Crie um novo projeto em **Personal mode** e configure um OAuth Client do tipo **Web application**.
+3. Nome sugerido: `2ex-lab uploader`.
+4. Em **Authorized redirect URIs**, adicione exatamente: `https://developers.google.com/oauthplayground`.
+5. Conclua e copie imediatamente o **Client ID** e o **Client Secret**. O Google informa que o segredo completo pode não ficar visível novamente depois de fechar a janela de criação; guarde-o diretamente no GitHub, sem enviá-lo pelo chat.
+6. Abra [Google API Library — YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) e habilite a API no projeto Personal mode. Não ative faturamento.
+7. Em [Google Auth Platform — Data Access](https://console.cloud.google.com/auth/scopes), adicione somente estes escopos:
+   - `https://www.googleapis.com/auth/youtube.upload`
+   - `https://www.googleapis.com/auth/youtube.readonly`
+
+Se o Google não oferecer Personal mode ou bloquear a criação/autorização, pare e informe a mensagem exibida. Não mude para External, não solicite verificação e não habilite faturamento como tentativa de contorno.
 
 ## Gerar o refresh token — uma única autorização
 
 1. Abra [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground).
-2. Clique na engrenagem (Settings), marque **Use your own OAuth credentials** e informe o Client ID e Client Secret do cliente criado acima. Na mesma tela, mantenha **Access type = Offline** e **Prompt = Consent** para receber um refresh token.
-3. No campo de escopo, informe os dois escopos, separados por espaço: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`; autorize somente a conta Google que administra o canal `@2exlab`.
-4. Clique em **Authorize APIs** e conclua a autorização do Google.
-5. Clique em **Exchange authorization code for tokens**. Copie o valor de **Refresh token**. Ele é uma credencial de longa duração, mas pode ser revogado ou invalidado pelo Google; trate-o como senha.
+2. Clique na engrenagem (**Settings**), marque **Use your own OAuth credentials** e informe o Client ID e Client Secret criados no passo anterior.
+3. Na mesma tela, mantenha **Access type = Offline** e **Prompt = Consent**.
+4. No campo de escopo, informe os dois escopos, separados por espaço: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`.
+5. Clique em **Authorize APIs** e conclua a autorização da conta Google que administra `@2exlab`.
+6. Clique em **Exchange authorization code for tokens** e copie o valor de **Refresh token**. Ele é uma credencial de longa duração, mas pode ser revogado ou invalidado pelo Google; trate-o como senha.
 
 ## Guardar os três segredos no GitHub
 
@@ -43,12 +47,13 @@ Depois que este workflow estiver integrado à `main` e os três segredos estiver
 
 1. Abra [GitHub Actions — YouTube private review upload](https://github.com/2exlab/2exlab.github.io/actions/workflows/youtube-private-upload.yml).
 2. Escolha **Run workflow**, mantenha a branch `main`, digite `YES` no campo de confirmação e execute.
-3. O job renderiza o vídeo, envia-o com `privacyStatus=private` e imprime o link de revisão no log final. O MP4 temporário é apagado ao final.
+3. O job renderiza o vídeo, valida que a autorização corresponde ao ID exato do canal `@2exlab`, envia-o com `privacyStatus=private` e imprime o link de revisão no log final. O MP4 temporário é apagado ao final.
 
 O workflow não muda a privacidade do vídeo depois do upload. A alteração para Público continua exigindo aprovação explícita do fundador para a versão final.
 
 ## Referências oficiais
 
+- [Google Auth Platform — Personal mode](https://support.google.com/cloud/answer/15544987)
 - [YouTube Data API — autorização](https://developers.google.com/youtube/data/guides/authentication)
 - [YouTube Data API — upload de vídeo](https://developers.google.com/youtube/data/guides/uploading_a_video)
 - [Google OAuth — acesso off-line e refresh tokens](https://developers.google.com/identity/protocols/oauth2/web-server)
