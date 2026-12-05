@@ -67,8 +67,8 @@ def main() -> int:
     credentials.refresh(Request())
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
     channels = youtube.channels().list(part="snippet", mine=True).execute().get("items", [])
-    if len(channels) != 1 or channels[0].get("snippet", {}).get("title") != EXPECTED_CHANNEL_TITLE:
-        actual = [item.get("snippet", {}).get("title", "(sem título)") for item in channels]
+    if len(channels) != 1 or channels[0].get("id") != EXPECTED_CHANNEL_ID:
+        actual = [{"id": item.get("id"), "title": item.get("snippet", {}).get("title", "(sem título)")} for item in channels]
         raise RuntimeError(f"OAuth account is not the expected 2ex-lab channel. Channels returned: {actual}")
 
     request = youtube.videos().insert(
