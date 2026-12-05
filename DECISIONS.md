@@ -152,3 +152,13 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Precedência:** D-018 substitui a paleta azul-marinho/azul-petróleo/âmbar anteriormente registrada como referência cromática. D-013 permanece apenas para critérios não cromáticos verificáveis e compatíveis. D-015 continua definindo Shorts como formato principal, linguagem minimalista e HyperFrames como centro de composição.
 - **Limites:** esta decisão atualiza documentação; não altera CSS do site, não realiza deploy e não autoriza publicação ou agendamento. Qualquer migração visual do portal exige mudança própria e validação.
 - **Referência normativa:** docs/brand-guidelines.md, docs/design-system.md e seção 15 de docs/audiovisual-editorial.md.
+
+### D-020 — Upload privado ao YouTube pelo vidIQ
+- **Data:** 2026-12-05.
+- **Estado:** método operacional selecionado; upload real ainda precisa ser executado e validado.
+- **Decisão:** usar a conexão vidIQ já ativa e autorizada do canal @2exlab como ponte de importação e envio do MP4 ao YouTube. HyperFrames permanece responsável exclusivamente pela composição e renderização.
+- **Privacidade:** todo primeiro envio para avaliação usa `privacyStatus=private`, sem agendamento e sem destinos adicionais. A alteração para Público depende de aprovação explícita posterior do fundador.
+- **Conta confirmada:** canal `UCmwmVmsEZTCxRDpgRIMNgdw`, @2exlab, conexão ativa e `canPublish=true` em 2026-12-05.
+- **Exclusões:** não configurar OAuth/Google Cloud, refresh tokens, credenciais do YouTube, Google Colab ou Vercel; não armazenar MP4 em artefatos ou URLs públicos.
+- **Limite de validação:** a conexão e a permissão foram verificadas; isso não comprova upload. O método só será marcado como operacional após o primeiro MP4 ser importado, enviado como Privado e o link ser confirmado.
+- **Referência:** `docs/youtube-private-review.md`.
