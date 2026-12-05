@@ -147,8 +147,8 @@ A identidade audiovisual deve manter continuidade entre cenas, episódios, thumb
 
 ### Sistema visual-base confirmado
 - Linguagem: editorial científica, moderna, minimalista e sofisticada; acolhedora, humana e não infantilizada.
-- Paleta de trabalho: azul-marinho profundo como base, azul-petróleo como cor secundária e âmbar como acento. Usar tons neutros para respiro e leitura; não introduzir cores saturadas adicionais sem função informativa.
-- Tipografia: sans-serif editorial de alta legibilidade, hierarquia estável entre título, subtítulo, rótulos e fontes; evitar fontes decorativas e texto excessivo dentro da imagem.
+- Paleta normativa: aplicar os sete tokens medidos do Brand Kit v2, documentados em docs/brand-guidelines.md. Para Shorts, brand-light #EFCD92 é o fundo bege padrão; canvas #FFFFFF e surface #F6F7F5 são fundos/superfícies alternativos. Texto principal ink #1D2321, texto secundário ink-muted #555F59; acentos brand-accent #1B5E41 e accent #075C3B. A paleta azul-marinho/azul-petróleo/âmbar anterior foi substituída pela D-018.
+- Tipografia audiovisual normativa: Inter 700 para títulos e Inter 400 para leitura, usando os nove estilos e medidas relativas do Brand Kit v2. Manter hierarquia estável entre título, subtítulo, rótulos e fontes; evitar fontes decorativas e texto excessivo dentro da imagem.
 - Composição: uma ideia central por quadro; áreas negativas generosas; alinhamento e margens consistentes; elementos informativos com hierarquia clara.
 - Elementos científicos: diagramas, esquemas, linhas do tempo e infográficos limpos; dados só podem aparecer quando rastreáveis a fonte, população, período e unidade.
 - Ilustração: preservar a gramática visual da imagem de referência (tratamento dos contornos, geometria, textura e proporções) em todas as imagens do episódio. Não misturar fotografia genérica, 3D, cartoon e ilustração editorial no mesmo conjunto sem justificativa narrativa.
@@ -164,9 +164,55 @@ A identidade audiovisual deve manter continuidade entre cenas, episódios, thumb
 7. Evitar cortes rápidos, flashes, movimento decorativo e excesso de estímulos. Movimento deve explicar uma relação, não apenas ornamentar.
 
 ### Limite de fidelidade da referência
-A paleta nominal e a linguagem editorial acima estão confirmadas. Os códigos HEX, a espessura exata dos traços, a geometria específica, a textura e a tipografia da imagem de referência só devem ser registrados após a imagem original ser incorporada ao pacote de produção ou reanexada para inspeção. Até essa extração, não inventar valores nem alegar reprodução pixel a pixel. A referência do fundador prevalece sobre escolhas genéricas de prompts.
+A paleta e a tipografia normativas passam a ser as medidas do Brand Kit v2, conforme D-018 e docs/brand-guidelines.md. A imagem de referência continua podendo orientar continuidade não cromática (formas, contornos e textura) somente quando esses atributos forem observáveis no arquivo original. Não inventar detalhes nem alegar reprodução pixel a pixel.
 
 ### Bloco-base para prompts visuais
-Manter a identidade visual do 2ex-lab: ilustração editorial científica minimalista e sofisticada, paleta azul-marinho profundo + azul-petróleo + âmbar, tipografia limpa e legível, composição arejada, uma ideia por quadro, metáforas visuais precisas, tom acolhedor e adulto. Reproduzir a mesma gramática de contornos, formas, textura e proporções da imagem-mestra do episódio. Não acrescentar texto, números, gráficos ou símbolos não fornecidos; não usar clichês de neurodivergência, imagens genéricas de banco, estética infantil, 3D ou estilos mistos.
+Manter a identidade visual do 2ex-lab: sistema cromático Brand Kit v2 (brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41, accent #075C3B), tipografia Inter 700/400, composição arejada, uma ideia por quadro, metáforas visuais precisas, tom acolhedor e adulto. Reproduzir a mesma gramática de contornos, formas, textura e proporções da imagem-mestra do episódio. Não acrescentar texto, números, gráficos ou símbolos não fornecidos; não usar clichês de neurodivergência, imagens genéricas de banco, estética infantil, 3D ou estilos mistos.
 
 Aplicar este guia em docs/audiovisual-editorial.md e no pacote específico de cada episódio. A direção de arte não substitui revisão científica, direitos de uso nem aprovação humana.
+
+
+## 14. Padrão vigente para YouTube Shorts — HyperFrames (D-015, 2026-12-04)
+
+Shorts são o formato audiovisual principal do 2ex-lab; documentários completos são complementares. HyperFrames é o centro de composição/produção, aproveitando o fluxo que o fundador já testou no Claude.
+
+### Linguagem padrão dos Shorts
+- Fundo bege claro monocromático, uniforme e sem textura decorativa.
+- Textos como elemento visual principal, com hierarquia tipográfica clara e consistência de alinhamento, margens e ritmo.
+- Narração como eixo da experiência; voz clara, cadência natural e pausas suficientes para compreensão.
+- Legendas de alta qualidade, sincronizadas, revisadas e fiéis à narração; conferir termos científicos, nomes, siglas e números.
+- Contraste suficiente, tipografia confortável em tela pequena, safe areas para interfaces do YouTube e tempo de leitura adequado.
+- Transições discretas e movimento apenas quando melhorar a compreensão. Evitar B-roll, imagens, ícones, animações e efeitos decorativos sem função explicativa.
+- Um conceito central por Short, com gancho honesto, desenvolvimento conciso e fechamento que preserve contexto e ressalvas científicas.
+
+### Regra de escopo e consistência
+Este padrão minimalista foi aprovado para Shorts com base na descrição do fundador de um resultado produzido com HyperFrames no Claude. O arquivo de vídeo não foi inspecionado diretamente nesta sessão; não alegar validação visual além do relato recebido. O padrão não substitui a direção de arte documental da seção 13 (D-013), que permanece aplicável a documentários completos quando a narrativa exigir recursos mais elaborados.
+
+### Produção e revisão
+HyperFrames deve ser o caminho de composição padrão. Priorizar templates reutilizáveis, arquivos e instruções portáveis, exportação local e ferramentas gratuitas. Não introduzir serviços pagos, Vercel ou novas plataformas. Revisar a peça final, narração, legendas, acessibilidade, referências, título e descrição. Nenhum upload, agendamento ou publicação sem autorização explícita.
+
+### NotebookLM pausado (D-016)
+NotebookLM não integra o fluxo ativo neste momento. Não executar importação, sincronização, autenticação ou geração de Video Overview. Preservar a integração existente como histórico até nova decisão do fundador.
+
+
+## 15. Brand Kit v2 — sistema visual normativo para HyperFrames (D-018)
+
+O Brand Kit v2 medido a partir de 2exlab.github.io em 2026-12-04 passa a ser a fonte normativa para cores, tipografia, escalas, espaçamentos, componentes e logo dos materiais audiovisuais. A especificação integral e os valores medidos estão em docs/brand-guidelines.md.
+
+### Aplicação obrigatória
+
+- Shorts: fundo uniforme brand-light #EFCD92; não usar bege aproximado nem acrescentar textura.
+- Fundos alternativos: canvas #FFFFFF e surface #F6F7F5, somente quando houver razão de composição.
+- Texto: ink #1D2321; apoio: ink-muted #555F59; acentos: brand-accent #1B5E41 e accent #075C3B.
+- Tipografia: Inter 700 para títulos e Inter 400 para corpo/leitura. Usar os nove estilos tipográficos do kit, respeitando entrelinha, tracking, cor e escala relativa à largura do quadro.
+- Espaçamento: aplicar gap 0.99%, pad edge 3.23%, gap tight 0.73% e pad region 1.3% da largura do vídeo como referências de composição.
+- Componentes: button-primary, card, button-primary-giant e nav-bar são recursos disponíveis, não elementos obrigatórios. A nav-bar deve aparecer no máximo em um quadro de estabelecimento.
+- Logo: usar o artwork original logo-dark.png quando disponível e necessário. Não redesenhar, distorcer ou inventar variantes.
+- O painel registra zero clipes de áudio e zero screenshots de produto; não atribuir a ele voz, trilha ou capturas inexistentes.
+- O registro canvas-0 · ink #111111 permanece sem interpretação até confirmação; não o converter em token cromático.
+
+### Precedência e limites
+
+D-018 substitui a paleta azul-marinho/azul-petróleo/âmbar anteriormente registrada como referência cromática. D-013 permanece apenas para critérios de continuidade visual não cromáticos que não conflitem com o Brand Kit e que possam ser verificados. D-015 continua definindo o formato principal (Shorts), a linguagem minimalista e o fluxo HyperFrames. Não alterar o CSS do site por consequência desta atualização documental; mudanças na implementação web exigem revisão e validação próprias.
+
+O template deve ser validado em renderização vertical 9:16, em tela móvel, com contraste, safe areas, legibilidade, sincronização das legendas e fidelidade aos tokens.

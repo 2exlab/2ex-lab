@@ -1,6 +1,8 @@
 # Integração segura com Gemini Notebook (NotebookLM)
 
-**Estado:** integração oficial de ingestão de fontes implementada para execução local; requer configuração OAuth pelo responsável. A geração de Video Overview continua manual na interface.
+**Estado:** implementação técnica histórica; PAUSADA por D-016 (2026-12-04). A integração de ingestão de fontes foi implementada, mas não deve ser executada. OAuth, importação, sincronização e geração de Video Overview permanecem suspensos até nova decisão expressa do fundador.
+
+> **Aviso operacional:** as instruções e comandos abaixo foram preservados apenas como documentação histórica. Não executar, não solicitar credenciais e não configurar projeto Google Cloud enquanto D-016 estiver vigente. O fluxo audiovisual ativo para Shorts é HyperFrames local.
 
 ## O que mudou
 
@@ -33,7 +35,7 @@ O conteúdo recebido pelo NotebookLM é material de apoio editorial, não fonte 
 - [ ] Gerar Video Overview via API: ainda não disponível; geração de artefatos consta no roadmap do Google.
 - [ ] Revisar e aprovar o Video Overview na interface: etapa humana obrigatória.
 
-## Configuração única — sem segredo no GitHub
+## Configuração histórica — não executar enquanto D-016 vigorar
 
 A autenticação é local. Não guardar token OAuth em arquivos do repositório, GitHub Actions, issue, PR ou log.
 
@@ -53,9 +55,11 @@ A autenticação é local. Não guardar token OAuth em arquivos do repositório,
 
 A API está gratuita durante a Public Preview, segundo a documentação oficial. Ainda assim, manter a política de R$ 0: **se o Console solicitar cartão, ativação de faturamento ou qualquer pagamento, interromper a configuração e não prosseguir.** Não ativar serviços pagos.
 
-## Uso
+## Uso histórico — comandos preservados, não executar
 
-Primeiro, executar o dry-run (não envia nada):
+Os comandos abaixo documentam a implementação anterior. Não executar enquanto D-016 estiver vigente.
+
+Primeiro, o fluxo antigo previa executar o dry-run (não envia nada):
 
 ```bash
 python scripts/sync_notebooklm.py \

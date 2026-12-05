@@ -53,14 +53,18 @@ Se uma instrução do usuário entrar em conflito com uma restrição de seguran
 - Siga `docs/audiovisual-editorial.md` e `docs/editorial-multiformat-pipeline.md` para pautas, pesquisa, roteiro, linguagem visual, acessibilidade, ferramentas e distribuição audiovisual.
 - Trate vídeo como formato editorial com pergunta central, público, promessa, narrativa autoral e valor próprio; não como leitura de artigo nem adaptação mecânica de tendências.
 - Pesquise e verifique fontes antes de roteirizar ou gerar mídia. Diferencie evidência, interpretação, hipótese, experiência e tendência.
-- Escolha formato e duração em função da pauta. NotebookLM/Video Overview é ferramenta opcional de apoio, não formato obrigatório nem fonte científica.
+- Escolha formato e duração em função da pauta. NotebookLM está pausado e não integra o fluxo audiovisual ativo.
 - Revise separadamente roteiro, áudio, vídeo, Shorts, thumbnail, descrição e legendas. A aprovação de um artigo não aprova automaticamente seus derivados.
 - Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.
 
 
-## Requisito inegociável — esteira científica para NotebookLM
+## Requisito inegociável — esteira científica compartilhada e HyperFrames
 
-A pesquisa do 2ex-lab deve alimentar uma esteira automatizada de descoberta, deduplicação, verificação e síntese (Crossref, OpenAlex, PubMed e Europe PMC), que produza dossiê científico e pacote audiovisual pronto para inclusão simples no NotebookLM: fontes, referências/DOIs/URLs, limitações, pergunta central, público, promessa, roteiro falado, prompt e direção visual. O pacote deve ser publicado internamente como uma única página/arquivo Markdown ou HTML com link único. A prioridade de implementação é a infraestrutura compartilhada de descoberta científica e geração de dossiês, reutilizável por artigos e vídeos. Não exigir pesquisa/cópia/organização manual de múltiplas fontes pelo fundador. A integração direta ao NotebookLM só pode usar API oficial, gratuita e autorizada; até lá, a importação manual de um único pacote é aceitável. Não usar automação não oficial, extensões, scraping autenticado ou serviços pagos. A ferramenta NotebookLM continua sendo destino de produção, não fonte científica. Revisão humana e autorização de publicação permanecem obrigatórias.
+A pesquisa do 2ex-lab deve alimentar a esteira existente de descoberta, deduplicação, verificação e dossiês (OpenAlex, Crossref, PubMed e Europe PMC), reutilizada por artigos e audiovisual. O pacote por pauta deve conter metadados, identificadores, proveniência, links, licenças verificadas, afirmações rastreáveis, roteiro autoral, storyboard, falas correspondentes às telas, SEO/GEO e checklist humano. D-014 proíbe copiar abstracts/resumos ou textos integrais de terceiros.
+
+Para Shorts, HyperFrames é o centro ativo de composição/renderização (D-015). O adaptador local recebe roteiro/storyboard revisados; não pesquisa, não valida ciência, não gera voz e não publica. Usar a implementação documentada em docs/hyperframes-integration.md e scripts/build_hyperframes_short.py, sem criar uma segunda esteira ou instalar dependências no site Astro.
+
+NotebookLM/Gemini Notebook está pausado por D-016. Não executar OAuth, autenticação, importação, sincronização ou Video Overview; preservar código e documentação como histórico até nova decisão expressa. Revisão humana e autorização de publicação permanecem obrigatórias.
 
 ## Diretriz inegociável — ciência, tecnologia e perspectiva profissional (D-012)
 
@@ -72,4 +76,27 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 
 ## Direção de arte audiovisual
 
-Aplicar a seção 13 de docs/audiovisual-editorial.md em toda imagem, cena, thumbnail e material derivado. A imagem-mestra fornecida pelo fundador é a referência de continuidade. Manter azul-marinho profundo, azul-petróleo e âmbar, estética editorial científica minimalista, legibilidade móvel e consistência de contornos, formas e textura. Não inventar HEX ou atributos da imagem que não tenham sido extraídos do arquivo original. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
+Aplicar docs/brand-guidelines.md e a seção 15 de docs/audiovisual-editorial.md como referência cromática e tipográfica normativa (D-018). Não utilizar a paleta azul-marinho/azul-petróleo/âmbar como sistema vigente. Preservar estética editorial científica minimalista, legibilidade móvel e consistência apenas dos elementos não cromáticos que possam ser verificados. Evitar B-roll genérico, clichês e estilos visuais misturados. Toda peça permanece sujeita à revisão humana e à autorização de publicação.
+
+## Diretrizes vigentes adicionadas em 2026-12-04
+
+- Shorts são o formato audiovisual principal; documentários completos são complementares. HyperFrames é o centro de composição audiovisual.
+- Padrão de Shorts: fundo bege claro monocromático, tipografia hierárquica, narração e legendas sincronizadas de alta qualidade; minimalismo e legibilidade móvel prevalecem. Não adicionar complexidade visual decorativa.
+- A diretriz acima vale para Shorts e não substitui automaticamente a direção de arte específica dos documentários (D-013).
+- NotebookLM está pausado. Não executar sincronização, importação, autenticação ou Video Overview; preservar a implementação já existente como histórico até nova decisão.
+- SEO/GEO: priorizar cauda longa com demanda comprovada, intenção e dificuldade orgânica avaliadas na SERP. Competition de Ads não é concorrência orgânica. Não inventar métricas. Seguir docs/seo-geo-strategy.md.
+- Preservar o contexto do fundador: empreendedor individual, responsabilidades familiares prioritárias, tempo assíncrono e fragmentado, investimento financeiro zero. Reduzir fricção e não delegar tarefas técnicas evitáveis.
+
+
+## Brand Kit v2 — regra obrigatória
+
+Antes de criar ou revisar material audiovisual, consultar docs/brand-guidelines.md. Usar os HEX, estilos Inter, escalas relativas, espaçamentos, componentes e logo exatamente como documentados. Não inventar ativos ausentes nem reinterpretar canvas-0 · ink #111111. D-018 prevalece sobre paletas audiovisuais anteriores; D-015 mantém o fluxo minimalista de Shorts/HyperFrames. Esta diretriz documental não autoriza alterações no site nem publicação.
+
+## Upload privado ao YouTube — D-019/D-020
+
+- Para Shorts, renderize com o runner HyperFrames já validado e use a conexão vidIQ existente do canal @2exlab somente como ponte de importação e envio ao YouTube.
+- O primeiro envio para avaliação deve ser Privado, sem agendamento e sem destinos adicionais. Não usar Não listado.
+- Manter o MP4 em transferência privada, sem artefatos ou URLs públicos.
+- A conexão vidIQ ativa não comprova upload. Só declarar concluído após confirmar o estado do vídeo no YouTube e obter seu link privado.
+- A revisão humana ocorre no vídeo privado. Mudança para Público exige aprovação explícita posterior do fundador.
+- Procedimento normativo: docs/youtube-private-review.md.

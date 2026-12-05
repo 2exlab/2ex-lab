@@ -77,18 +77,19 @@ Atualize este arquivo somente quando houver mudança duradoura no objetivo, arqu
 
 ## Produção audiovisual — diretriz vigente (2026-12-03)
 
-A produção audiovisual é uma frente editorial própria, submetida ao rigor científico e aos pilares D-008. Cada peça parte de pergunta central, público definido, promessa editorial honesta e dossiê de evidências; deve acrescentar valor narrativo e visual, sem ser mera leitura de artigo ou reação a tendências. Formato e duração são escolhidos caso a caso. A identidade deve ser moderna, minimalista e sofisticada, com infográficos verificáveis e acessibilidade planejada desde o roteiro. NotebookLM/Video Overview é opção de apoio, não padrão obrigatório nem fonte de autoridade. Primeiro validar um episódio principal; Shorts são derivados apenas quando autônomos; podcast/Spotify fica para etapa posterior. Toda peça exige revisão humana própria e autorização explícita antes de publicar/agendar. Investimento financeiro permanece zero. Norma detalhada: [docs/audiovisual-editorial.md](docs/audiovisual-editorial.md).
+A produção audiovisual é uma frente editorial própria, submetida ao rigor científico e aos pilares D-008. D-015 define Shorts como formato principal e HyperFrames como centro de composição; documentários completos são complementares. Cada peça parte de pergunta central, público definido, promessa editorial honesta e dossiê de evidências; deve acrescentar valor narrativo e visual, sem ser mera leitura de artigo ou reação a tendências. O padrão dos Shorts é tipográfico e minimalista, com fundo brand-light #EFCD92, Inter, narração e legendas revisadas. NotebookLM está pausado por D-016 e não integra o fluxo ativo. Toda peça exige revisão humana própria e autorização explícita antes de publicar/agendar. Investimento financeiro permanece zero. Norma detalhada: [docs/audiovisual-editorial.md](docs/audiovisual-editorial.md).
 
 
-## Requisito operacional vigente — pesquisa integrada ao Gemini Notebook (D-011)
+## Pipeline científico compartilhado e status das ferramentas audiovisuais (D-011/D-014/D-015/D-016)
 
-A esteira de descoberta e normalização (OpenAlex, Crossref, PubMed e Europe PMC), seleção editorial, dossiês e geração de pacote Markdown compartilhado para artigos e vídeos está integrada à `main` pelas Fases A–D (PRs #46, #49 e #50). Os adaptadores PubMed e Europe PMC foram validados em smoke test real e habilitados na configuração; a descoberta agendada seguinte deve confirmar seu comportamento conjunto em uma execução completa.
+A esteira de descoberta e normalização (OpenAlex, Crossref, PubMed e Europe PMC), seleção editorial, dossiês e geração de pacote Markdown compartilhado para artigos e vídeos está integrada à main pelas Fases A–D (PRs #46, #49 e #50). Os adaptadores PubMed e Europe PMC foram validados em smoke test real e habilitados na configuração; a descoberta agendada seguinte deve confirmar seu comportamento conjunto em uma execução completa.
 
 O pacote contém somente metadados bibliográficos, identificadores, links, proveniência e informações de acesso/licença quando verificadas. Não inclui abstracts/resumos nem textos integrais de terceiros (D-014). A leitura das publicações originais e a síntese autoral continuam obrigatórias e humanas.
 
-A integração com a API oficial Gemini Notebook foi implementada em `scripts/sync_notebooklm.py` e documentada em `docs/notebooklm-integration.md` (PR #60). O sincronizador é local, usa OAuth, opera em dry-run por padrão e envia somente o pacote autoral do 2ex-lab e o artigo próprio do projeto. Não usa GitHub Actions para autenticação, não armazena tokens no repositório e não ingere URLs de artigos de terceiros. A API está em Public Preview; durante a prévia, exige conta Google pessoal que já tenha acessado o Gemini Notebook, projeto Google Cloud e OAuth. Se houver solicitação de cartão ou faturamento, interromper para preservar investimento zero.
+A integração Gemini Notebook/NotebookLM permanece apenas como histórico documental por D-016. Não faz parte do fluxo audiovisual ativo e não deve ser retomada como etapa de produção.
 
-**Pendências reais:** autenticação OAuth do responsável; primeira sincronização até as duas fontes ficarem `ACTIVE`; geração manual do Video Overview na interface; revisão humana de roteiro/áudio/imagens/legendas e autorização específica antes de qualquer publicação ou agendamento. A API ainda não gera o Video Overview. Nenhum vídeo foi gerado ou publicado nesta etapa.
+O fluxo audiovisual ativo para Shorts é HyperFrames local. O adaptador scripts/build_hyperframes_short.py e o runner scripts/render_hyperframes_short.sh, documentados em docs/hyperframes-integration.md, convertem o roteiro/storyboard em projeto HTML 1080×1920, narração, transcrição local por palavra, captions.srt alinhado, manifesto, snapshots e MP4 de revisão. Na branch do PR #63, o runner foi atualizado para usar a TTS nativa do HyperFrames CLI 0.10.15 (Kokoro-82M, voz feminina pt-BR pf_dora) e transcrição local Whisper tiny/pt; o adaptador alinha falas e cenas por timestamps, exige correspondência mínima de 80% e interrompe o render se o alinhamento for insuficiente. A cadeia ponta a ponta foi validada no head atual do PR #63 pela execução HyperFrames validation #140 (sucesso) e Build site #524 (sucesso). O runner gerou e verificou MP4 1080×1920/30 fps, 41,3 s e 2,8 MB; a TTS pt-BR `pf_dora` foi confirmada pelo runner, a transcrição Whisper tiny/pt atingiu 91,6% de correspondência e o HyperFrames check reportou zero erros/avisos nas sete áreas verificadas. O runner apagou o MP4 e os arquivos temporários; nenhum artefato/URL público foi criado. A voz ainda não passou por aprovação auditiva humana. O PR #63 permanece draft e não integrado à main. O canal vidIQ `@2exlab` está ativo e com `canPublish=true`. Próxima etapa: obter o MP4 por transferência privada, importá-lo no vidIQ e enviá-lo ao canal como Privado, sem agendamento. Nenhum upload foi realizado.
+
 
 ## Princípio editorial permanente — paralelo ciência e tecnologia (D-012)
 
@@ -98,4 +99,25 @@ A experiência profissional do fundador em UX, gestão de sistemas e tecnologia 
 
 ## Direção de arte audiovisual — baseline confirmado (2026-12-03)
 
-A identidade visual dos vídeos deve manter continuidade a partir da imagem-mestra enviada pelo fundador: estética editorial científica moderna, minimalista e sofisticada; paleta azul-marinho profundo, azul-petróleo e âmbar; tipografia limpa; composição arejada; infográficos verificáveis; tom acolhedor e adulto. A gramática exata de contornos, formas, textura, proporções e códigos HEX depende da inspeção do arquivo original e não deve ser inventada. Norma: seção 13 de docs/audiovisual-editorial.md.
+A identidade visual audiovisual é regida pelo Brand Kit v2 medido a partir do site em 2026-12-04: sete tokens cromáticos, Inter 700/400, nove estilos tipográficos, quatro medidas de espaçamento, quatro componentes e logo logo-dark.png. A paleta anterior azul-marinho/azul-petróleo/âmbar foi substituída pela D-018. Especificação: docs/brand-guidelines.md; aplicação audiovisual: seção 15 de docs/audiovisual-editorial.md.
+
+## Decisões operacionais atuais — 2026-12-04
+
+- Shorts são o formato audiovisual principal do canal; documentários completos são complementares.
+- HyperFrames é o centro de produção/composição. O fundador obteve um Short satisfatório no Claude usando fundo bege claro monocromático, textos tipográficos, narração e legendas de alta qualidade. A descrição é a referência operacional disponível; o arquivo não foi inspecionado nesta sessão.
+- Padrão de Shorts: minimalismo editorial, legibilidade móvel, contraste, ritmo confortável, legendas revisadas e sincronizadas. Não inserir elementos visuais por decoração.
+- A identidade documental D-013 permanece separada; o fundo bege minimalista não substitui automaticamente a direção de arte dos documentários.
+- NotebookLM pausado por decisão do fundador. Integração e pacote já existentes são históricos, não etapas ativas; não remover nem executar sem nova decisão.
+- Operação: investimento financeiro zero, sem Vercel, baixa fricção, fundador individual com responsabilidades familiares prioritárias e disponibilidade fragmentada/assíncrona. Revisão humana e autorização explícita antes de publicar.
+- SEO/GEO: estratégia de cauda longa baseada em métricas reais e análise de SERP, com prioridade para demanda relevante, baixa dificuldade orgânica e intenção informacional alinhada ao projeto. Ver docs/seo-geo-strategy.md.
+
+
+## Brand Kit v2 — estado confirmado (D-018, 2026-12-04)
+
+O fundador compartilhou o conteúdo do painel Brand guidelines v2, que declara valores medidos a partir de 2exlab.github.io e normativos. O guia foi transcrito em docs/brand-guidelines.md. Para audiovisual, o fundo padrão dos Shorts é brand-light #EFCD92; tipografia Inter 700/400; texto ink #1D2321, texto secundário ink-muted #555F59, fundos alternativos canvas #FFFFFF e surface #F6F7F5, acentos brand-accent #1B5E41 e accent #075C3B. Os estilos, escalas, espaçamentos e componentes completos estão no guia.
+
+O painel identifica o logo logo-dark.png, mas esta referência não comprova que o arquivo esteja no repositório. Registra zero clipes de áudio e zero screenshots de produto. O item canvas-0 · ink #111111 permanece sem interpretação até confirmação. A documentação não alterou o CSS do site, não fez deploy e não publicou conteúdo.
+
+## Upload privado ao YouTube — estado vigente (D-019/D-020, 2026-12-05)
+
+O primeiro envio para avaliação deve usar a conexão vidIQ já ativa do canal @2exlab, exclusivamente como ponte de importação/publicação. Não criar artefatos ou URLs públicos. O rascunho do YouTube deve usar privacidade Privado, sem agendamento e sem destinos adicionais. A autorização atual cobre o upload privado para revisão; mudança para Público exige aprovação explícita posterior. O método de upload ainda não foi executado; a conexão ativa não é prova de upload. Referência: docs/youtube-private-review.md.

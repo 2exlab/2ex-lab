@@ -141,7 +141,7 @@ No 2ex-lab, ciência vem antes da promessa. Acompanhe o artigo e consulte as fon
 
 | Cena | Conteúdo | Visual proposto | Salvaguarda |
 | --- | --- | --- | --- |
-| 1. A pergunta | Capacidades e dificuldades podem coexistir? | Uma composição abstrata única com duas dimensões coexistindo; azul-marinho e azul-petróleo, âmbar pontual. | Não dividir em duas pessoas nem sugerir que uma dimensão elimina a outra. |
+| 1. A pergunta | Capacidades e dificuldades podem coexistir? | Uma composição abstrata única com duas dimensões coexistindo; usar tokens do Brand Kit v2: fundo brand-light #EFCD92 ou canvas #FFFFFF, texto ink #1D2321 e acento verde brand-accent #1B5E41. | Não dividir em duas pessoas nem sugerir que uma dimensão elimina a outra. |
 | 2. Definição | 2e e recorte do estudo | Tipografia editorial e diagrama simples: altas habilidades + SLD, identificando que é uma configuração específica. | Não representar todas as pessoas 2e por um único perfil. |
 | 3. Três grupos | Estrutura da amostra | Três blocos visuais alinhados, cada um com rótulo completo; números somente se forem legíveis e revisados. | Não usar ícones de pessoas como se fossem prevalência populacional. |
 | 4. Método | Avaliações cognitivas, linguagem e CART | Fluxo visual: avaliação → comparação → exploração estatística. | Não apresentar CART como ferramenta clínica validada. |
@@ -152,7 +152,7 @@ No 2ex-lab, ciência vem antes da promessa. Acompanhe o artigo e consulte as fon
 
 ### Regras para todas as cenas
 
-- Azul-marinho profundo como base, azul-petróleo como estrutura e âmbar como acento pontual; neutros para respiro.
+- Aplicar Brand Kit v2 (D-018): brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41 e accent #075C3B. A antiga paleta azul-marinho/azul-petróleo/âmbar está substituída.
 - Uma ideia principal por quadro, composição arejada e hierarquia tipográfica estável.
 - Ilustração editorial científica, minimalista e sofisticada; acolhedora e adulta, nunca infantilizada.
 - Reutilizar a mesma gramática de contornos, geometria, textura, proporções e escala da imagem-mestra.
@@ -189,7 +189,7 @@ Não apresente percentuais de sensibilidade/especificidade nem pontos de corte n
 
 Diferencie claramente: (1) o que os autores investigaram; (2) o que os resultados permitem sugerir; (3) o que permanece incerto; (4) a interpretação editorial do 2ex-lab. Não invente citações, falas, personagens, depoimentos, cenas documentais ou dados. Não use fontes externas que não estejam no notebook.
 
-A direção visual deve seguir a imagem-mestra do 2ex-lab e a seção 13 de docs/audiovisual-editorial.md: ilustração editorial científica minimalista e sofisticada, azul-marinho profundo, azul-petróleo e âmbar, neutros para respiro, tipografia legível, composição arejada, uma ideia por quadro, contornos e textura consistentes com a referência. Não usar estética infantil, 3D, B-roll genérico, clichês de neurodivergência ou gráficos com números não autorizados. Descrever verbalmente toda informação visual essencial.
+A direção visual deve seguir o Brand Kit v2 (D-018) e as seções 13 e 15 de docs/audiovisual-editorial.md: cores brand-light #EFCD92, canvas #FFFFFF, surface #F6F7F5, ink #1D2321, ink-muted #555F59, brand-accent #1B5E41 e accent #075C3B; tipografia Inter 700/400; composição arejada, uma ideia por quadro e contornos/texturas não cromáticos somente quando verificados na referência. A antiga paleta azul-marinho/azul-petróleo/âmbar está substituída. Não usar estética infantil, 3D, B-roll genérico, clichês de neurodivergência ou gráficos com números não autorizados. Descrever verbalmente toda informação visual essencial.
 
 Narração calma em português brasileiro, com pausas, ritmo compreensível e termos científicos pronunciados corretamente. Não incluir chamada comercial. Encerrar respondendo à pergunta inicial e indicando o artigo e as fontes originais.
 

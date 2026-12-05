@@ -74,3 +74,31 @@ Não introduzir novas cores primárias. Tons neutros são derivados funcionais e
 ## 8. Critério de mudança
 
 Qualquer alteração de cor, tipografia, largura, escala ou componente deve respeitar este documento. Melhorias de UX podem ajustar a implementação, mas não podem alterar silenciosamente a identidade aprovada.
+
+
+## 9. Brand Kit v2 — identidade medida para audiovisual
+
+A referência normativa completa está em [docs/brand-guidelines.md](brand-guidelines.md). O Brand Kit v2, capturado em 2026-12-04 a partir do site, declara sete tokens de cor, Inter 700/400, nove estilos tipográficos, quatro medidas de espaçamento e quatro componentes. Seus valores são normativos para composição audiovisual e materiais HyperFrames.
+
+### Tokens medidos
+
+| Token | HEX | Papel |
+|---|---|---|
+| brand-accent | #1B5E41 | Accent principal |
+| brand-light | #EFCD92 | Background bege |
+| canvas | #FFFFFF | Background branco |
+| ink | #1D2321 | Texto |
+| surface | #F6F7F5 | Background/superfície |
+| ink-muted | #555F59 | Texto secundário/neutro |
+| accent | #075C3B | Accent secundário |
+
+Os tokens de interface legados #EEF1ED e #D9DED9 continuam documentados como auxiliares do site atual, mas não fazem parte das sete cores medidas do Brand Kit v2. Não os promover a cores principais do sistema audiovisual.
+
+### Tipografia e escopo
+
+- Para vídeo: Inter 700 em títulos e Inter 400 em corpo/leitura, com os nove estilos e escalas relativos descritos em docs/brand-guidelines.md.
+- O painel declara o logo completo logo-dark.png; usar o arquivo original, sem recriação.
+- O CSS atual do portal usa Montserrat no wordmark textual e Inter na interface. Esta atualização não modifica o CSS nem resolve por si só a implementação web; qualquer migração visual do site exige alteração e validação próprias.
+- O item canvas-0 · ink #111111 é preservado como dado bruto do painel, sem ser reinterpretado como token de fundo até confirmação.
+
+D-018 substitui a antiga paleta azul-marinho/azul-petróleo/âmbar como referência cromática normativa.

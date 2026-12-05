@@ -1,0 +1,82 @@
+name: HyperFrames validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build_hyperframes_short.py"
+      - "scripts/render_hyperframes_short.sh"
+      - "tests/test_hyperframes_short.py"
+      - "docs/shorts/**"
+      - "docs/brand-guidelines.md"
+      - "docs/hyperframes-integration.md"
+      - ".github/workflows/hyperframes-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check local runner shell syntax
+        run: bash -n scripts/render_hyperframes_short.sh
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline HyperFrames adapter tests
+        run: |
+          python -m unittest discover -s tests -p 'test_hyperframes_short.py'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+
+      - name: Ensure FFmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
+            ffmpeg -version | sed -n '1p'
+            ffprobe -version | sed -n '1p'
+          else
+            timeout 180 sudo apt-get update -qq
+            timeout 180 sudo apt-get install --no-install-recommends --yes ffmpeg
+          fi
+
+      - name: Run the same one-command workflow used locally
+        run: bash scripts/render_hyperframes_short.sh "$RUNNER_TEMP/hyperframes/short-001"
+
+      - name: Confirm rendered MP4
+        if: success()
+        run: |
+          VIDEO="$RUNNER_TEMP/hyperframes/short-001/renders/short-001-review.mp4"
+          test -s "$VIDEO"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$VIDEO")" = "1080x1920"
+          test "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VIDEO" | cut -d. -f1)" -ge 40
+
+      - name: Preserve MP4 as a short-lived authenticated workflow artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-001-review
+          path: ${{ runner.temp }}/hyperframes/short-001/renders/short-001-review.mp4
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+      - name: Remove ephemeral review project
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hyperframes"
+
+      # GitHub authentication and repository read access are required to download the artifact.
+      # Do not publish the MP4 to Pages, Releases, or any public URL.
