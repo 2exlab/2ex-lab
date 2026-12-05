@@ -1,3 +1,14 @@
+## 2026-12-05 — Short 001 render validado no HyperFrames (#140)
+
+- A execução [HyperFrames validation #140](https://github.com/2exlab/2exlab.github.io/actions/runs/47518464480) concluiu com sucesso no head do PR #63.
+- A cadeia TTS Kokoro-82M pt-BR (`pf_dora`) → Whisper tiny/pt → alinhamento por palavra → HyperFrames check/snapshots → MP4 foi concluída; `langApplied=true` foi exigido pelo runner.
+- Correspondência roteiro/transcrição: 91,6% (limite mínimo: 80%). HyperFrames reportou zero erros e zero avisos em lint, runtime, layout, motion, contraste, craft e áudio.
+- MP4 validado por ffprobe: 1080×1920, 30 fps, 41,3 s, 2,8 MB. Render concluído; quatro snapshots gerados durante a validação.
+- Build site #524 também concluiu com sucesso: [execução #47518464686](https://github.com/2exlab/2exlab.github.io/actions/runs/47518464686).
+- O runner removeu o diretório temporário, incluindo o MP4, após a validação. Nenhum artefato/URL público foi criado; nenhum upload ao YouTube foi realizado.
+- Consulta atual ao vidIQ confirmou o canal `@2exlab` ativo e `canPublish=true`. A conexão não equivale a upload concluído.
+- Estado: renderização automatizada validada; transferência privada do MP4 para importação no vidIQ e envio privado ao YouTube continuam pendentes. Revisão humana do vídeo ainda não ocorreu.
+
 ## 2026-12-04 — Primeiro render com narração e alinhamento real
 
 - HyperFrames validation #110 concluiu com sucesso a cadeia TTS → ASR → alinhamento → MP4.
