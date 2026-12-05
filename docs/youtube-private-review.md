@@ -26,8 +26,6 @@ Fluxo:
 
 ## Limites técnicos e de segurança
 
-- Não configurar OAuth/Google Cloud, credenciais, refresh tokens ou segredos do YouTube no repositório ou no GitHub Actions.
-- Não usar Google Colab.
 - Não usar Vercel, serviços pagos, faturamento ou cartão.
 - Não publicar MP4, áudio, transcrição ou previews em artefatos/URLs públicos.
 - A conexão existente do vidIQ não equivale à aprovação editorial; a autorização aqui cobre somente o upload privado para avaliação.
