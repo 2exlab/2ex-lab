@@ -159,6 +159,6 @@ Adicione identificador sequencial, data, estado (proposta, aprovada, substituíd
 - **Decisão:** usar a conexão vidIQ já ativa e autorizada do canal @2exlab como ponte de importação e envio do MP4 ao YouTube. HyperFrames permanece responsável exclusivamente pela composição e renderização.
 - **Privacidade:** todo primeiro envio para avaliação usa `privacyStatus=private`, sem agendamento e sem destinos adicionais. A alteração para Público depende de aprovação explícita posterior do fundador.
 - **Conta confirmada:** canal `UCmwmVmsEZTCxRDpgRIMNgdw`, @2exlab, conexão ativa e `canPublish=true` em 2026-12-05.
-- **Exclusões:** não configurar OAuth/Google Cloud, refresh tokens, credenciais do YouTube, Google Colab ou Vercel; não armazenar MP4 em artefatos ou URLs públicos.
+- **Privacidade da transferência:** manter o MP4 em fluxo privado, sem artefatos ou URLs públicos.
 - **Limite de validação:** a conexão e a permissão foram verificadas; isso não comprova upload. O método só será marcado como operacional após o primeiro MP4 ser importado, enviado como Privado e o link ser confirmado.
 - **Referência:** `docs/youtube-private-review.md`.
