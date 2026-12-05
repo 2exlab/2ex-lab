@@ -232,3 +232,75 @@ Toda análise ou recomendação deve:
 A experiência do fundador em UX, gestão de sistemas e tecnologia pode enriquecer a análise de concepção, usabilidade, acessibilidade e adoção de soluções. Identificá-la como perspectiva profissional aplicada, sem apresentá-la como evidência científica ou autoridade clínica. Não inventar credenciais. A IA pode apoiar pesquisa, organização, comunicação e acessibilidade, com transparência e supervisão humana.
 
 O tom deve ser útil e não invasivo: indicar recursos quando forem pertinentes, explicar para quem podem servir e permitir que a pessoa decida, sem pressão comercial ou promessa exagerada.
+
+## 11. Operação audiovisual e publicação no YouTube — regra operacional vigente (D-015)
+
+Esta seção complementa e prevalece sobre referências antigas a ferramentas audiovisuais que tenham sido substituídas por decisões posteriores. O processo deve ser simples, rastreável, gratuito e compatível com a disponibilidade fragmentada do responsável pelo projeto.
+
+### 11.1 Fonte editorial única
+
+- O site 2ex-lab é a fonte editorial canônica. O YouTube é apenas um canal de distribuição de adaptações.
+- Todo vídeo ou Short deve estar vinculado a **um artigo específico, já publicado no site**, que originou aquela peça.
+- A página inicial do site não substitui o endereço do artigo.
+- Não presumir vínculo entre um arquivo, número de renderização ou vídeo e um artigo. A associação precisa estar registrada e verificada.
+- Se não for possível identificar o artigo de origem, interromper a preparação dos metadados e registrar a pendência. Não inventar pauta, título, descrição, palavras-chave ou URL.
+
+### 11.2 Metadados derivados do artigo
+
+Preparar título, descrição, palavras-chave/tags e demais metadados exclusivamente a partir do artigo correspondente e de seu pacote SEO/GEO aprovado.
+
+- O título do vídeo deve ser uma adaptação fiel da promessa editorial do artigo, sem criar uma nova pauta.
+- A descrição do YouTube deve conter somente o link interno para o artigo correspondente no domínio oficial do 2ex-lab, além do texto autoral necessário para contextualizar o vídeo. Não acrescentar links externos, links de afiliados, referências científicas externas ou links genéricos para a homepage.
+- As fontes científicas, DOI, referências bibliográficas e informações de licença/direitos autorais verificadas ficam organizadas no artigo do site, não duplicadas como links externos na descrição do YouTube.
+- Tags e palavras-chave devem derivar dos termos e entidades do pacote SEO/GEO do artigo; não criar uma lista independente para o YouTube.
+- Não afirmar que o vídeo possui artigo correspondente até conferir a URL publicada e seu conteúdo.
+- Antes de qualquer alteração, apresentar o pacote completo de metadados para revisão humana. Só gravar alterações depois de aprovação explícita.
+
+### 11.3 Geração, transferência e publicação
+
+- Preservar integralmente o fluxo HyperFrames já validado: templates, composição, identidade visual, renderização e etapas aprovadas não devem ser alterados para resolver problemas de transferência.
+- O arquivo final de vídeo deve ser transferido para o YouTube sem serviços pagos, cobrança por uso, cartões ou créditos pagos.
+- Padrão operacional escolhido em 05/12/2026: simplificar revisão e publicação usando o YouTube Studio diretamente, sem depender do vidIQ. Não introduzir OAuth, Colab, Vercel, integrações não oficiais ou ferramentas adicionais sem necessidade comprovada.
+- A transferência direta do MP4 do fluxo HyperFrames para o YouTube Studio ainda deve ser tratada como etapa técnica a validar até que o procedimento seja executado com sucesso e registrado. Não declarar uma integração automática que não tenha sido testada.
+- O vídeo deve permanecer **Privado** durante a revisão. Não usar “Não listado” como padrão e não alterar a privacidade para público sem aprovação explícita.
+- Não publicar automaticamente. O responsável revisa o vídeo no YouTube e aprova separadamente qualquer mudança de visibilidade.
+- O uso anterior do vidIQ no envio do vídeo 2042 é um registro histórico de execução, não autorização para manter o vidIQ como dependência da esteira futura.
+
+### 11.4 Registro obrigatório por vídeo
+
+Manter um registro único por peça audiovisual com os seguintes campos:
+
+| Campo | Regra |
+| --- | --- |
+| Identificador interno | Nome/ID do arquivo renderizado, sem tratá-lo como pauta |
+| Artigo de origem | URL exata do artigo publicado no 2ex-lab |
+| Versão do artigo | Commit/versão ou data de atualização consultada |
+| Arquivo final | Nome do MP4 e confirmação de renderização |
+| Ferramenta de geração | HyperFrames e referência da sessão, quando disponível |
+| Transferência | Método realmente utilizado e estado do teste |
+| URL do YouTube | Link confirmado pelo YouTube |
+| Privacidade | Privado durante revisão; mudança exige aprovação |
+| Metadados | Título, descrição e tags derivados do artigo |
+| Revisão | Estado da conferência de conteúdo, vídeo e metadados |
+| Aprovação | Aprovação humana explícita e data |
+| Publicação | Estado, data e URL final |
+
+Não preencher campos desconhecidos com suposições. Marcar como “pendente de verificação” e não avançar etapas que dependam deles.
+
+### 11.5 Registro de execução — vídeo 2042
+
+- Arquivo: `2042.mp4`.
+- Vídeo no YouTube: https://www.youtube.com/watch?v=N5XyfGukbpw
+- YouTube Studio: https://studio.youtube.com/video/N5XyfGukbpw/edit
+- Estado confirmado: **Privado**, para revisão.
+- Geração: HyperFrames; preservar a produção já validada.
+- Transferência histórica: o envio foi concluído via vidIQ. Essa execução não altera a decisão posterior de simplificar a esteira futura usando o YouTube Studio diretamente.
+- Artigo específico de origem: **pendente de identificação e confirmação**. Não associar o vídeo a qualquer artigo por inferência.
+- Título, descrição e tags definitivos derivados do artigo: **pendentes**. Não modificar os metadados atuais antes de localizar o artigo e apresentar o pacote para aprovação.
+- Não alterar a privacidade nem publicar publicamente sem nova aprovação explícita.
+
+### 11.6 Regra de continuidade e prevenção de retrabalho
+
+Ao retomar qualquer tarefa do 2ex-lab, consultar primeiro este documento e os registros do GitHub antes de perguntar ao responsável ou repetir etapas. Reutilizar decisões, URLs, IDs, resultados de testes e aprovações já documentados. Solicitar ao responsável somente a informação realmente ausente e impossível de recuperar; nunca pedir que repita dados já registrados.
+
+A sequência padrão é: **artigo publicado identificado → pacote derivado de metadados → revisão/aprovação humana → render HyperFrames preservado → transferência para YouTube Studio → revisão privada → aprovação explícita de publicação**. Se uma etapa falhar, corrigir apenas essa etapa, sem reiniciar ou alterar partes já validadas.
