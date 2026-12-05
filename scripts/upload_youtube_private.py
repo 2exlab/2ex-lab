@@ -8,7 +8,11 @@ import re
 import sys
 from pathlib import Path
 
-SCOPES = [\n    "https://www.googleapis.com/auth/youtube.upload",\n    "https://www.googleapis.com/auth/youtube.readonly",\n]\nEXPECTED_CHANNEL_TITLE = "2ex-lab | Ciência e Neurodivergência"
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+]
+EXPECTED_CHANNEL_TITLE = "2ex-lab | Ciência e Neurodivergência"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 
@@ -47,7 +51,12 @@ def main() -> int:
         raise SystemExit("Missing one or more YouTube OAuth GitHub Actions secrets.")
 
     title, description, tags = metadata_from_package(args.package)
-    from google.auth.transport.requests import Request\n    from google.oauth2.credentials import Credentials\n    from googleapiclient.discovery import build\n    from googleapiclient.http import MediaFileUpload\n\n    credentials = Credentials(
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    credentials = Credentials(
         token=None,
         refresh_token=refresh_token,
         token_uri=TOKEN_URI,
@@ -57,7 +66,12 @@ def main() -> int:
     )
     credentials.refresh(Request())
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
-    channels = youtube.channels().list(part="snippet", mine=True).execute().get("items", [])\n    if len(channels) != 1 or channels[0].get("snippet", {}).get("title") != EXPECTED_CHANNEL_TITLE:\n        actual = [item.get("snippet", {}).get("title", "(sem título)") for item in channels]\n        raise RuntimeError(f"OAuth account is not the expected 2ex-lab channel. Channels returned: {actual}")\n\n    request = youtube.videos().insert(
+    channels = youtube.channels().list(part="snippet", mine=True).execute().get("items", [])
+    if len(channels) != 1 or channels[0].get("snippet", {}).get("title") != EXPECTED_CHANNEL_TITLE:
+        actual = [item.get("snippet", {}).get("title", "(sem título)") for item in channels]
+        raise RuntimeError(f"OAuth account is not the expected 2ex-lab channel. Channels returned: {actual}")
+
+    request = youtube.videos().insert(
         part="snippet,status",
         body={
             "snippet": {
