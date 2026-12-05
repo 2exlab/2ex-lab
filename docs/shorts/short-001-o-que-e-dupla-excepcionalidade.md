@@ -1,6 +1,6 @@
 # Short 001 — O que é dupla excepcionalidade?
 
-**Estado:** roteiro editorial inicial; prévia visual silenciosa renderizada e validada automaticamente em CI; ainda não revisada pelo fundador, sem narração final e não publicada.  
+**Estado:** roteiro e storyboard renderizados com narração pt-BR e legendas alinhadas; validação automática HyperFrames #140 aprovada (MP4 1080×1920/30 fps, 41,3 s); revisão humana de áudio/vídeo e envio privado ao YouTube ainda pendentes; não publicado.  
 **Formato:** YouTube Shorts · vertical 9:16 · linguagem minimalista HyperFrames.  
 **Cluster SEO/GEO:** fundamentos da dupla excepcionalidade.  
 **Consulta principal:** o que é dupla excepcionalidade.  
