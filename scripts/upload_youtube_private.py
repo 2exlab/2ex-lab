@@ -30,7 +30,7 @@ def metadata_from_package(path: Path) -> tuple[str, str, list[str]]:
     description = description_match.group(1).strip()
     tags_match = re.search(r"^\*\*Tags sugeridas:\*\*\s*(.+)$", text, re.MULTILINE)
     tags = [tag.strip() for tag in tags_match.group(1).split(",")] if tags_match else []
-    hashtags = re.search(r"^(#[^\n]+)$", text, re.MULTILINE)
+    hashtags = re.search(r"^(#DuplaExcepcionalidade(?:\s+#[^\s]+)*)$", text, re.MULTILINE)
     if hashtags:
         description += "\n\n" + hashtags.group(1).strip()
     return title_match.group(1).strip(), description, tags[:500]
