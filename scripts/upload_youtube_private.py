@@ -12,7 +12,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
-EXPECTED_CHANNEL_TITLE = "2ex-lab | Ciência e Neurodivergência"
+EXPECTED_CHANNEL_ID = "UCmwmVmsEZTCxRDpgRIMNgdw"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 
