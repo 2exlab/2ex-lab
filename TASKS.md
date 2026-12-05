@@ -16,10 +16,14 @@
 - [x] Registrar HyperFrames como centro de produção audiovisual e Shorts como formato principal.
 - [x] Registrar linguagem minimalista de Shorts: fundo bege claro monocromático, tipografia, narração e legendas de alta qualidade.
 - [x] Registrar Brand Kit v2 como referência normativa (D-018), com tokens HEX, tipografia Inter, estilos, escalas, espaçamentos, componentes e referência do logo em docs/brand-guidelines.md.
-- [x] Aplicar o Brand Kit v2 ao template HyperFrames e validar automaticamente a primeira renderização vertical 1080×1920 em CI; a inspeção humana em tela móvel continua pendente.
+- [x] Aplicar o Brand Kit v2 ao template HyperFrames e validar a cadeia completa TTS → ASR → alinhamento → MP4 em CI; a inspeção humana do vídeo/áudio continua pendente.
 - [ ] Comparar e formalizar o template reutilizável a partir do projeto HyperFrames original produzido pelo fundador; o arquivo-fonte desse projeto ainda não foi inspecionado nesta branch.
-- [x] Preparar o pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md. A renderização silenciosa passou em CI; narração, revisão humana e aprovação continuam pendentes.
-- [ ] Validar a primeira peça final com o fundador após revisão humana de vídeo, narração e legendas; não publicar/agendar sem autorização explícita.
+- [x] Preparar o pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md.
+- [x] Confirmar no head atual do PR #63: HyperFrames validation run #127 e Build site run #511 concluídos com sucesso. O runner gerou e verificou MP4 1080×1920; apagou a saída efêmera e não criou artefato público.
+- [ ] Obter o MP4 por um caminho privado de transferência compatível com o ambiente e importá-lo no vidIQ; não usar Colab nem artefatos/URLs públicos.
+- [ ] Criar e enviar o rascunho do Short 001 ao canal @2exlab com privacidade Privado, sem agendamento; confirmar o link real.
+- [ ] Revisar visualmente e auditivamente o vídeo privado (narração, pronúncia, ritmo, sincronização, legibilidade e conteúdo) e registrar correções.
+- [ ] Só após revisão e aprovação explícita, decidir separadamente sobre tornar a versão final pública.
 
 ### P1 — NotebookLM (PAUSADO — D-016)
 - [x] Respeitar D-016: não executar autenticação, sincronização, importação de fontes ou geração de Video Overview até nova decisão do fundador. Preservar código e documentação existentes como histórico.
@@ -170,17 +174,15 @@ Ao iniciar uma tarefa, atualize seu status com base em evidência. Ao concluir, 
 - [x] Validar o runner de um comando no HyperFrames validation #56: geração, check, snapshots, render 1080×1920/53,2 s e limpeza do diretório temporário aprovados.
 - [x] Corrigir o provisionamento FFmpeg após falha por índice APT desatualizado; atualização de índices restaurada e validada no #69.
 - [ ] Inspecionar visualmente MP4/frames em tela móvel; a validação automática reportou avisos de tipografia abaixo do piso genérico de 28 px e pausas estáticas intencionais; o template foi ajustado para 28 px, data-hold e margens seguras (20% laterais, padding inferior de 18%) e display de 72 px; assinatura repetida removida das cenas e mantida somente no quadro final. A execução #69 encontrou 19 avisos de safe area; #71/#74 encontraram uma colisão e 9 avisos causados pela assinatura repetida. A assinatura redundante foi removida das cenas intermediárias; #79 confirmou zero avisos de layout, movimento, contraste, runtime e lint. O relatório apontou first_frame_empty foi corrigido e validado em #86; restou apenas film_silent (esperado sem narração). #89 repetiu a validação no head com teste corrigido e passou: zero erros/avisos de lint, runtime, layout, movimento e contraste; resta apenas film_silent, esperado sem narração.
-- [ ] Validar o mesmo runner local em um computador do fundador; CI verifica a execução equivalente em runner efêmero e apaga o MP4 ao final.
 - [x] Confirmar Build site #416, #418, #432, #442, #448, #455, #457, #460 e #475: 43 testes offline, Astro diagnostics, build e links internos aprovados. Build #472 falhou apenas porque um teste ainda esperava a assinatura removida; expectativa corrigida e Build #475 passou com 43 testes.
 - [x] Confirmar Inter 400/700 no runtime oficial HyperFrames; não é necessário baixar nem versionar fontes externas. GSAP 3.14.2 permanece fixado por requisito do lint.
 - [x] Integrar em branch a síntese local nativa `hyperframes tts` (Kokoro-82M), voz feminina pt-BR `pf_dora`, sem API ou envio de áudio; runtime Python isolado em .venv dentro da pasta de saída e verificação obrigatória de `langApplied=true` para impedir fonemização em idioma incorreto.
 - [x] Integrar transcrição local `hyperframes transcribe` com Whisper tiny/pt e alinhamento das falas do roteiro por timestamps de palavras; interromper o render se a correspondência ficar abaixo de 80%.
 - [x] Atualizar o runner para gerar narração, transcrever, alinhar cenas/legendas e renderizar em um único comando; gravação local continua aceita como alternativa.
 - [x] Adicionar testes offline para alinhamento por palavras e rejeição de transcrição divergente.
-- [x] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions #110: narração local, Whisper tiny/pt, cobertura de alinhamento 91,6%, MP4 1080×1920/30 fps de 41,3 s e zero erros/avisos nas verificações HyperFrames; arquivo apagado ao final, sem artefato público. A execução #113 está repetindo o fluxo com a nova proteção `langApplied=true`.
+- [x] Validar a cadeia TTS → ASR → alinhamento → MP4 em GitHub Actions #127: runner completo aprovado no head atual; MP4 1080×1920 verificado e removido ao final, sem artefato público.
 - [ ] Fazer avaliação auditiva da voz feminina, pronúncia, naturalidade e ritmo; a escolha `pf_dora` é um default técnico de teste, não aprovação editorial.
 - [ ] Revisar sincronização, legibilidade, safe areas e duração no vídeo final; revisão humana e autorização específica continuam obrigatórias antes de publicar.
-- [ ] Validar o mesmo runner local em computador compatível; a CI verifica a execução equivalente em runner efêmero e apaga o projeto ao final.
 
 O modelo externo tiny-voca-ptbr-kokoro foi substituído como caminho prioritário pela TTS nativa do HyperFrames para evitar mais uma dependência. Permanece apenas como alternativa histórica, não integrada nem necessária para o fluxo atual.
 
