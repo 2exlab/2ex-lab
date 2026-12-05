@@ -68,7 +68,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: short-001-private-review
+          name: short-001-review
           path: ${{ runner.temp }}/hyperframes/short-001/renders/short-001-review.mp4
           if-no-files-found: error
           retention-days: 1
@@ -78,5 +78,5 @@ jobs:
         if: always()
         run: rm -rf "$RUNNER_TEMP/hyperframes"
 
-      # The artifact is not a public URL; GitHub authentication and repository read access are required.
+      # GitHub authentication and repository read access are required to download the artifact.
       # Do not publish the MP4 to Pages, Releases, or any public URL.
