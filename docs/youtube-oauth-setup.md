@@ -4,7 +4,7 @@
 
 O workflow `.github/workflows/youtube-private-upload.yml` renderiza o Short 001 e envia o MP4 diretamente ao YouTube pela API oficial. O status é fixado no código como `private`; não há opção para enviar como Público ou Não listado. O workflow só roda por acionamento manual e exige digitar `YES`. Não há upload de artefato para GitHub, preview público ou publicação no site.
 
-O OAuth usa somente o escopo `https://www.googleapis.com/auth/youtube.upload`. O refresh token e o segredo do cliente ficam exclusivamente nos GitHub Actions Secrets. Nunca cole tokens neste repositório, em issues, logs ou nesta conversa.
+O OAuth usa dois escopos mínimos: `https://www.googleapis.com/auth/youtube.upload` para enviar vídeos e `https://www.googleapis.com/auth/youtube.readonly` para confirmar que a conta autorizada corresponde ao canal 2ex-lab antes do upload. O refresh token e o segredo do cliente ficam exclusivamente nos GitHub Actions Secrets. Nunca cole tokens neste repositório, em issues, logs ou nesta conversa.
 
 ## Configuração única no Google Cloud
 
