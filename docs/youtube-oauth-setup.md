@@ -17,15 +17,15 @@ O OAuth usa dois escopos mínimos: `https://www.googleapis.com/auth/youtube.uplo
 7. Em **Clients**, crie um OAuth Client ID do tipo **Web application** com URI de redirecionamento autorizado exatamente `https://developers.google.com/oauthplayground`.
 8. Copie Client ID e Client Secret diretamente para o formulário de segredos do GitHub. Não os envie pelo chat.
 
-> Para operação contínua, o app precisa estar em produção (não permanecer no modo Testing, cujos refresh tokens expiram em sete dias para esses escopos). A publicação em produção pode exibir o aviso de app não verificado e está sujeita aos limites/requisitos do Google. Não solicite verificação nem ative faturamento para este teste. Se o Google bloquear a autorização ou exigir verificação/faturamento, pare e não tente contornar a proteção.
+> Para operação contínua, o app precisa estar em produção (não permanecer no modo Testing, cujos refresh tokens expiram em sete dias para esses escopos). A publicação em produção pode exibir o aviso de app não verificado e está sujeita aos limites/requisitos do Google. O modo Testing não serve para a automação contínua: refresh tokens de projetos externos em teste expiram em sete dias quando usam esses escopos. Não solicite verificação nem ative faturamento para este teste. Se o Google bloquear a autorização ou exigir verificação/faturamento, pare e não tente contornar a proteção.
 
 ## Gerar o refresh token — uma única autorização
 
 1. Abra [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground).
-2. Clique na engrenagem (Settings), marque **Use your own OAuth credentials** e informe o Client ID e Client Secret do cliente criado acima.
+2. Clique na engrenagem (Settings), marque **Use your own OAuth credentials** e informe o Client ID e Client Secret do cliente criado acima. Na mesma tela, mantenha **Access type = Offline** e **Prompt = Consent** para receber um refresh token.
 3. No campo de escopo, informe os dois escopos, separados por espaço: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`; autorize somente a conta Google que administra o canal `@2exlab`.
 4. Clique em **Authorize APIs** e conclua a autorização do Google.
-5. Clique em **Exchange authorization code for tokens**. Copie o valor de **Refresh token**. Ele é uma credencial permanente de acesso e deve ser tratado como senha.
+5. Clique em **Exchange authorization code for tokens**. Copie o valor de **Refresh token**. Ele é uma credencial de longa duração, mas pode ser revogado ou invalidado pelo Google; trate-o como senha.
 
 ## Guardar os três segredos no GitHub
 
