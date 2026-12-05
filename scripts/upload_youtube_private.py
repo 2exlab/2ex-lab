@@ -8,11 +8,6 @@ import re
 import sys
 from pathlib import Path
 
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-
 SCOPES = [\n    "https://www.googleapis.com/auth/youtube.upload",\n    "https://www.googleapis.com/auth/youtube.readonly",\n]\nEXPECTED_CHANNEL_TITLE = "2ex-lab | Ciência e Neurodivergência"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
@@ -52,7 +47,7 @@ def main() -> int:
         raise SystemExit("Missing one or more YouTube OAuth GitHub Actions secrets.")
 
     title, description, tags = metadata_from_package(args.package)
-    credentials = Credentials(
+    from google.auth.transport.requests import Request\n    from google.oauth2.credentials import Credentials\n    from googleapiclient.discovery import build\n    from googleapiclient.http import MediaFileUpload\n\n    credentials = Credentials(
         token=None,
         refresh_token=refresh_token,
         token_uri=TOKEN_URI,
