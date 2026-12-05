@@ -13,7 +13,7 @@ O OAuth usa somente o escopo `https://www.googleapis.com/auth/youtube.upload`. O
 3. Em **APIs & Services → Library**, habilite **YouTube Data API v3**.
 4. Em **Google Auth Platform → Branding**, configure o nome do app como `2ex-lab YouTube uploader`, e-mail de suporte e contato do desenvolvedor.
 5. Em **Audience**, selecione **External** e adicione a conta Google proprietária/administradora do canal `@2exlab` como usuário de teste durante a configuração.
-6. Em **Data Access**, solicite apenas `https://www.googleapis.com/auth/youtube.upload`.
+6. Em **Data Access**, solicite estes dois escopos: `https://www.googleapis.com/auth/youtube.upload` e `https://www.googleapis.com/auth/youtube.readonly`. O primeiro permite enviar vídeos; o segundo permite conferir que a conta autorizada aponta para o canal correto antes de qualquer upload.
 7. Em **Clients**, crie um OAuth Client ID do tipo **Web application** com URI de redirecionamento autorizado exatamente `https://developers.google.com/oauthplayground`.
 8. Copie Client ID e Client Secret diretamente para o formulário de segredos do GitHub. Não os envie pelo chat.
 
@@ -23,7 +23,7 @@ O OAuth usa somente o escopo `https://www.googleapis.com/auth/youtube.upload`. O
 
 1. Abra [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground).
 2. Clique na engrenagem (Settings), marque **Use your own OAuth credentials** e informe o Client ID e Client Secret do cliente criado acima.
-3. No campo de escopo, informe exatamente `https://www.googleapis.com/auth/youtube.upload`; autorize somente a conta Google que administra o canal `@2exlab`.
+3. No campo de escopo, informe os dois escopos, separados por espaço: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`; autorize somente a conta Google que administra o canal `@2exlab`.
 4. Clique em **Authorize APIs** e conclua a autorização do Google.
 5. Clique em **Exchange authorization code for tokens**. Copie o valor de **Refresh token**. Ele é uma credencial permanente de acesso e deve ser tratado como senha.
 
