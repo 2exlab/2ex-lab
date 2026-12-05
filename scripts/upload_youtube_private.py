@@ -13,7 +13,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+SCOPES = [\n    "https://www.googleapis.com/auth/youtube.upload",\n    "https://www.googleapis.com/auth/youtube.readonly",\n]\nEXPECTED_CHANNEL_TITLE = "2ex-lab | Ciência e Neurodivergência"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 
@@ -58,11 +58,11 @@ def main() -> int:
         token_uri=TOKEN_URI,
         client_id=client_id,
         client_secret=client_secret,
-        scopes=[SCOPE],
+        scopes=SCOPES,
     )
     credentials.refresh(Request())
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
-    request = youtube.videos().insert(
+    channels = youtube.channels().list(part="snippet", mine=True).execute().get("items", [])\n    if len(channels) != 1 or channels[0].get("snippet", {}).get("title") != EXPECTED_CHANNEL_TITLE:\n        actual = [item.get("snippet", {}).get("title", "(sem título)") for item in channels]\n        raise RuntimeError(f"OAuth account is not the expected 2ex-lab channel. Channels returned: {actual}")\n\n    request = youtube.videos().insert(
         part="snippet,status",
         body={
             "snippet": {
