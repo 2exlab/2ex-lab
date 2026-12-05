@@ -396,7 +396,7 @@
 
 ## 2026-12-05 — Limpeza do fluxo de upload privado e retomada do Short 001
 
-- Confirmado no head do PR #63: HyperFrames validation run #127 e Build site run #511 concluíram com sucesso. O runner renderizou e verificou MP4 1080×1920; o arquivo foi apagado ao final e nenhum artefato foi criado.
+- Confirmado no PR #63: HyperFrames validation run #127 já havia validado o render 1080×1920; Build site run #519 concluiu com sucesso após a limpeza. A nova validação HyperFrames #135 está em andamento. O runner apaga o MP4 efêmero e não cria artefatos.
 - Confirmada a conexão vidIQ do canal @2exlab: ativa e com permissão de publicação (`canPublish=true`). A conexão não equivale a upload concluído.
 - Registrada D-020: usar vidIQ apenas como ponte para importar o MP4 e enviá-lo ao YouTube como Privado, sem agendamento; HyperFrames continua responsável pela composição/renderização.
 - Removidos do PR #63 o workflow de upload OAuth, o script de upload OAuth, os testes associados, o guia de configuração OAuth/Google Cloud e o notebook Colab. Essas alternativas não fazem parte do fluxo ativo.
