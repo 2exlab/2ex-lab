@@ -96,7 +96,7 @@ Antes de criar ou revisar material audiovisual, consultar docs/brand-guidelines.
 
 - Para Shorts, renderize com o runner HyperFrames já validado e use a conexão vidIQ existente do canal @2exlab somente como ponte de importação e envio ao YouTube.
 - O primeiro envio para avaliação deve ser Privado, sem agendamento e sem destinos adicionais. Não usar Não listado.
-- Não configurar OAuth/Google Cloud, credenciais ou refresh tokens; não usar Google Colab; não publicar MP4 em artefatos ou URLs públicos.
+- Manter o MP4 em transferência privada, sem artefatos ou URLs públicos.
 - A conexão vidIQ ativa não comprova upload. Só declarar concluído após confirmar o estado do vídeo no YouTube e obter seu link privado.
 - A revisão humana ocorre no vídeo privado. Mudança para Público exige aprovação explícita posterior do fundador.
 - Procedimento normativo: docs/youtube-private-review.md.
