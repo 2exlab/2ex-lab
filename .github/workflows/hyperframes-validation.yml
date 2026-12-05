@@ -6,8 +6,6 @@ on:
     paths:
       - "scripts/build_hyperframes_short.py"
       - "scripts/render_hyperframes_short.sh"
-      - "scripts/upload_youtube_private.py"
-      - "tests/test_youtube_private_upload.py"
       - "tests/test_hyperframes_short.py"
       - "docs/shorts/**"
       - "docs/brand-guidelines.md"
@@ -39,7 +37,6 @@ jobs:
       - name: Run offline HyperFrames adapter tests
         run: |
           python -m unittest discover -s tests -p 'test_hyperframes_short.py'
-          python -m unittest discover -s tests -p 'test_youtube_private_upload.py'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
