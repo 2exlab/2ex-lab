@@ -19,8 +19,8 @@
 - [x] Aplicar o Brand Kit v2 ao template HyperFrames e validar a cadeia completa TTS → ASR → alinhamento → MP4 em CI; a inspeção humana do vídeo/áudio continua pendente.
 - [ ] Comparar e formalizar o template reutilizável a partir do projeto HyperFrames original produzido pelo fundador; o arquivo-fonte desse projeto ainda não foi inspecionado nesta branch.
 - [x] Preparar o pacote de roteiro/produção para HyperFrames, com SEO/GEO e fontes rastreáveis: docs/shorts/short-001-o-que-e-dupla-excepcionalidade.md.
-- [x] Confirmar no head atual do PR #63: HyperFrames validation run #127 e Build site run #511 concluídos com sucesso. O runner gerou e verificou MP4 1080×1920; apagou a saída efêmera e não criou artefato público.
-- [ ] Obter o MP4 por um caminho privado de transferência compatível com o ambiente e importá-lo no vidIQ; não usar Colab nem artefatos/URLs públicos.
+- [x] Confirmar no PR #63: HyperFrames validation run #127 já havia validado o render 1080×1920; Build site run #519 concluiu com sucesso após a limpeza. A nova validação HyperFrames #135 está em andamento. O runner apaga o MP4 efêmero e não cria artefatos.
+- [ ] Obter o MP4 por um caminho privado de transferência compatível com o ambiente e importá-lo no vidIQ; não criar artefatos ou URLs públicos.
 - [ ] Criar e enviar o rascunho do Short 001 ao canal @2exlab com privacidade Privado, sem agendamento; confirmar o link real.
 - [ ] Revisar visualmente e auditivamente o vídeo privado (narração, pronúncia, ritmo, sincronização, legibilidade e conteúdo) e registrar correções.
 - [ ] Só após revisão e aprovação explícita, decidir separadamente sobre tornar a versão final pública.
