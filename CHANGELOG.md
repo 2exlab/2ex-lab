@@ -393,3 +393,13 @@
 - Identificado o modelo [tiny-voca-ptbr-kokoro](https://github.com/Haple/tiny-voca-ptbr-kokoro): duas vozes pt-BR, feminina e masculina, 21,4 MB ONNX, Apache-2.0, execução offline em CPU.
 - A documentação declara limitações relevantes: entonação interrogativa pode ser fraca, avaliação de qualidade é pequena, a voz é treinada a partir de professora sintética e a pronúncia reproduzível depende de eSpeak NG 1.51.
 - Link de amostra feminina registrado no TASKS.md para escuta. Nenhum pacote, modelo ou dependência foi integrado; adoção depende de avaliação auditiva e aprovação humana.
+
+## 2026-12-05 — Limpeza do fluxo de upload privado e retomada do Short 001
+
+- Confirmado no head do PR #63: HyperFrames validation run #127 e Build site run #511 concluíram com sucesso. O runner renderizou e verificou MP4 1080×1920; o arquivo foi apagado ao final e nenhum artefato foi criado.
+- Confirmada a conexão vidIQ do canal @2exlab: ativa e com permissão de publicação (`canPublish=true`). A conexão não equivale a upload concluído.
+- Registrada D-020: usar vidIQ apenas como ponte para importar o MP4 e enviá-lo ao YouTube como Privado, sem agendamento; HyperFrames continua responsável pela composição/renderização.
+- Removidos do PR #63 o workflow de upload OAuth, o script de upload OAuth, os testes associados, o guia de configuração OAuth/Google Cloud e o notebook Colab. Essas alternativas não fazem parte do fluxo ativo.
+- Atualizados docs/youtube-private-review.md, DECISIONS.md, TASKS.md, PROJECT_CONTEXT.md, MASTER_PROMPT.md e AGENTS.md.
+- Nenhuma publicação pública, alteração na main ou upload ao YouTube foi realizada.
+- Pendência operacional: obter o MP4 por transferência privada, importá-lo no vidIQ, enviá-lo como Privado e entregar o link para avaliação.
