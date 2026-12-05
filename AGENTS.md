@@ -53,7 +53,7 @@ Se uma instrução do usuário entrar em conflito com uma restrição de seguran
 - Siga `docs/audiovisual-editorial.md` e `docs/editorial-multiformat-pipeline.md` para pautas, pesquisa, roteiro, linguagem visual, acessibilidade, ferramentas e distribuição audiovisual.
 - Trate vídeo como formato editorial com pergunta central, público, promessa, narrativa autoral e valor próprio; não como leitura de artigo nem adaptação mecânica de tendências.
 - Pesquise e verifique fontes antes de roteirizar ou gerar mídia. Diferencie evidência, interpretação, hipótese, experiência e tendência.
-- Escolha formato e duração em função da pauta. NotebookLM/Video Overview é ferramenta opcional de apoio, não formato obrigatório nem fonte científica.
+- Escolha formato e duração em função da pauta. NotebookLM está pausado e não integra o fluxo audiovisual ativo.
 - Revise separadamente roteiro, áudio, vídeo, Shorts, thumbnail, descrição e legendas. A aprovação de um artigo não aprova automaticamente seus derivados.
 - Não publique nem agende conteúdo audiovisual sem autorização explícita do fundador. Preserve custo zero, privacidade, direitos autorais e consentimento.
 
@@ -91,3 +91,12 @@ Aplicar docs/brand-guidelines.md e a seção 15 de docs/audiovisual-editorial.md
 ## Brand Kit v2 — regra obrigatória
 
 Antes de criar ou revisar material audiovisual, consultar docs/brand-guidelines.md. Usar os HEX, estilos Inter, escalas relativas, espaçamentos, componentes e logo exatamente como documentados. Não inventar ativos ausentes nem reinterpretar canvas-0 · ink #111111. D-018 prevalece sobre paletas audiovisuais anteriores; D-015 mantém o fluxo minimalista de Shorts/HyperFrames. Esta diretriz documental não autoriza alterações no site nem publicação.
+
+## Upload privado ao YouTube — D-019/D-020
+
+- Para Shorts, renderize com o runner HyperFrames já validado e use a conexão vidIQ existente do canal @2exlab somente como ponte de importação e envio ao YouTube.
+- O primeiro envio para avaliação deve ser Privado, sem agendamento e sem destinos adicionais. Não usar Não listado.
+- Não configurar OAuth/Google Cloud, credenciais ou refresh tokens; não usar Google Colab; não publicar MP4 em artefatos ou URLs públicos.
+- A conexão vidIQ ativa não comprova upload. Só declarar concluído após confirmar o estado do vídeo no YouTube e obter seu link privado.
+- A revisão humana ocorre no vídeo privado. Mudança para Público exige aprovação explícita posterior do fundador.
+- Procedimento normativo: docs/youtube-private-review.md.
