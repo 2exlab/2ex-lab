@@ -9,28 +9,30 @@
 - Não colocar dados pessoais, dados sensíveis, credenciais ou informações confidenciais no vídeo, título, descrição, tags, legendas ou thumbnail.
 - Nenhum vídeo passa de Privado para Público, é agendado ou publicado sem aprovação explícita do fundador para a versão final e seus metadados.
 
-## Método operacional de upload — D-020
+## Método operacional vigente — YouTube Studio direto
 
-O método ativo é a conexão vidIQ já autorizada para o canal @2exlab. O vidIQ é usado somente como ponte de importação e envio ao YouTube; não participa da composição, renderização ou edição do vídeo.
+A decisão operacional de 2026-12-05 substitui vidIQ como ponte de upload. O envio e a revisão são feitos diretamente no YouTube Studio, sem vidIQ, OAuth, API, Vercel ou serviço pago.
 
 Fluxo:
-1. Renderizar o MP4 com o runner HyperFrames já validado.
-2. Importar o MP4 no vidIQ usando o seletor de arquivo disponível no ChatGPT, sem publicar o arquivo em URL pública ou artefato público.
-3. Criar um rascunho de publicação para a conta YouTube conectada, com privacyStatus=private, sem agendamento e sem outros destinos.
-4. Enviar a versão privada ao YouTube pelo fluxo de publicação do vidIQ.
-5. Confirmar o estado real do envio e obter o link privado.
-6. O fundador assiste e avalia o vídeo; correções geram uma nova versão privada.
-7. Só após aprovação explícita, avaliar separadamente a mudança para Público.
-
-**Conta confirmada em 2026-12-05:** canal UCmwmVmsEZTCxRDpgRIMNgdw, identificador @2exlab, conexão ativa e canPublish=true.
+1. Executar a validação/renderização com o workflow HyperFrames já aprovado, sem alterar composição, roteiro, narração, legendas ou parâmetros de produção.
+2. O workflow verifica que o MP4 existe, tem 1080×1920 e duração válida; em seguida, preserva o arquivo em um GitHub Actions artifact autenticado com retenção de 1 dia.
+3. Baixar o artifact da execução do workflow e extrair o arquivo short-001-review.mp4. O artifact não é publicado no GitHub Pages nem em URL pública; o acesso exige autenticação GitHub e leitura do repositório.
+4. Abrir YouTube Studio, selecionar Criar → Enviar vídeos e escolher o MP4 baixado.
+5. Preencher os metadados mínimos necessários e, em Visibilidade, selecionar **Privado**. Não agendar e não escolher “Não listado”.
+6. Salvar e aguardar o processamento. Confirmar no YouTube Studio que a visibilidade real é Privado e copiar o link do vídeo.
+7. O fundador revisa vídeo, áudio, legendas e metadados. Correções geram uma nova versão privada.
+8. Só após aprovação explícita, avaliar separadamente a mudança para Público.
 
 ## Limites técnicos e de segurança
 
 - Não usar Vercel, serviços pagos, faturamento ou cartão.
-- Não publicar MP4, áudio, transcrição ou previews em artefatos/URLs públicos.
-- A conexão existente do vidIQ não equivale à aprovação editorial; a autorização aqui cobre somente o upload privado para avaliação.
-- Se a importação do arquivo não estiver disponível no ambiente, não improvisar outro serviço nem tornar o vídeo público. Registrar o bloqueio e preservar o MP4 em local privado.
+- Não publicar MP4, áudio, transcrição ou previews no site, Pages, Releases ou URLs públicas.
+- GitHub Actions artifacts não são URLs públicas e exigem autenticação, mas, como o repositório de origem é público, qualquer pessoa autenticada com acesso de leitura ao repositório também pode baixar o artifact enquanto ele existir. A retenção é limitada a 1 dia. Não usar esse mecanismo para arquivos com dados pessoais ou confidenciais.
+- O arquivo só pode ser apagado depois de confirmar o upload privado no YouTube e a disponibilidade do link. Se a transferência falhar, preservar o MP4 até resolver.
+- Não declarar o vídeo enviado até confirmar o estado Privado no YouTube Studio e obter o link real.
 
-## Referência oficial de privacidade
+## Referências oficiais
 
-https://support.google.com/youtube/answer/157177
+- Upload no YouTube Studio: https://support.google.com/youtube/answer/57407
+- Privacidade dos vídeos: https://support.google.com/youtube/answer/157177
+- Download de artifacts do GitHub Actions: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
