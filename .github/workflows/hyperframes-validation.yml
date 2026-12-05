@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   validate-and-render:
@@ -79,5 +78,5 @@ jobs:
         if: always()
         run: rm -rf "$RUNNER_TEMP/hyperframes"
 
-      # The artifact is available only to authenticated users with repository read access.
-      # Do not publish the MP4 to Pages, Releases, or a public URL.
+      # The artifact is not a public URL; GitHub authentication and repository read access are required.
+      # Do not publish the MP4 to Pages, Releases, or any public URL.
